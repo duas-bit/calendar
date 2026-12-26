@@ -39,6 +39,9 @@ h1 {margin:14px 0;font-size:clamp(34px,5vw,54px)}
 .quote-table tr:last-child td {border-bottom:0}
 .quote-table thead th {position:sticky;top:0;z-index:3;background:#f7f5f0}
 .quote-table .feature {position:sticky;left:0;z-index:2;width:190px;min-width:190px;background:#fbfaf7;text-align:left}
+.quote-table tbody td:not(.feature) {text-align:center}
+.quote-table tbody td:not(.feature) .control-label {text-align:center}
+.quote-table tbody td:not(.feature) input[type="number"] {text-align:center}
 .quote-table thead .feature {z-index:4}
 .package-heading {min-width:225px}
 .package-heading h3 {margin:0 0 8px;font-size:19px}
@@ -56,6 +59,8 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 .counter button {width:29px;height:29px;border:1px solid var(--line);border-radius:50%;background:white;font-size:17px}
 .counter button:hover,.preset:hover,.small-button:hover {background:var(--accent-light)}
 .counter strong {min-width:20px}
+.coverage-counter strong {min-width:105px;font-size:12px}
+.preset.active {border-color:var(--accent);background:var(--accent-light)}
 .preset-list {display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:8px 0}
 .preset {padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:white;font-size:11px}
 .preset.active {border-color:var(--accent);background:var(--accent-light)}
@@ -63,12 +68,12 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 .unlimited-option button {padding:7px 11px;border:1px solid var(--accent);border-radius:5px;background:var(--accent-light);font-size:11px}
 .tooltip {position:absolute;bottom:calc(100% + 8px);left:50%;z-index:5;width:190px;padding:10px;border-radius:6px;background:#292929;color:white;font-size:11px;line-height:1.5;opacity:0;pointer-events:none;transform:translateX(-50%)}
 .unlimited-option:hover .tooltip {opacity:1}
-.check-option {display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;text-align:left;font-size:12px;line-height:1.5}
+.check-option {display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12px;line-height:1.5}
 .check-option input {margin-top:2px;accent-color:var(--accent)}
 .option-price {display:block;margin-top:2px;color:var(--muted);font-size:11px}
-.film-controls {margin:8px 0 4px 22px;text-align:left}
+.film-controls {margin:8px auto 4px;text-align:center}
 .film-controls[hidden] {display:none}
-.film-controls .counter {justify-content:flex-start}
+.film-controls .counter {justify-content:center}
 .exposure-label {margin-bottom:6px;color:var(--muted);font-size:11px}
 .rush-note {margin-top:7px;color:var(--muted);font-size:10px;line-height:1.5}
 .total-row td {background:#fbf7ef}
@@ -80,7 +85,7 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 .shared-services {display:grid;gap:17px;text-align:center}
 .service-subheading {margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
 .book-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.book-option {display:flex;justify-content:center}
+.book-option {display:flex;justify-content:center;text-align:center}
 .service-divider {height:1px;background:var(--line);margin:2px 0}
 .shared-options {display:flex;flex-wrap:wrap;justify-content:center;gap:25px}
 .shared-options .check-option {justify-content:center}
@@ -153,30 +158,82 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 <tr>
   <td class="feature"><div class="feature-title">Coverage</div><div class="feature-description">Photography duration</div></td>
   <td>
-    <label class="control-label" for="customCoverage">Choose your coverage</label>
-    <select id="customCoverage"></select>
-    <div class="cell-note" id="coveragePrice"></div>
+    <div class="control-label">Choose your coverage</div>
+    <div class="counter coverage-counter">
+      <button type="button" data-counter="coverage" data-change="-1" aria-label="Decrease coverage">−</button>
+      <strong id="customCoverageLabel">30 minutes</strong>
+      <button type="button" data-counter="coverage" data-change="1" aria-label="Increase coverage">+</button>
+    </div>
+    <div class="cell-note" id="coveragePrice">$110</div>
   </td>
   <td><strong>1–5 hours</strong><div class="cell-note">Half-day coverage</div></td>
   <td><strong>5–10 hours</strong><div class="cell-note">Full-day coverage</div></td>
   <td>
+    <strong>Up to 10 hours per event</strong>
+    <div class="cell-note" style="margin:5px 0 12px">Coverage per event</div>
     <div class="control-label">Choose number of events</div>
     <div class="counter">
-      <button type="button" data-counter="events" data-change="-1">−</button>
+      <button type="button" data-counter="events" data-change="-1" aria-label="Decrease events">−</button>
       <strong id="eventCount">2</strong>
-      <button type="button" data-counter="events" data-change="1">+</button>
+      <button type="button" data-counter="events" data-change="1" aria-label="Increase events">+</button>
     </div>
-    <div class="cell-note" id="multiCoverage">Up to 20 hours total</div>
-    <div class="cell-note">$1,900 per event</div>
   </td>
+</tr>
+
+<tr>
+  <td class="feature"><div class="feature-title">Number of edited photos</div><div class="feature-description">Your regular edited photo collection</div></td>
+  <td>
+    <div class="control-label">Choose number of edited photos</div>
+    <div class="counter">
+      <button type="button" data-counter="customPhotos" data-change="-1" aria-label="Decrease edited photos">−</button>
+      <strong id="customPhotoCountLabel">10</strong>
+      <button type="button" data-counter="customPhotos" data-change="1" aria-label="Increase edited photos">+</button>
+    </div>
+    <div class="preset-list" id="customPhotoPresets">
+      <button type="button" class="preset active" data-photo-preset="10">10</button>
+      <button type="button" class="preset" data-photo-preset="20">20</button>
+      <button type="button" class="preset" data-photo-preset="50">50</button>
+      <button type="button" class="preset" data-photo-preset="80">80</button>
+      <button type="button" class="preset" data-photo-preset="100">100</button>
+      <button type="button" class="preset" data-photo-preset="150">150</button>
+    </div>
+    <div class="cell-note" id="customPhotoPrice">$30</div>
+    <div class="unlimited-option">
+      <button type="button" id="unlimitedButton">Unlimited</button>
+      <div class="tooltip">$600. Photographer-selected images, 200+ photos. Minimum 2 hours coverage.</div>
+    </div>
+  </td>
+  <td><strong>200+ photos</strong><div class="cell-note">Included with Half-Day coverage</div></td>
+  <td><strong>400+ photos</strong><div class="cell-note">Included with Full-Day coverage</div></td>
+  <td><strong>200+ photos per event</strong><div class="cell-note" id="multiTotalPhotos">400+ photos across 2 events</div></td>
 </tr>
 
 <tr class="shared-row">
   <td class="feature"><div class="feature-title">Package specific inclusions</div><div class="feature-description">Services included with each wedding package</div></td>
-  <td class="not-included">Custom quote</td>
+  <td class="not-included">—</td>
   <td><span class="included">✓ Engagement pre-shoot</span><br><span class="included">✓ Private couples photoshoot</span></td>
-  <td><span class="included">✓ Engagement pre-shoot</span><br><span class="included">✓ Private couples photoshoot</span><br><span class="included">✓ Second shooter included</span></td>
-  <td><span class="included">✓ Engagement pre-shoot per event</span><br><span class="included">✓ Private couples photoshoot per event</span><br><span class="included">✓ Second shooter per event</span></td>
+  <td><span class="included">✓ Engagement pre-shoot</span><br><span class="included">✓ Private couples photoshoot</span></td>
+  <td><span class="included">✓ Engagement pre-shoot per event</span><br><span class="included">✓ Private couples photoshoot per event</span></td>
+</tr>
+
+<tr>
+  <td class="feature"><div class="feature-title">Second photographer</div><div class="feature-description">Independent hours from primary coverage</div></td>
+  <td>
+    <label class="check-option"><input type="checkbox" id="customSecond"><span>Include second shooter <span class="option-price">$80 / hour</span></span></label>
+    <div id="customSecondControls" class="film-controls" hidden>
+      <div class="counter"><button type="button" data-counter="customSecondHours" data-change="-1">−</button><strong id="customSecondHours">1</strong><button type="button" data-counter="customSecondHours" data-change="1">+</button></div>
+      <div class="cell-note" id="customSecondPrice">$80</div>
+    </div>
+  </td>
+  <td>
+    <label class="check-option"><input type="checkbox" id="halfSecond"><span>Include second shooter <span class="option-price">$80 / hour</span></span></label>
+    <div id="halfSecondControls" class="film-controls" hidden>
+      <div class="counter"><button type="button" data-counter="halfSecondHours" data-change="-1">−</button><strong id="halfSecondHours">1</strong><button type="button" data-counter="halfSecondHours" data-change="1">+</button></div>
+      <div class="cell-note" id="halfSecondPrice">$80</div>
+    </div>
+  </td>
+  <td><span class="included">✓ Included</span></td>
+  <td><span class="included">✓ Included per event</span></td>
 </tr>
 
 <tr class="shared-row">
@@ -237,55 +294,37 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
   </td>
 </tr>
 
-<tr>
-  <td class="feature"><div class="feature-title">Second photographer</div><div class="feature-description">Independent hours from primary coverage</div></td>
-  <td>
-    <label class="check-option"><input type="checkbox" id="customSecond"><span>Include second shooter <span class="option-price">$80 / hour</span></span></label>
-    <div id="customSecondControls" class="film-controls" hidden>
-      <div class="counter"><button type="button" data-counter="customSecondHours" data-change="-1">−</button><strong id="customSecondHours">1</strong><button type="button" data-counter="customSecondHours" data-change="1">+</button></div>
-      <div class="cell-note" id="customSecondPrice">$80</div>
-    </div>
-  </td>
-  <td>
-    <label class="check-option"><input type="checkbox" id="halfSecond"><span>Include second shooter <span class="option-price">$80 / hour</span></span></label>
-    <div id="halfSecondControls" class="film-controls" hidden>
-      <div class="counter"><button type="button" data-counter="halfSecondHours" data-change="-1">−</button><strong id="halfSecondHours">1</strong><button type="button" data-counter="halfSecondHours" data-change="1">+</button></div>
-      <div class="cell-note" id="halfSecondPrice">$80</div>
-    </div>
-  </td>
-  <td><span class="included">✓ Included</span></td>
-  <td><span class="included">✓ Included per event</span></td>
-</tr>
+
+
+
 
 <tr>
-  <td class="feature"><div class="feature-title">Expedited editing</div><div class="feature-description">Choose a faster delivery timeline</div></td>
+  <td class="feature"><div class="feature-title">Expedited delivery</div><div class="feature-description">Choose how many photos need a faster turnaround</div></td>
   <td>
-    <label class="control-label" for="customPhotoCount">Number of edited photos</label>
-    <input type="number" id="customPhotoCount" min="1" max="1000" value="10">
-    <div class="cell-note" id="customPhotoPrice">$30</div>
-    <div class="rush-note">Or select a preset above in the photo-count selector? Use the number field for your exact count.</div>
+    <label class="control-label" for="customRushPhotoCount">Number of photos to rush</label>
+    <input type="number" id="customRushPhotoCount" min="1" value="10">
     <label class="control-label" for="customRush" style="margin-top:12px">Turnaround time</label>
     <select id="customRush"></select>
     <div class="cell-note" id="customRushPrice">$0</div>
   </td>
   <td>
-    <label class="control-label" for="halfPhotoCount">Number of edited photos</label>
-    <input type="number" id="halfPhotoCount" min="1" value="200">
+    <label class="control-label" for="halfRushPhotoCount">Number of photos to rush</label>
+    <input type="number" id="halfRushPhotoCount" min="1" value="200">
     <label class="control-label" for="halfRush" style="margin-top:12px">Turnaround time</label>
     <select id="halfRush"></select>
     <div class="cell-note" id="halfRushPrice">$0</div>
   </td>
   <td>
-    <label class="control-label" for="fullPhotoCount">Number of edited photos</label>
-    <input type="number" id="fullPhotoCount" min="1" value="400">
+    <label class="control-label" for="fullRushPhotoCount">Number of photos to rush</label>
+    <input type="number" id="fullRushPhotoCount" min="1" value="400">
     <label class="control-label" for="fullRush" style="margin-top:12px">Turnaround time</label>
     <select id="fullRush"></select>
     <div class="cell-note" id="fullRushPrice">$0</div>
   </td>
   <td>
-    <label class="control-label" for="multiPhotoCount">Photos per event</label>
-    <input type="number" id="multiPhotoCount" min="1" value="200">
-    <div class="cell-note" id="multiTotalPhotos">400 photos across 2 events</div>
+    <label class="control-label" for="multiRushPhotoCount">Total number of photos to rush</label>
+    <input type="number" id="multiRushPhotoCount" min="1" value="400">
+    <div class="cell-note">Across all selected events</div>
     <label class="control-label" for="multiRush" style="margin-top:12px">Turnaround time</label>
     <select id="multiRush"></select>
     <div class="cell-note" id="multiRushPrice">$0</div>
@@ -349,10 +388,10 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
     <label class="fee-toggle"><input type="checkbox" id="includeTravel"> Include this in comparison chart</label>
   </div>
   <div class="fee-content" id="travelContent" hidden>
-    <p>Add the shoot location and any additional stops to estimate travel. Your starting and return point is fixed.</p>
+    <p>Add the shoot location and any additional stops to estimate travel. Your starting and return point is Northeast Calgary.</p>
     <div class="field">
       <label>Starting point</label>
-      <input type="text" value="North Trail High School, Calgary, Alberta" disabled>
+      <input type="text" value="Northeast Calgary, Alberta" disabled>
     </div>
     <div class="field">
       <label for="firstStop">Shoot location / first stop</label>
@@ -404,10 +443,10 @@ for(let h=3;h<=20;h++){
 }
 
 const packageState = {
-  custom:{photos:10,unlimited:false,secondShooter:false,secondHours:1,book:false,rush:""},
-  half:{photos:200,secondShooter:false,secondHours:1,book:false,rush:""},
-  full:{photos:400,book:false,rush:""},
-  multi:{events:2,photosPerEvent:200,rush:""}
+  custom:{photos:10,unlimited:false,secondShooter:false,secondHours:1,book:false,rush:"",rushPhotos:10},
+  half:{photos:200,secondShooter:false,secondHours:1,book:false,rush:"",rushPhotos:200},
+  full:{photos:400,book:false,rush:"",rushPhotos:400},
+  multi:{events:2,photosPerEvent:200,rush:"",rushPhotos:400}
 };
 
 let film35Increments=1;
@@ -425,16 +464,10 @@ const money = n => new Intl.NumberFormat("en-CA",{
 
 const $ = id => document.getElementById(id);
 
-const coverageSelect=$("customCoverage");
-COVERAGE_OPTIONS.forEach((o,i)=>{
-  const option=document.createElement("option");
-  option.value=i;
-  option.textContent=o.label;
-  coverageSelect.appendChild(option);
-});
+let coverageIndex=0;
 
 function coverage(){
-  return COVERAGE_OPTIONS[Number(coverageSelect.value)];
+  return COVERAGE_OPTIONS[coverageIndex];
 }
 
 function customPhotoPrice(){
@@ -442,9 +475,7 @@ function customPhotoPrice(){
 }
 
 function photoCount(key){
-  if(key==="custom") return packageState.custom.unlimited ? 200 : packageState.custom.photos;
-  if(key==="multi") return packageState.multi.photosPerEvent*packageState.multi.events;
-  return packageState[key].photos;
+  return packageState[key].rushPhotos;
 }
 
 function rushOptions(count){
@@ -524,6 +555,8 @@ function packageTotal(key){
 }
 
 function update(){
+  $("customCoverageLabel").textContent=coverage().label;
+  if(!packageState.custom.unlimited) $("customPhotoCountLabel").textContent=packageState.custom.photos;
   $("coveragePrice").textContent=money(coverage().price);
   $("customPhotoPrice").textContent=packageState.custom.unlimited
     ? "$600 — Unlimited"
@@ -534,9 +567,8 @@ function update(){
   $("halfSecondPrice").textContent=money(secondShooterCost("half"));
 
   $("eventCount").textContent=packageState.multi.events;
-  $("multiCoverage").textContent=`Up to ${packageState.multi.events*10} hours total`;
   $("multiTotalPhotos").textContent=
-    `${packageState.multi.photosPerEvent*packageState.multi.events} photos across ${packageState.multi.events} events`;
+    `${packageState.multi.photosPerEvent*packageState.multi.events}+ photos across ${packageState.multi.events} events`;
 
   $("film35Count").textContent=film35Increments*36;
   $("film35Price").textContent=money(film35Increments*200);
@@ -575,57 +607,32 @@ function update(){
   });
 }
 
-coverageSelect.addEventListener("change",()=>{
-  if(packageState.custom.unlimited && coverage().minutes<120){
-    const index=COVERAGE_OPTIONS.findIndex(o=>o.minutes===120);
-    coverageSelect.value=index;
-  }
-  update();
+// Coverage is adjusted with the increment controls in the Coverage row.
+
+document.querySelectorAll("[data-photo-preset]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    packageState.custom.photos=Number(button.dataset.photoPreset);
+    packageState.custom.unlimited=false;
+    $("customPhotoCountLabel").textContent=packageState.custom.photos;
+    document.querySelectorAll("[data-photo-preset]").forEach(b=>b.classList.toggle("active",b===button));
+    update();
+  });
 });
 
-$("customPhotoCount").addEventListener("input",e=>{
-  packageState.custom.photos=Math.max(1,Number(e.target.value)||1);
-  packageState.custom.unlimited=false;
-  update();
+["custom","half","full","multi"].forEach(key=>{
+  $(key+"RushPhotoCount").addEventListener("input",e=>{
+    packageState[key].rushPhotos=Math.max(1,Number(e.target.value)||1);
+    update();
+  });
 });
 
-$("customPhotoCount").addEventListener("change",e=>{
-  e.target.value=Math.max(1,Number(e.target.value)||1);
-});
-
-$("halfPhotoCount").addEventListener("input",e=>{
-  packageState.half.photos=Math.max(1,Number(e.target.value)||1);
-  update();
-});
-$("fullPhotoCount").addEventListener("input",e=>{
-  packageState.full.photos=Math.max(1,Number(e.target.value)||1);
-  update();
-});
-$("multiPhotoCount").addEventListener("input",e=>{
-  packageState.multi.photosPerEvent=Math.max(1,Number(e.target.value)||1);
-  update();
-});
-
-$("unlimitedButton")?.addEventListener("click",()=>{
-  packageState.custom.unlimited=true;
-  const index=COVERAGE_OPTIONS.findIndex(o=>o.minutes===120);
-  if(coverage().minutes<120) coverageSelect.value=index;
-  $("customPhotoCount").value=200;
-  update();
-});
-
-/* The Unlimited option is placed in the photo-count selector area. */
-const customPhotoCell=document.querySelector("#customPhotoCount").parentElement;
-const unlimited=document.createElement("div");
-unlimited.className="unlimited-option";
-unlimited.innerHTML='<button type="button" id="unlimitedButton">Unlimited</button><div class="tooltip"> $600. Photographer-selected images, 200+ photos. Minimum 2 hours coverage.</div>';
-customPhotoCell.insertBefore(unlimited,customPhotoCell.querySelector(".rush-note"));
 $("unlimitedButton").addEventListener("click",()=>{
   packageState.custom.unlimited=true;
   if(coverage().minutes<120){
-    coverageSelect.value=COVERAGE_OPTIONS.findIndex(o=>o.minutes===120);
+    coverageIndex=COVERAGE_OPTIONS.findIndex(o=>o.minutes===120);
   }
-  $("customPhotoCount").value=200;
+  $("customPhotoCountLabel").textContent="200+";
+  document.querySelectorAll("[data-photo-preset]").forEach(b=>b.classList.remove("active"));
   update();
 });
 
@@ -633,6 +640,18 @@ document.querySelectorAll("[data-counter]").forEach(button=>{
   button.addEventListener("click",()=>{
     const key=button.dataset.counter;
     const change=Number(button.dataset.change);
+    if(key==="coverage"){
+      coverageIndex=Math.min(COVERAGE_OPTIONS.length-1,Math.max(0,coverageIndex+change));
+      if(packageState.custom.unlimited && coverage().minutes<120){
+        coverageIndex=COVERAGE_OPTIONS.findIndex(o=>o.minutes===120);
+      }
+    }
+    if(key==="customPhotos"){
+      packageState.custom.unlimited=false;
+      packageState.custom.photos=Math.min(1000,Math.max(10,packageState.custom.photos+change*10));
+      $("customPhotoCountLabel").textContent=packageState.custom.photos;
+      document.querySelectorAll("[data-photo-preset]").forEach(b=>b.classList.toggle("active",Number(b.dataset.photoPreset)===packageState.custom.photos));
+    }
     if(key==="events") packageState.multi.events=Math.min(5,Math.max(2,packageState.multi.events+change));
     if(key==="customSecondHours") packageState.custom.secondHours=Math.min(20,Math.max(1,packageState.custom.secondHours+change));
     if(key==="halfSecondHours") packageState.half.secondHours=Math.min(20,Math.max(1,packageState.half.secondHours+change));
@@ -742,11 +761,12 @@ function summary(key){
     lines.push(`Edited photos: ${packageState.custom.unlimited?"Unlimited":packageState.custom.photos}`);
   } else if(key==="multi"){
     lines.push(`Events: ${packageState.multi.events}`);
-    lines.push(`Maximum combined coverage: ${packageState.multi.events*10} hours`);
-    lines.push(`Photos per event: ${packageState.multi.photosPerEvent}`);
+    lines.push(`Coverage: Up to 10 hours per event`);
+    lines.push(`Photos: 200+ per event (${packageState.multi.photosPerEvent*packageState.multi.events}+ across ${packageState.multi.events} events)`);
   } else {
-    lines.push(`Photos for rush calculation: ${photoCount(key)}`);
+    lines.push(`Edited photos: ${packageState[key].photos}`);
   }
+  lines.push(`Photos requested for expedited delivery: ${packageState[key].rushPhotos}`);
   if(packageState[key].rush) lines.push(`Requested turnaround: ${packageState[key].rush}`);
   lines.push("",`Location: ${selectedLocationName}`,`Location fee: ${money(permitFee())}`,`Travel fee: ${money(activeTravelFee())}`);
   return lines.join("\n");
