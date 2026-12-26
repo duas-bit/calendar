@@ -1,0 +1,1886 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography Quote Builder | Dua Siddiqui</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --ink: #242424;
+  --muted: #77736d;
+  --paper: #faf9f6;
+  --white: #ffffff;
+  --line: #e8e4dc;
+  --accent: #d69c43;
+  --accent-light: #f7eedf;
+  --green: #637e6d;
+  --red: #a75d50;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page {
+  max-width: 1600px;
+  margin: auto;
+  padding: 55px 35px 90px;
+}
+
+.intro {
+  max-width: 750px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+}
+
+h1 {
+  margin: 14px 0;
+  font-size: clamp(34px, 5vw, 54px);
+}
+
+.intro p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.instructions {
+  margin-top: 24px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.section-heading {
+  margin: 50px 0 18px;
+}
+
+.section-heading h2 {
+  margin: 0 0 7px;
+  font-size: 27px;
+}
+
+.section-heading p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.table-shell {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--white);
+  box-shadow: 0 8px 30px rgba(0,0,0,.035);
+}
+
+.quote-table {
+  width: 100%;
+  min-width: 1120px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.quote-table th,
+.quote-table td {
+  padding: 19px 15px;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  vertical-align: top;
+  text-align: center;
+}
+
+.quote-table th:last-child,
+.quote-table td:last-child {
+  border-right: 0;
+}
+
+.quote-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.quote-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #f7f5f0;
+}
+
+.quote-table .feature {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  width: 190px;
+  min-width: 190px;
+  background: #fbfaf7;
+  text-align: left;
+}
+
+.quote-table thead .feature {
+  z-index: 4;
+}
+
+.package-heading {
+  min-width: 225px;
+}
+
+.package-heading h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+}
+
+.package-heading .starting {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.package-heading .price {
+  display: block;
+  margin-top: 7px;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.feature-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+
+.feature-description {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.cell-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.included {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.not-included {
+  color: #aaa49b;
+}
+
+.control-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+select,
+input[type="number"],
+input[type="text"] {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--ink);
+}
+
+select:focus,
+input:focus {
+  outline: 2px solid #e8c990;
+  outline-offset: 1px;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.counter button {
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.counter button:hover {
+  background: var(--accent-light);
+}
+
+.counter strong {
+  min-width: 20px;
+  font-size: 14px;
+}
+
+.preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  margin: 8px 0;
+}
+
+.preset {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+  font-size: 11px;
+}
+
+.preset.active {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.unlimited-option {
+  position: relative;
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.unlimited-option button {
+  padding: 7px 11px;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: var(--accent-light);
+  font-size: 11px;
+}
+
+.unlimited-option .tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  width: 190px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #292929;
+  color: white;
+  font-size: 11px;
+  line-height: 1.5;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity .2s;
+}
+
+.unlimited-option:hover .tooltip {
+  opacity: 1;
+}
+
+.check-list {
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.check-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.check-option input {
+  margin-top: 2px;
+  accent-color: var(--accent);
+}
+
+.option-price {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.film-controls {
+  margin: 6px 0 4px 22px;
+  text-align: left;
+}
+
+.film-controls[hidden] {
+  display: none;
+}
+
+.film-controls .counter {
+  justify-content: flex-start;
+}
+
+.film-controls .exposure-label {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.rush-note {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.total-row td {
+  background: #fbf7ef;
+}
+
+.total-amount {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.total-caption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.request-button {
+  width: 100%;
+  margin-top: 13px;
+  padding: 11px 9px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--ink);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.request-button:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.shared-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+details {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+
+details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 20px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details summary::after {
+  content: "＋";
+  color: var(--accent);
+  font-size: 20px;
+}
+
+details[open] summary::after {
+  content: "−";
+}
+
+.details-content {
+  padding: 0 20px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.details-content p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.fee-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.fee-toggle input {
+  accent-color: var(--accent);
+}
+
+.field {
+  margin: 13px 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.location-list {
+  display: grid;
+  gap: 8px;
+}
+
+.location-choice {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f0ede7;
+  font-size: 12px;
+}
+
+.location-choice label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.location-choice input {
+  accent-color: var(--accent);
+}
+
+.location-choice .fee {
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.extra-surcharge {
+  margin: 12px 0 0 23px;
+  font-size: 12px;
+}
+
+.stop-row {
+  display: flex;
+  gap: 7px;
+  margin: 8px 0;
+}
+
+.stop-row input {
+  flex: 1;
+}
+
+.small-button {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: white;
+  font-size: 11px;
+}
+
+.small-button:hover {
+  background: var(--accent-light);
+}
+
+.travel-result {
+  margin-top: 13px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #f7f5f0;
+  font-size: 12px;
+}
+
+.travel-result strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 20px;
+}
+
+.bottom-note {
+  margin: 22px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.request-summary {
+  display: none;
+  margin-top: 30px;
+  padding: 25px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+
+.request-summary h2 {
+  margin-top: 0;
+}
+
+.request-summary pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding: 35px 14px 60px;
+  }
+
+  .intro {
+    margin-bottom: 30px;
+  }
+
+  .shared-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <header class="intro">
+    <div class="eyebrow">Dua Siddiqui Photography</div>
+    <h1>Let's create your package.</h1>
+    <p>
+      Every celebration and project is different. Choose a package,
+      adjust the details, and explore the options to build a quote
+      that suits your plans.
+    </p>
+    <div class="instructions">
+      Select the options that apply. Your estimated package total
+      will update as you go.
+    </div>
+  </header>
+
+  <div class="section-heading">
+    <h2>Compare packages</h2>
+    <p>Scroll horizontally on smaller screens to compare all four packages.</p>
+  </div>
+
+  <div class="table-shell">
+    <table class="quote-table" id="quoteTable">
+      <thead>
+        <tr>
+          <th class="feature">Package details</th>
+          <th class="package-heading">
+            <h3>Customized Photography</h3>
+            <span class="starting">Build your own package</span>
+            <span class="price" id="customStarting">$140+</span>
+          </th>
+          <th class="package-heading">
+            <h3>Half-Day Wedding</h3>
+            <span class="starting">Starting at</span>
+            <span class="price">$1,600</span>
+          </th>
+          <th class="package-heading">
+            <h3>Full-Day Wedding</h3>
+            <span class="starting">Starting at</span>
+            <span class="price">$2,600</span>
+          </th>
+          <th class="package-heading">
+            <h3>Multi-Event Wedding</h3>
+            <span class="starting">Starting at / event</span>
+            <span class="price">$1,900</span>
+          </th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Coverage</div>
+            <div class="feature-description">Photography duration</div>
+          </td>
+
+          <td>
+            <label class="control-label" for="customCoverage">Choose your coverage</label>
+            <select id="customCoverage"></select>
+            <div class="cell-note" id="coveragePrice"></div>
+          </td>
+
+          <td>
+            <strong>1–5 hours</strong>
+            <div class="cell-note">Half-day coverage</div>
+          </td>
+
+          <td>
+            <strong>5–10 hours</strong>
+            <div class="cell-note">Full-day coverage</div>
+          </td>
+
+          <td>
+            <strong>Up to 10 hours</strong>
+            <div class="cell-note">Per event</div>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Number of edited photos</div>
+            <div class="feature-description">Final edited photographs delivered</div>
+          </td>
+
+          <td>
+            <div class="preset-list" id="photoPresets"></div>
+
+            <div class="unlimited-option">
+              <button type="button" id="unlimitedButton">Unlimited</button>
+              <div class="tooltip">
+                $600. Includes photographer-selected images.
+                Requires at least 2 hours of coverage.
+                200+ images.
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="customPhotoCount">Or enter a custom number</label>
+              <input type="number" id="customPhotoCount" min="1" max="1000" value="10">
+            </div>
+            <div class="cell-note" id="customPhotoPrice">$30</div>
+            <div class="rush-note" id="unlimitedNote"></div>
+          </td>
+
+          <td>
+            <strong>200+ edited photos</strong>
+            <div class="field">
+              <label for="halfPhotoCount">Photos for rush calculation</label>
+              <input type="number" id="halfPhotoCount" min="1" value="200">
+            </div>
+          </td>
+
+          <td>
+            <strong>400+ edited photos</strong>
+            <div class="field">
+              <label for="fullPhotoCount">Photos for rush calculation</label>
+              <input type="number" id="fullPhotoCount" min="1" value="400">
+            </div>
+          </td>
+
+          <td>
+            <strong>200+ edited photos / event</strong>
+            <div class="field">
+              <label for="multiPhotoCount">Photos per event for rush calculation</label>
+              <input type="number" id="multiPhotoCount" min="1" value="200">
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Number of events</div>
+            <div class="feature-description">Multi-event package only</div>
+          </td>
+          <td class="not-included">—</td>
+          <td class="not-included">—</td>
+          <td class="not-included">—</td>
+          <td>
+            <div class="counter">
+              <button type="button" data-counter="events" data-change="-1">−</button>
+              <strong id="eventCount">1</strong>
+              <button type="button" data-counter="events" data-change="1">+</button>
+            </div>
+            <div class="cell-note">$1,900 per event</div>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Engagement pre-shoot</div>
+            <div class="feature-description">Included package feature</div>
+          </td>
+          <td class="not-included">Optional custom quote</td>
+          <td><span class="included">✓ Included</span></td>
+          <td><span class="included">✓ Included</span></td>
+          <td><span class="included">✓ Included per event</span></td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Private couples photoshoot</div>
+            <div class="feature-description">Included package feature</div>
+          </td>
+          <td class="not-included">Optional custom quote</td>
+          <td><span class="included">✓ Included</span></td>
+          <td><span class="included">✓ Included</span></td>
+          <td><span class="included">✓ Included per event</span></td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Second photographer</div>
+            <div class="feature-description">Independent hours from primary coverage</div>
+          </td>
+
+          <td>
+            <label class="check-option">
+              <input type="checkbox" id="customSecond">
+              <span>Include second shooter
+                <span class="option-price">$80 / hour</span>
+              </span>
+            </label>
+            <div id="customSecondControls" class="film-controls" hidden>
+              <div class="counter">
+                <button type="button" data-counter="customSecondHours" data-change="-1">−</button>
+                <strong id="customSecondHours">1</strong>
+                <button type="button" data-counter="customSecondHours" data-change="1">+</button>
+              </div>
+              <div class="cell-note" id="customSecondPrice">$80</div>
+            </div>
+          </td>
+
+          <td>
+            <label class="check-option">
+              <input type="checkbox" id="halfSecond">
+              <span>Include second shooter
+                <span class="option-price">$80 / hour</span>
+              </span>
+            </label>
+            <div id="halfSecondControls" class="film-controls" hidden>
+              <div class="counter">
+                <button type="button" data-counter="halfSecondHours" data-change="-1">−</button>
+                <strong id="halfSecondHours">1</strong>
+                <button type="button" data-counter="halfSecondHours" data-change="1">+</button>
+              </div>
+              <div class="cell-note" id="halfSecondPrice">$80</div>
+            </div>
+          </td>
+
+          <td><span class="included">✓ Included</span></td>
+          <td><span class="included">✓ Included per event</span></td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Photobook / USB</div>
+            <div class="feature-description">Additional keepsake option</div>
+          </td>
+          <td>
+            <label class="check-option">
+              <input type="checkbox" class="book-option" data-package="custom">
+              <span>Add photobook / USB
+                <span class="option-price">$100</span>
+              </span>
+            </label>
+          </td>
+          <td>
+            <label class="check-option">
+              <input type="checkbox" class="book-option" data-package="half">
+              <span>Add photobook / USB
+                <span class="option-price">$100</span>
+              </span>
+            </label>
+          </td>
+          <td>
+            <label class="check-option">
+              <input type="checkbox" class="book-option" data-package="full">
+              <span>Add photobook / USB
+                <span class="option-price">$100</span>
+              </span>
+            </label>
+          </td>
+          <td><span class="included">✓ Included</span></td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Additional editing styles</div>
+            <div class="feature-description">Each option applies to up to 50 photos of your choice</div>
+          </td>
+          <td colspan="4">
+            <div class="cell-note" style="margin-bottom:12px;">
+              Choose any additional editing styles. These are applied in addition to your regular edited photographs.
+            </div>
+            <div class="check-list" style="grid-template-columns:repeat(4,minmax(130px,1fr));">
+              <label class="check-option">
+                <input type="checkbox" class="style-option" value="social">
+                <span>Social media optimized edits <span class="option-price">$50</span></span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" class="style-option" value="bw">
+                <span>Black-and-white edits <span class="option-price">$50</span></span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" class="style-option" value="film">
+                <span>Film-style edits <span class="option-price">$50</span></span>
+              </label>
+              <label class="check-option">
+                <input type="checkbox" class="style-option" value="digicam">
+                <span>Digicam-style edits <span class="option-price">$50</span></span>
+              </label>
+            </div>
+            <div class="cell-note" style="margin-top:10px;">
+              These editing-style selections are shared across the package comparison.
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">35mm film photography</div>
+            <div class="feature-description">36 exposures per increment</div>
+          </td>
+          <td colspan="4">
+            <div class="check-option">
+              <input type="checkbox" id="film35Enabled">
+              <span>Include 35mm film photography
+                <span class="option-price">$200 per 36 exposures</span>
+              </span>
+            </div>
+            <div class="film-controls" id="film35Controls" hidden>
+              <div class="exposure-label">Number of exposures</div>
+              <div class="counter">
+                <button type="button" data-counter="film35" data-change="-1">−</button>
+                <strong id="film35Count">36</strong>
+                <button type="button" data-counter="film35" data-change="1">+</button>
+              </div>
+              <div class="cell-note" id="film35Price">$200</div>
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Polaroid / instant film</div>
+            <div class="feature-description">50 exposures per increment</div>
+          </td>
+          <td colspan="4">
+            <div class="check-option">
+              <input type="checkbox" id="instantEnabled">
+              <span>Include instant film photography
+                <span class="option-price">$200 per 50 exposures</span>
+              </span>
+            </div>
+            <div class="film-controls" id="instantControls" hidden>
+              <div class="exposure-label">Number of exposures</div>
+              <div class="counter">
+                <button type="button" data-counter="instant" data-change="-1">−</button>
+                <strong id="instantCount">50</strong>
+                <button type="button" data-counter="instant" data-change="1">+</button>
+              </div>
+              <div class="cell-note" id="instantPrice">$200</div>
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="feature">
+            <div class="feature-title">Expedited editing</div>
+            <div class="feature-description">Choose a faster delivery timeline</div>
+          </td>
+
+          <td>
+            <label class="control-label" for="customRush">Turnaround time</label>
+            <select id="customRush"></select>
+            <div class="cell-note" id="customRushPrice">$0</div>
+          </td>
+
+          <td>
+            <label class="control-label" for="halfRush">Turnaround time</label>
+            <select id="halfRush"></select>
+            <div class="cell-note" id="halfRushPrice">$0</div>
+          </td>
+
+          <td>
+            <label class="control-label" for="fullRush">Turnaround time</label>
+            <select id="fullRush"></select>
+            <div class="cell-note" id="fullRushPrice">$0</div>
+          </td>
+
+          <td>
+            <label class="control-label" for="multiRush">Turnaround time</label>
+            <select id="multiRush"></select>
+            <div class="cell-note" id="multiRushPrice">$0</div>
+          </td>
+        </tr>
+
+        <tr class="total-row">
+          <td class="feature">
+            <div class="feature-title">Estimated package total</div>
+            <div class="feature-description">Before applicable taxes</div>
+          </td>
+
+          <td>
+            <div class="total-amount" id="customTotal">$140</div>
+            <div class="total-caption" id="customBreakdown">Package estimate</div>
+            <button class="request-button" data-request="custom">REQUEST THIS PACKAGE</button>
+          </td>
+
+          <td>
+            <div class="total-amount" id="halfTotal">$1,600</div>
+            <div class="total-caption" id="halfBreakdown">Package estimate</div>
+            <button class="request-button" data-request="half">REQUEST THIS PACKAGE</button>
+          </td>
+
+          <td>
+            <div class="total-amount" id="fullTotal">$2,600</div>
+            <div class="total-caption" id="fullBreakdown">Package estimate</div>
+            <button class="request-button" data-request="full">REQUEST THIS PACKAGE</button>
+          </td>
+
+          <td>
+            <div class="total-amount" id="multiTotal">$1,900</div>
+            <div class="total-caption" id="multiBreakdown">Package estimate</div>
+            <button class="request-button" data-request="multi">REQUEST THIS PACKAGE</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-heading">
+    <h2>Location & travel</h2>
+    <p>
+      These costs are calculated separately from your photography package.
+      Open either section and enable it to include the estimate in your totals.
+    </p>
+  </div>
+
+  <div class="shared-sections">
+
+    <details id="permitSection">
+      <summary>Location & permit fees</summary>
+      <div class="details-content">
+        <p>
+          Select the location that applies to your shoot. The listed amounts
+          include the required permit and licensing fees charged for the location.
+        </p>
+
+        <label class="fee-toggle">
+          <input type="checkbox" id="includePermit">
+          Include location / permit fee in package totals
+        </label>
+
+        <div class="location-list" id="locationList">
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="0" data-name="No location selected"> No location selected</label>
+            <span class="fee">$0</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="180" data-name="Town of Canmore"> Town of Canmore</label>
+            <span class="fee">$180</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="200" data-name="Town of Banff"> Town of Banff</label>
+            <span class="fee">$200</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="50" data-name="Banff National Park"> Banff National Park</label>
+            <span class="fee">$50</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="50" data-name="Yoho National Park"> Yoho National Park</label>
+            <span class="fee">$50</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="50" data-name="Jasper National Park"> Jasper National Park</label>
+            <span class="fee">$50</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="25" data-name="Kananaskis"> Kananaskis</label>
+            <span class="fee">$25</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="25" data-name="Sheep River Provincial Park"> Sheep River Provincial Park</label>
+            <span class="fee">$25</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="250" data-name="Lougheed House"> Lougheed House</label>
+            <span class="fee">$250</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="350" data-name="The Dorian Hotel"> The Dorian Hotel</label>
+            <span class="fee">$350</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="-1" data-name="Fairmont Palliser"> Fairmont Palliser</label>
+            <span class="fee">Custom quote</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="-1" data-name="Fairmont Banff Springs"> Fairmont Banff Springs</label>
+            <span class="fee">Custom quote</span>
+          </div>
+          <div class="location-choice">
+            <label><input type="radio" name="location" value="-1" data-name="Other / custom venue"> Other / custom venue</label>
+            <span class="fee">Custom quote</span>
+          </div>
+        </div>
+
+        <div class="extra-surcharge" id="moraineOption" hidden>
+          <label class="check-option">
+            <input type="checkbox" id="moraineSurcharge">
+            <span>Moraine Lake / shuttle-bus location
+              <span class="option-price">Additional $15</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="field" id="customPermitField" hidden>
+          <label for="customPermitAmount">Custom location fee ($)</label>
+          <input type="number" id="customPermitAmount" min="0" placeholder="Enter confirmed fee">
+          <small>Enter the confirmed fee before including it in the estimate.</small>
+        </div>
+
+        <div class="cell-note" id="permitStatus" style="margin-top:14px;">
+          Location fee not included in totals.
+        </div>
+      </div>
+    </details>
+
+    <details id="travelSection">
+      <summary>Travel fees</summary>
+      <div class="details-content">
+        <p>
+          Add the shoot location and any additional stops to estimate travel.
+          The starting and return point is fixed.
+        </p>
+
+        <div class="field">
+          <label>Starting point</label>
+          <input type="text" value="North Trail High School, Calgary, Alberta" disabled>
+        </div>
+
+        <label class="fee-toggle">
+          <input type="checkbox" id="includeTravel">
+          Include travel estimate in package totals
+        </label>
+
+        <div class="field">
+          <label for="firstStop">Shoot location / first stop</label>
+          <input type="text" id="firstStop" placeholder="Enter an address or venue">
+        </div>
+
+        <div class="field">
+          <label>Additional shoot locations</label>
+          <div id="additionalStops"></div>
+          <button type="button" class="small-button" id="addStop">+ Add another location</button>
+        </div>
+
+        <div class="field">
+          <label for="manualKm">Estimated total driving distance (round trip, km)</label>
+          <input type="number" id="manualKm" min="0" step="1" placeholder="Enter total kilometres">
+          <small>
+            Draft mode: enter the total driving distance manually.
+            Automatic route estimates can be connected using Google Maps later.
+          </small>
+        </div>
+
+        <div class="travel-result">
+          Estimated travel fee
+          <strong id="travelFeeDisplay">$0</strong>
+          <span id="travelStatus">Not included in package totals.</span>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <div class="bottom-note">
+    All prices are estimates in CAD and are shown before applicable taxes.
+    Final quotes may be adjusted after reviewing your event details and requirements.
+  </div>
+
+  <div class="request-summary" id="requestSummary">
+    <h2>Package request summary</h2>
+    <pre id="summaryText"></pre>
+    <button class="small-button" id="copySummary">Copy summary</button>
+  </div>
+
+</div>
+
+<script>
+/* =========================================
+   PRICING AND PACKAGE SETTINGS
+========================================= */
+
+const PRICES = {
+  half: 1600,
+  full: 2600,
+  multiPerEvent: 1900,
+  secondShooterHourly: 80,
+  photobook: 100,
+  editingStyle: 50,
+  film35: 200,
+  instant: 200,
+  travelPerKm: 0.189
+};
+
+const COVERAGE_OPTIONS = [
+  { label: "30 minutes", minutes: 30, price: 110 },
+  { label: "1 hour", minutes: 60, price: 160 },
+  { label: "90 minutes", minutes: 90, price: 240 },
+  { label: "2 hours", minutes: 120, price: 320 }
+];
+
+for (let hours = 3; hours <= 20; hours++) {
+  COVERAGE_OPTIONS.push({
+    label: `${hours} hours`,
+    minutes: hours * 60,
+    price: hours * 160
+  });
+}
+
+const PHOTO_PRESETS = [10, 20, 50, 80, 100, 150];
+
+const packageState = {
+  custom: {
+    base: 0,
+    photos: 10,
+    unlimited: false,
+    secondShooter: false,
+    secondHours: 1,
+    book: false,
+    rush: ""
+  },
+  half: {
+    base: PRICES.half,
+    photos: 200,
+    secondShooter: false,
+    secondHours: 1,
+    book: false,
+    rush: ""
+  },
+  full: {
+    base: PRICES.full,
+    photos: 400,
+    book: false,
+    rush: ""
+  },
+  multi: {
+    base: PRICES.multiPerEvent,
+    events: 1,
+    photosPerEvent: 200,
+    rush: ""
+  }
+};
+
+let film35Increments = 1;
+let instantIncrements = 1;
+let selectedStyles = {
+  social: false,
+  bw: false,
+  film: false,
+  digicam: false
+};
+
+let selectedLocationFee = 0;
+let selectedLocationName = "No location selected";
+let selectedLocationIsCustom = false;
+let customPermitAmount = 0;
+let travelFee = 0;
+
+
+/* =========================================
+   HELPERS
+========================================= */
+
+const money = amount =>
+  new Intl.NumberFormat("en-CA", {
+    style: "currency",
+    currency: "CAD",
+    maximumFractionDigits: 2
+  }).format(amount);
+
+function getCoverageOption() {
+  const index = Number(document.getElementById("customCoverage").value);
+  return COVERAGE_OPTIONS[index];
+}
+
+function getCustomCoveragePrice() {
+  const option = getCoverageOption();
+  return option.price;
+}
+
+function getCustomPhotoPrice() {
+  if (packageState.custom.unlimited) return 600;
+  return packageState.custom.photos * 3;
+}
+
+function getPhotoCount(key) {
+  if (key === "custom") {
+    return packageState.custom.unlimited
+      ? 200
+      : packageState.custom.photos;
+  }
+
+  if (key === "multi") {
+    return packageState.multi.photosPerEvent * packageState.multi.events;
+  }
+
+  return packageState[key].photos;
+}
+
+function getRushPrice(photoCount, turnaround) {
+  if (!turnaround) return 0;
+
+  if (photoCount <= 30) {
+    const fixedPrices = {
+      "3 weeks": 20,
+      "2 weeks": 30,
+      "1 week": 35,
+      "3 days": 40
+    };
+
+    return fixedPrices[turnaround] || 0;
+  }
+
+  const base = 20 + (0.50 * photoCount);
+
+  const multipliers = {
+    "3 weeks": 1.25,
+    "2 weeks": 1.50
+  };
+
+  return base * (multipliers[turnaround] || 0);
+}
+
+function getRushOptions(photoCount) {
+  if (photoCount <= 30) {
+    return ["", "3 weeks", "2 weeks", "1 week", "3 days"];
+  }
+
+  return ["", "3 weeks", "2 weeks"];
+}
+
+function setRushOptions(selectId, priceId, photoCount, stateKey) {
+  const select = document.getElementById(selectId);
+  const previousValue = packageState[stateKey].rush;
+  const options = getRushOptions(photoCount);
+
+  select.innerHTML = "";
+
+  options.forEach(option => {
+    const element = document.createElement("option");
+    element.value = option;
+    element.textContent = option || "Standard turnaround";
+    select.appendChild(element);
+  });
+
+  packageState[stateKey].rush =
+    options.includes(previousValue) ? previousValue : "";
+
+  select.value = packageState[stateKey].rush;
+
+  document.getElementById(priceId).textContent =
+    money(getRushPrice(photoCount, packageState[stateKey].rush));
+}
+
+function getStylesTotal() {
+  return Object.values(selectedStyles).filter(Boolean).length * PRICES.editingStyle;
+}
+
+function getFilmTotal() {
+  const film35 = document.getElementById("film35Enabled").checked
+    ? film35Increments * PRICES.film35
+    : 0;
+
+  const instant = document.getElementById("instantEnabled").checked
+    ? instantIncrements * PRICES.instant
+    : 0;
+
+  return film35 + instant;
+}
+
+function getPermitFee() {
+  if (!document.getElementById("includePermit").checked) return 0;
+
+  if (selectedLocationIsCustom) {
+    return customPermitAmount;
+  }
+
+  let amount = selectedLocationFee;
+
+  if (
+    selectedLocationName === "Banff National Park" &&
+    document.getElementById("moraineSurcharge").checked
+  ) {
+    amount += 15;
+  }
+
+  return amount;
+}
+
+function getTravelFee() {
+  if (!document.getElementById("includeTravel").checked) return 0;
+  return travelFee;
+}
+
+function getSecondShooterCost(key) {
+  if (key === "custom" && packageState.custom.secondShooter) {
+    return packageState.custom.secondHours * PRICES.secondShooterHourly;
+  }
+
+  if (key === "half" && packageState.half.secondShooter) {
+    return packageState.half.secondHours * PRICES.secondShooterHourly;
+  }
+
+  return 0;
+}
+
+function getPackageBase(key) {
+  if (key === "custom") {
+    return getCustomCoveragePrice() + getCustomPhotoPrice();
+  }
+
+  if (key === "multi") {
+    return packageState.multi.events * PRICES.multiPerEvent;
+  }
+
+  return packageState[key].base;
+}
+
+function getPackageRush(key) {
+  const count = getPhotoCount(key);
+  return getRushPrice(count, packageState[key].rush);
+}
+
+function getPackageTotal(key) {
+  let total = getPackageBase(key);
+
+  total += getSecondShooterCost(key);
+  total += packageState[key].book ? PRICES.photobook : 0;
+  total += getStylesTotal();
+  total += getFilmTotal();
+  total += getPackageRush(key);
+  total += getPermitFee();
+  total += getTravelFee();
+
+  return total;
+}
+
+
+/* =========================================
+   CUSTOM COVERAGE AND PHOTO SELECTORS
+========================================= */
+
+const coverageSelect = document.getElementById("customCoverage");
+
+COVERAGE_OPTIONS.forEach((option, index) => {
+  const element = document.createElement("option");
+  element.value = index;
+  element.textContent = option.label;
+  coverageSelect.appendChild(element);
+});
+
+coverageSelect.value = "0";
+
+function renderPhotoPresets() {
+  const container = document.getElementById("photoPresets");
+  container.innerHTML = "";
+
+  PHOTO_PRESETS.forEach(count => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className =
+      "preset" +
+      (!packageState.custom.unlimited &&
+      packageState.custom.photos === count ? " active" : "");
+
+    button.textContent = count;
+    button.addEventListener("click", () => {
+      packageState.custom.photos = count;
+      packageState.custom.unlimited = false;
+      document.getElementById("customPhotoCount").value = count;
+      renderPhotoPresets();
+      updateAll();
+    });
+
+    container.appendChild(button);
+  });
+}
+
+document.getElementById("unlimitedButton").addEventListener("click", () => {
+  packageState.custom.unlimited = true;
+
+  const twoHourIndex = COVERAGE_OPTIONS.findIndex(
+    option => option.minutes === 120
+  );
+
+  if (getCoverageOption().minutes < 120) {
+    coverageSelect.value = String(twoHourIndex);
+  }
+
+  document.getElementById("customPhotoCount").value = 200;
+  renderPhotoPresets();
+  updateAll();
+});
+
+document.getElementById("customPhotoCount").addEventListener("input", event => {
+  const value = Math.max(1, Number(event.target.value) || 1);
+
+  packageState.custom.photos = value;
+  packageState.custom.unlimited = false;
+
+  renderPhotoPresets();
+  updateAll();
+});
+
+coverageSelect.addEventListener("change", () => {
+  updateAll();
+});
+
+
+/* =========================================
+   SECOND SHOOTER CONTROLS
+========================================= */
+
+["custom", "half"].forEach(key => {
+  const checkbox = document.getElementById(
+    key === "custom" ? "customSecond" : "halfSecond"
+  );
+
+  checkbox.addEventListener("change", () => {
+    packageState[key].secondShooter = checkbox.checked;
+
+    document.getElementById(
+      key === "custom" ? "customSecondControls" : "halfSecondControls"
+    ).hidden = !checkbox.checked;
+
+    updateAll();
+  });
+});
+
+
+/* =========================================
+   COUNTERS
+========================================= */
+
+document.querySelectorAll("[data-counter]").forEach(button => {
+  button.addEventListener("click", () => {
+    const key = button.dataset.counter;
+    const change = Number(button.dataset.change);
+
+    if (key === "events") {
+      packageState.multi.events = Math.min(
+        5,
+        Math.max(1, packageState.multi.events + change)
+      );
+
+      document.getElementById("eventCount").textContent =
+        packageState.multi.events;
+    }
+
+    if (key === "customSecondHours") {
+      packageState.custom.secondHours = Math.min(
+        20,
+        Math.max(1, packageState.custom.secondHours + change)
+      );
+      document.getElementById("customSecondHours").textContent =
+        packageState.custom.secondHours;
+    }
+
+    if (key === "halfSecondHours") {
+      packageState.half.secondHours = Math.min(
+        20,
+        Math.max(1, packageState.half.secondHours + change)
+      );
+      document.getElementById("halfSecondHours").textContent =
+        packageState.half.secondHours;
+    }
+
+    if (key === "film35") {
+      film35Increments = Math.max(1, film35Increments + change);
+    }
+
+    if (key === "instant") {
+      instantIncrements = Math.max(1, instantIncrements + change);
+    }
+
+    updateAll();
+  });
+});
+
+
+/* =========================================
+   FILM OPTIONS
+========================================= */
+
+document.getElementById("film35Enabled").addEventListener("change", event => {
+  document.getElementById("film35Controls").hidden = !event.target.checked;
+  updateAll();
+});
+
+document.getElementById("instantEnabled").addEventListener("change", event => {
+  document.getElementById("instantControls").hidden = !event.target.checked;
+  updateAll();
+});
+
+
+/* =========================================
+   PACKAGE ADD-ONS
+========================================= */
+
+document.querySelectorAll(".book-option").forEach(checkbox => {
+  checkbox.addEventListener("change", () => {
+    packageState[checkbox.dataset.package].book = checkbox.checked;
+    updateAll();
+  });
+});
+
+document.querySelectorAll(".style-option").forEach(checkbox => {
+  checkbox.addEventListener("change", () => {
+    selectedStyles[checkbox.value] = checkbox.checked;
+    updateAll();
+  });
+});
+
+
+/* =========================================
+   PHOTO COUNTS AND RUSH OPTIONS
+========================================= */
+
+const photoInputs = [
+  ["halfPhotoCount", "half"],
+  ["fullPhotoCount", "full"],
+  ["multiPhotoCount", "multi"]
+];
+
+photoInputs.forEach(([id, key]) => {
+  document.getElementById(id).addEventListener("input", event => {
+    const value = Math.max(1, Number(event.target.value) || 1);
+
+    if (key === "multi") {
+      packageState.multi.photosPerEvent = value;
+    } else {
+      packageState[key].photos = value;
+    }
+
+    updateAll();
+  });
+});
+
+const rushInputs = [
+  ["customRush", "custom", "customRushPrice"],
+  ["halfRush", "half", "halfRushPrice"],
+  ["fullRush", "full", "fullRushPrice"],
+  ["multiRush", "multi", "multiRushPrice"]
+];
+
+rushInputs.forEach(([id, key]) => {
+  document.getElementById(id).addEventListener("change", event => {
+    packageState[key].rush = event.target.value;
+    updateAll();
+  });
+});
+
+
+/* =========================================
+   LOCATION AND PERMIT FEES
+========================================= */
+
+document.querySelectorAll('input[name="location"]').forEach(radio => {
+  radio.addEventListener("change", () => {
+    selectedLocationFee = Number(radio.value);
+    selectedLocationName = radio.dataset.name;
+    selectedLocationIsCustom = selectedLocationFee === -1;
+
+    const isBanffPark = selectedLocationName === "Banff National Park";
+
+    document.getElementById("moraineOption").hidden = !isBanffPark;
+    document.getElementById("customPermitField").hidden =
+      !selectedLocationIsCustom;
+
+    if (!isBanffPark) {
+      document.getElementById("moraineSurcharge").checked = false;
+    }
+
+    updateAll();
+  });
+});
+
+document.getElementById("includePermit").addEventListener("change", updateAll);
+document.getElementById("moraineSurcharge").addEventListener("change", updateAll);
+
+document.getElementById("customPermitAmount").addEventListener("input", event => {
+  customPermitAmount = Math.max(0, Number(event.target.value) || 0);
+  updateAll();
+});
+
+document.getElementById("permitSection").addEventListener("toggle", updateAll);
+
+
+/* =========================================
+   TRAVEL SECTION
+========================================= */
+
+document.getElementById("includeTravel").addEventListener("change", updateAll);
+document.getElementById("travelSection").addEventListener("toggle", updateAll);
+
+document.getElementById("manualKm").addEventListener("input", event => {
+  const km = Math.max(0, Number(event.target.value) || 0);
+
+  travelFee = Math.round(km * PRICES.travelPerKm * 100) / 100;
+
+  updateAll();
+});
+
+let stopCount = 0;
+
+document.getElementById("addStop").addEventListener("click", () => {
+  stopCount++;
+
+  const row = document.createElement("div");
+  row.className = "stop-row";
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.placeholder = `Additional location ${stopCount}`;
+  input.className = "additional-stop";
+
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "small-button";
+  remove.textContent = "Remove";
+
+  remove.addEventListener("click", () => row.remove());
+
+  row.appendChild(input);
+  row.appendChild(remove);
+
+  document.getElementById("additionalStops").appendChild(row);
+});
+
+
+/* =========================================
+   MAIN CALCULATIONS AND DISPLAY
+========================================= */
+
+function updateAll() {
+  // Custom package
+  const coveragePrice = getCustomCoveragePrice();
+  const customPhotoPrice = getCustomPhotoPrice();
+
+  document.getElementById("coveragePrice").textContent =
+    money(coveragePrice);
+
+  document.getElementById("customPhotoPrice").textContent =
+    packageState.custom.unlimited
+      ? "$600 — Unlimited"
+      : money(customPhotoPrice);
+
+  document.getElementById("unlimitedNote").textContent =
+    packageState.custom.unlimited
+      ? "Unlimited selection requires at least 2 hours of coverage. Coverage has been adjusted if necessary."
+      : "Additional edited photos beyond your selected amount: $3 each.";
+
+  document.getElementById("customStarting").textContent =
+    money(coveragePrice + customPhotoPrice) + "+";
+
+  // Second shooter
+  document.getElementById("customSecondPrice").textContent =
+    money(getSecondShooterCost("custom"));
+
+  document.getElementById("halfSecondPrice").textContent =
+    money(getSecondShooterCost("half"));
+
+  // Film exposure counts
+  document.getElementById("film35Count").textContent =
+    film35Increments * 36;
+
+  document.getElementById("film35Price").textContent =
+    money(film35Increments * PRICES.film35);
+
+  document.getElementById("instantCount").textContent =
+    instantIncrements * 50;
+
+  document.getElementById("instantPrice").textContent =
+    money(instantIncrements * PRICES.instant);
+
+  // Multi-event package
+  packageState.multi.base =
+    packageState.multi.events * PRICES.multiPerEvent;
+
+  // Permit and travel
+  const permit = getPermitFee();
+  const travel = getTravelFee();
+
+  document.getElementById("permitStatus").textContent =
+    permit > 0
+      ? `${selectedLocationName}: ${money(permit)} included in totals.`
+      : selectedLocationIsCustom &&
+        document.getElementById("includePermit").checked
+        ? "Enter a confirmed custom fee to include it in totals."
+        : "Location fee not included in totals.";
+
+  document.getElementById("travelFeeDisplay").textContent =
+    money(travelFee);
+
+  document.getElementById("travelStatus").textContent =
+    travel > 0
+      ? "Travel estimate included in package totals."
+      : "Not included in package totals.";
+
+  // Rush option availability and amounts
+  rushInputs.forEach(([selectId, key, priceId]) => {
+    const count = getPhotoCount(key);
+
+    setRushOptions(selectId, priceId, count, key);
+
+    document.getElementById(priceId).textContent =
+      money(getPackageRush(key));
+  });
+
+  // Package totals
+  ["custom", "half", "full", "multi"].forEach(key => {
+    const total = getPackageTotal(key);
+
+    document.getElementById(`${key}Total`).textContent = money(total);
+
+    const breakdown = [
+      `Package: ${money(getPackageBase(key))}`,
+      `Second shooter: ${money(getSecondShooterCost(key))}`,
+      `Photobook / USB: ${money(packageState[key].book ? PRICES.photobook : 0)}`,
+      `Editing styles: ${money(getStylesTotal())}`,
+      `Film: ${money(getFilmTotal())}`,
+      `Expedited editing: ${money(getPackageRush(key))}`,
+      `Location: ${money(permit)}`,
+      `Travel: ${money(travel)}`
+    ];
+
+    document.getElementById(`${key}Breakdown`).textContent =
+      breakdown.join(" · ");
+  });
+}
+
+
+/* =========================================
+   REQUEST SUMMARY
+========================================= */
+
+function createSummary(key) {
+  const names = {
+    custom: "Customized Photography",
+    half: "Half-Day Wedding Coverage",
+    full: "Full-Day Wedding Coverage",
+    multi: "Multi-Event Wedding Coverage"
+  };
+
+  const lines = [
+    "PHOTOGRAPHY PACKAGE REQUEST",
+    "",
+    `Package: ${names[key]}`,
+    `Estimated total: ${money(getPackageTotal(key))}`,
+    ""
+  ];
+
+  if (key === "custom") {
+    lines.push(`Coverage: ${getCoverageOption().label}`);
+    lines.push(
+      `Edited photos: ${
+        packageState.custom.unlimited
+          ? "Unlimited"
+          : packageState.custom.photos
+      }`
+    );
+  } else if (key === "multi") {
+    lines.push(`Events: ${packageState.multi.events}`);
+    lines.push(`Photos per event: ${packageState.multi.photosPerEvent}`);
+  } else {
+    lines.push(`Edited photos for rush calculation: ${getPhotoCount(key)}`);
+  }
+
+  if (packageState[key].rush) {
+    lines.push(`Requested turnaround: ${packageState[key].rush}`);
+  }
+
+  lines.push("");
+  lines.push(`Location: ${selectedLocationName}`);
+  lines.push(`Location fee included: ${money(getPermitFee())}`);
+  lines.push(`Travel fee included: ${money(getTravelFee())}`);
+
+  return lines.join("\n");
+}
+
+document.querySelectorAll("[data-request]").forEach(button => {
+  button.addEventListener("click", () => {
+    const key = button.dataset.request;
+
+    document.getElementById("summaryText").textContent =
+      createSummary(key);
+
+    const summary = document.getElementById("requestSummary");
+    summary.style.display = "block";
+    summary.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+
+document.getElementById("copySummary").addEventListener("click", async () => {
+  const text = document.getElementById("summaryText").textContent;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById("copySummary").textContent = "Copied!";
+  } catch {
+    document.getElementById("copySummary").textContent =
+      "Select and copy the summary above";
+  }
+});
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+renderPhotoPresets();
+updateAll();
+
+</script>
+</body>
+</html>
