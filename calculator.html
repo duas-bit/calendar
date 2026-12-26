@@ -213,7 +213,7 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
   <td class="not-included">—</td>
   <td><span class="included">✓ Engagement pre-shoot</span><br><span class="included">✓ Private couples photoshoot</span></td>
   <td><span class="included">✓ Engagement pre-shoot</span><br><span class="included">✓ Private couples photoshoot</span></td>
-  <td><span class="included">✓ Engagement pre-shoot per event</span><br><span class="included">✓ Private couples photoshoot per event</span></td>
+  <td><span class="included">✓ Engagement pre-shoot per event</span><br><span class="included">✓ Private couples photoshoot per event</span><br><span class="included">✓ Full folder of colour-graded RAW photos</span></td>
 </tr>
 
 <tr>
@@ -498,7 +498,7 @@ function updateRushSelect(key){
   options.forEach(value=>{
     const opt=document.createElement("option");
     opt.value=value;
-    opt.textContent=value||"Standard turnaround";
+    opt.textContent=value||"Standard turnaround (4-6 weeks)";
     select.appendChild(opt);
   });
   packageState[key].rush=options.includes(previous)?previous:"";
