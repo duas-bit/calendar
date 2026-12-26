@@ -236,21 +236,18 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
   <td><span class="included">✓ Included per event</span></td>
 </tr>
 
+<tr>
+  <td class="feature"><div class="feature-title">Photobook / USB</div><div class="feature-description">Optional keepsake for your gallery</div></td>
+  <td><label class="check-option book-option"><input type="checkbox" class="book-option-input" data-package="custom"><span>Include photobook / USB <span class="option-price">$100</span></span></label></td>
+  <td><label class="check-option book-option"><input type="checkbox" class="book-option-input" data-package="half"><span>Include photobook / USB <span class="option-price">$100</span></span></label></td>
+  <td><label class="check-option book-option"><input type="checkbox" class="book-option-input" data-package="full"><span>Include photobook / USB <span class="option-price">$100</span></span></label></td>
+  <td><span class="included">✓ Automatically included</span></td>
+</tr>
+
 <tr class="shared-row">
   <td class="feature"><div class="feature-title">Additional services</div><div class="feature-description">Optional extras and keepsakes</div></td>
   <td colspan="4">
     <div class="shared-services">
-      <div>
-        <div class="service-subheading">Photobook / USB</div>
-        <div class="book-grid">
-          <label class="check-option book-option"><input type="checkbox" class="book-option-input" data-package="custom"><span>Customized <span class="option-price">$100</span></span></label>
-          <label class="check-option book-option"><input type="checkbox" class="book-option-input" data-package="half"><span>Half-Day <span class="option-price">$100</span></span></label>
-          <label class="check-option book-option"><input type="checkbox" class="book-option-input" data-package="full"><span>Full-Day <span class="option-price">$100</span></span></label>
-          <div><span class="included">✓ Multi-Event included</span></div>
-        </div>
-      </div>
-
-      <div class="service-divider"></div>
 
       <div>
         <div class="service-subheading">35mm film photography</div>
@@ -561,7 +558,6 @@ function update(){
   $("customPhotoPrice").textContent=packageState.custom.unlimited
     ? "$600 — Unlimited"
     : money(customPhotoPrice());
-  $("customStarting").textContent=money(packageBase("custom"))+"+";
 
   $("customSecondPrice").textContent=money(secondShooterCost("custom"));
   $("halfSecondPrice").textContent=money(secondShooterCost("half"));
