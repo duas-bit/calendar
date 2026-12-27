@@ -109,8 +109,12 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 .field label {display:block;margin-bottom:6px;font-size:12px;font-weight:600}
 .field small {display:block;margin-top:5px;color:var(--muted);font-size:10px;line-height:1.5}
 .extra-surcharge {margin:12px 0 0 23px}
-.stop-row {display:flex;gap:7px;margin:8px 0}
-.stop-row input {flex:1}
+.stop-row {display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.stop-row input {flex:1;min-width:180px}
+.verification-controls {display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:7px}
+.verification-controls select {flex:1;min-width:220px;max-width:100%;padding:8px;border:1px solid var(--line);border-radius:5px;background:#fff;font:inherit;font-size:12px}
+.verification-status {font-size:11px;color:var(--muted)}
+.location-confirmed {border-color:#8ba58b!important;background:#f6faf5!important}
 .small-button {padding:8px 11px;border:1px solid var(--line);border-radius:5px;background:white;font-size:11px}
 .travel-result {margin-top:13px;padding:12px;border-radius:6px;background:#f7f5f0;font-size:12px}
 .travel-result strong {display:block;margin-top:4px;font-size:20px}
@@ -441,15 +445,21 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
   </div>
   <div class="fee-content" id="travelContent" hidden>
     <p>Search for your shoot location by venue name or address. Add additional stops in the order you plan to visit them.</p>
-    <div class="field">
+    <div class="field location-entry">
       <label for="firstStop">Shoot location / first stop</label>
       <input type="text" id="firstStop" maxlength="200" placeholder="Enter a venue, landmark or address" autocomplete="off">
+      <div class="verification-controls" id="firstStopVerification">
+        <button type="button" class="small-button verify-location">Verify location</button>
+        <select class="location-matches" aria-label="Choose the matching address" hidden></select>
+        <button type="button" class="small-button confirm-location" hidden>Confirm this location</button>
+        <span class="verification-status" aria-live="polite"></span>
+      </div>
     </div>
     <div class="field">
       <label>Additional shoot locations</label>
       <div id="additionalStops"></div>
       <button type="button" class="small-button" id="addStop">+ Add another location</button>
-      <small>Enter locations in the order they will be visited. Your starting point is used privately for the calculation.</small>
+      <small>Verify and confirm each address so the calculator uses the location you intended. Your starting point is kept private.</small>
     </div>
     <button type="button" class="small-button" id="calculateTravel">Calculate travel fee</button>
     <div class="travel-result" aria-live="polite">
@@ -636,7 +646,7 @@ function update(){
 
   $("travelFeeDisplay").textContent=travelCalculated?money(travelFee):"—";
   $("travelStatus").textContent=travelCalculated
-    ? (travel>0 ? "Travel estimate included in package totals." : "No travel fee applies; the outward journey is within the 15-minute allowance.")
+    ? (travel>0 ? "Travel estimate included in package totals." : "No additional travel fee.")
     : travelStatusMessage;
 
   ["custom","half","full","multi"].forEach(key=>{
@@ -782,15 +792,133 @@ $("customPermitAmount").addEventListener("input",e=>{
 
 let stopCount=0;
 let travelRequestPending=false;
+let activeVerification=null;
+let verificationRequestPending=false;
 
 function invalidateTravelEstimate(){
   travelCalculated=false;
   travelFee=0;
-  travelStatusMessage="Locations changed. Calculate the travel fee again.";
+  travelStatusMessage="Locations changed. Verify and confirm them, then calculate the travel fee again.";
   update();
 }
 
-$("firstStop").addEventListener("input",invalidateTravelEstimate);
+function clearLocationConfirmation(input, controls){
+  delete input.dataset.confirmedAddress;
+  input.classList.remove("location-confirmed");
+  const select=controls.querySelector(".location-matches");
+  const confirm=controls.querySelector(".confirm-location");
+  const status=controls.querySelector(".verification-status");
+  select.hidden=true;
+  select.innerHTML="";
+  confirm.hidden=true;
+  status.textContent="";
+  const verify=controls.querySelector(".verify-location");
+  verify.disabled=false;
+  verify.textContent="Verify location";
+}
+
+function attachLocationVerification(input, controls){
+  const verify=controls.querySelector(".verify-location");
+  const select=controls.querySelector(".location-matches");
+  const confirm=controls.querySelector(".confirm-location");
+  const status=controls.querySelector(".verification-status");
+
+  input.addEventListener("input",()=>{
+    clearLocationConfirmation(input,controls);
+    invalidateTravelEstimate();
+  });
+
+  verify.addEventListener("click",()=>{
+    const query=input.value.trim();
+    if(!query){status.textContent="Enter a location first.";input.focus();return;}
+    if(verificationRequestPending){status.textContent="Please wait for the current location check.";return;}
+    verificationRequestPending=true;
+    activeVerification={input,controls};
+    verify.disabled=true;
+    verify.textContent="Checking…";
+    status.textContent="Checking the address…";
+    select.hidden=true;
+    confirm.hidden=true;
+    const old=document.getElementById("locationJsonpScript");
+    if(old) old.remove();
+    const script=document.createElement("script");
+    script.id="locationJsonpScript";
+    script.onerror=()=>finishVerificationError("We couldn't verify this location. Please try again.");
+    const params=new URLSearchParams({callback:"handleLocationVerification",action:"resolveLocation",location:query});
+    script.src=TRAVEL_SCRIPT_URL+"?"+params.toString();
+    document.body.appendChild(script);
+    window.setTimeout(()=>{
+      if(verificationRequestPending) finishVerificationError("The location check timed out. Please try again.");
+    },25000);
+  });
+
+  select.addEventListener("change",()=>{
+    confirm.hidden=!select.value;
+  });
+  confirm.addEventListener("click",()=>{
+    const chosen=select.value;
+    if(!chosen)return;
+    input.value=chosen;
+    input.dataset.confirmedAddress=chosen;
+    input.classList.add("location-confirmed");
+    status.textContent="Location confirmed.";
+    select.hidden=true;
+    confirm.hidden=true;
+    verify.disabled=false;
+    verify.textContent="Change location";
+    invalidateTravelEstimate();
+  });
+}
+
+function finishVerificationError(message){
+  if(!verificationRequestPending)return;
+  verificationRequestPending=false;
+  const script=document.getElementById("locationJsonpScript");
+  if(script)script.remove();
+  if(activeVerification){
+    const controls=activeVerification.controls;
+    const verify=controls.querySelector(".verify-location");
+    verify.disabled=false;
+    verify.textContent="Verify location";
+    controls.querySelector(".verification-status").textContent=message;
+  }
+  activeVerification=null;
+}
+
+window.handleLocationVerification=function(result){
+  if(!verificationRequestPending||!activeVerification)return;
+  verificationRequestPending=false;
+  const script=document.getElementById("locationJsonpScript");
+  if(script)script.remove();
+  const {input,controls}=activeVerification;
+  activeVerification=null;
+  const verify=controls.querySelector(".verify-location");
+  const select=controls.querySelector(".location-matches");
+  const confirm=controls.querySelector(".confirm-location");
+  const status=controls.querySelector(".verification-status");
+  verify.disabled=false;
+  verify.textContent="Verify location";
+  select.innerHTML="";
+  if(!result||!result.ok||!Array.isArray(result.matches)||!result.matches.length){
+    status.textContent=(result&&result.message)||"No matching address found. Try adding the city or postal code.";
+    return;
+  }
+  result.matches.forEach((match,index)=>{
+    const option=document.createElement("option");
+    option.value=match.address;
+    option.textContent=match.address;
+    if(index===0)option.selected=true;
+    select.appendChild(option);
+  });
+  select.hidden=false;
+  confirm.hidden=false;
+  status.textContent=result.matches.length===1
+    ? "Check the address below, then confirm it."
+    : `${result.matches.length} possible matches found. Choose the correct one, then confirm it.`;
+};
+
+const firstInput=$("firstStop");
+attachLocationVerification(firstInput,$("firstStopVerification"));
 
 function addTravelStop(){
   const currentStops=$("additionalStops").querySelectorAll(".stop-row").length;
@@ -808,7 +936,10 @@ function addTravelStop(){
   input.autocomplete="off";
   input.placeholder=`Additional location ${stopCount}`;
   input.setAttribute("aria-label",`Additional shoot location ${stopCount}`);
-  input.addEventListener("input",invalidateTravelEstimate);
+  const controls=document.createElement("div");
+  controls.className="verification-controls";
+  controls.innerHTML='<button type="button" class="small-button verify-location">Verify location</button><select class="location-matches" aria-label="Choose the matching address" hidden></select><button type="button" class="small-button confirm-location" hidden>Confirm this location</button><span class="verification-status" aria-live="polite"></span>';
+  attachLocationVerification(input,controls);
   const remove=document.createElement("button");
   remove.type="button";
   remove.className="small-button";
@@ -817,13 +948,12 @@ function addTravelStop(){
     row.remove();
     invalidateTravelEstimate();
   });
-  row.append(input,remove);
+  row.append(input,remove,controls);
   $("additionalStops").appendChild(row);
 }
 
 $("addStop").addEventListener("click",addTravelStop);
 
-// JSONP callback used by the deployed Apps Script web app.
 window.handleTravelQuote=function(result){
   const script=$("travelJsonpScript");
   if(script) script.remove();
@@ -834,12 +964,12 @@ window.handleTravelQuote=function(result){
   if(!result || !result.ok || typeof result.travelFee!=="number"){
     travelCalculated=false;
     travelFee=0;
-    travelStatusMessage=(result && result.message) || "We couldn't calculate this route. Check the locations and try again.";
+    travelStatusMessage=(result && result.message) || "We couldn't calculate this route. Check the confirmed locations and try again.";
   } else {
     travelCalculated=true;
     travelFee=Math.max(0,Math.round(result.travelFee*100)/100);
     travelStatusMessage=result.freeTravel
-      ? "No travel fee applies; the complete outward journey is 15 minutes or less."
+      ? "No additional travel fee."
       : "Travel estimate calculated and included in package totals when enabled.";
   }
   update();
@@ -847,19 +977,26 @@ window.handleTravelQuote=function(result){
 
 $("calculateTravel").addEventListener("click",()=>{
   if(travelRequestPending) return;
-  const first=$("firstStop").value.trim();
-  const additional=Array.from($("additionalStops").querySelectorAll("input"))
-    .map(input=>input.value.trim()).filter(Boolean);
-  const locations=[first,...additional].filter(Boolean);
-
-  if(!locations.length){
+  const inputs=[firstInput,...Array.from($("additionalStops").querySelectorAll(".stop-row input"))];
+  const entered=inputs.filter(input=>input.value.trim());
+  if(!entered.length){
     travelCalculated=false;
     travelFee=0;
     travelStatusMessage="Please enter at least one shoot location.";
     update();
-    $("firstStop").focus();
+    firstInput.focus();
     return;
   }
+  const unconfirmed=entered.filter(input=>!input.dataset.confirmedAddress);
+  if(unconfirmed.length){
+    travelCalculated=false;
+    travelFee=0;
+    travelStatusMessage="Verify and confirm each location before calculating travel.";
+    update();
+    unconfirmed[0].focus();
+    return;
+  }
+  const locations=entered.map(input=>input.dataset.confirmedAddress);
   if(locations.length>10){
     travelStatusMessage="You can enter up to 10 shoot locations.";
     update();
@@ -889,14 +1026,10 @@ $("calculateTravel").addEventListener("click",()=>{
     script.remove();
     update();
   };
-  const params=new URLSearchParams({
-    callback:"handleTravelQuote",
-    locations:JSON.stringify(locations)
-  });
+  const params=new URLSearchParams({callback:"handleTravelQuote",action:"travelQuote",locations:JSON.stringify(locations)});
   script.src=TRAVEL_SCRIPT_URL+"?"+params.toString();
   document.body.appendChild(script);
 
-  // Recover gracefully if the web app never responds.
   window.setTimeout(()=>{
     if(!travelRequestPending) return;
     travelRequestPending=false;
