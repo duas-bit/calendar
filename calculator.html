@@ -440,26 +440,22 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
     <label class="fee-toggle"><input type="checkbox" id="includeTravel"> Include this in comparison chart</label>
   </div>
   <div class="fee-content" id="travelContent" hidden>
-    <p>Add the shoot location and any additional stops to estimate travel. Your starting and return point is Northeast Calgary.</p>
-    <div class="field">
-      <label>Starting point</label>
-      <input type="text" value="Northeast Calgary, Alberta" disabled>
-    </div>
+    <p>Search for your shoot location by venue name or address. Add additional stops in the order you plan to visit them.</p>
     <div class="field">
       <label for="firstStop">Shoot location / first stop</label>
-      <input type="text" id="firstStop" placeholder="Enter an address or venue">
+      <input type="text" id="firstStop" maxlength="200" placeholder="Enter a venue, landmark or address" autocomplete="off">
     </div>
     <div class="field">
       <label>Additional shoot locations</label>
       <div id="additionalStops"></div>
       <button type="button" class="small-button" id="addStop">+ Add another location</button>
+      <small>Enter locations in the order they will be visited. Your starting point is used privately for the calculation.</small>
     </div>
-    <div class="field">
-      <label for="manualKm">Estimated total driving distance (round trip, km)</label>
-      <input type="number" id="manualKm" min="0" step="1" placeholder="Enter total kilometres">
-      <small>Draft mode: enter total driving distance manually. Automatic route estimates can be connected using Google Maps later.</small>
+    <button type="button" class="small-button" id="calculateTravel">Calculate travel fee</button>
+    <div class="travel-result" aria-live="polite">
+      Estimated travel fee<strong id="travelFeeDisplay">—</strong>
+      <span id="travelStatus">Enter your shoot location and calculate an estimate.</span>
     </div>
-    <div class="travel-result">Estimated travel fee<strong id="travelFeeDisplay">$0</strong><span id="travelStatus">Not included in package totals.</span></div>
   </div>
 </section>
 
@@ -509,6 +505,9 @@ let selectedLocationName="No location selected";
 let selectedLocationIsCustom=false;
 let customPermitAmount=0;
 let travelFee=0;
+let travelCalculated=false;
+let travelStatusMessage="Enter your shoot location and calculate an estimate.";
+const TRAVEL_SCRIPT_URL="https://script.google.com/macros/s/AKfycbwEzKFnt18n765n_oznooXkoSNhZ-r9IArsvAGrVNXHt9n6HQ6clwHUDjyzH1e9xHNwVQ/exec";
 
 const money = n => new Intl.NumberFormat("en-CA",{
   style:"currency",currency:"CAD",maximumFractionDigits:2
@@ -635,10 +634,10 @@ function update(){
       ? "Enter a confirmed custom fee to include it in totals."
       : "Location fee not included in totals.";
 
-  $("travelFeeDisplay").textContent=money(travelFee);
-  $("travelStatus").textContent=travel>0
-    ? "Travel estimate included in package totals."
-    : "Not included in package totals.";
+  $("travelFeeDisplay").textContent=travelCalculated?money(travelFee):"—";
+  $("travelStatus").textContent=travelCalculated
+    ? (travel>0 ? "Travel estimate included in package totals." : "No travel fee applies; the outward journey is within the 15-minute allowance.")
+    : travelStatusMessage;
 
   ["custom","half","full","multi"].forEach(key=>{
     updateRushSelect(key);
@@ -781,27 +780,135 @@ $("customPermitAmount").addEventListener("input",e=>{
   update();
 });
 
-$("manualKm").addEventListener("input",e=>{
-  const km=Math.max(0,Number(e.target.value)||0);
-  travelFee=Math.round(km*PRICES.travelPerKm*100)/100;
-  update();
-});
-
 let stopCount=0;
-$("addStop").addEventListener("click",()=>{
+let travelRequestPending=false;
+
+function invalidateTravelEstimate(){
+  travelCalculated=false;
+  travelFee=0;
+  travelStatusMessage="Locations changed. Calculate the travel fee again.";
+  update();
+}
+
+$("firstStop").addEventListener("input",invalidateTravelEstimate);
+
+function addTravelStop(){
+  const currentStops=$("additionalStops").querySelectorAll(".stop-row").length;
+  if(currentStops>=9){
+    travelStatusMessage="You can enter up to 10 shoot locations.";
+    update();
+    return;
+  }
   stopCount++;
   const row=document.createElement("div");
   row.className="stop-row";
   const input=document.createElement("input");
   input.type="text";
+  input.maxLength=200;
+  input.autocomplete="off";
   input.placeholder=`Additional location ${stopCount}`;
+  input.setAttribute("aria-label",`Additional shoot location ${stopCount}`);
+  input.addEventListener("input",invalidateTravelEstimate);
   const remove=document.createElement("button");
   remove.type="button";
   remove.className="small-button";
   remove.textContent="Remove";
-  remove.addEventListener("click",()=>row.remove());
+  remove.addEventListener("click",()=>{
+    row.remove();
+    invalidateTravelEstimate();
+  });
   row.append(input,remove);
   $("additionalStops").appendChild(row);
+}
+
+$("addStop").addEventListener("click",addTravelStop);
+
+// JSONP callback used by the deployed Apps Script web app.
+window.handleTravelQuote=function(result){
+  const script=$("travelJsonpScript");
+  if(script) script.remove();
+  travelRequestPending=false;
+  $("calculateTravel").disabled=false;
+  $("calculateTravel").textContent="Calculate travel fee";
+
+  if(!result || !result.ok || typeof result.travelFee!=="number"){
+    travelCalculated=false;
+    travelFee=0;
+    travelStatusMessage=(result && result.message) || "We couldn't calculate this route. Check the locations and try again.";
+  } else {
+    travelCalculated=true;
+    travelFee=Math.max(0,Math.round(result.travelFee*100)/100);
+    travelStatusMessage=result.freeTravel
+      ? "No travel fee applies; the complete outward journey is 15 minutes or less."
+      : "Travel estimate calculated and included in package totals when enabled.";
+  }
+  update();
+};
+
+$("calculateTravel").addEventListener("click",()=>{
+  if(travelRequestPending) return;
+  const first=$("firstStop").value.trim();
+  const additional=Array.from($("additionalStops").querySelectorAll("input"))
+    .map(input=>input.value.trim()).filter(Boolean);
+  const locations=[first,...additional].filter(Boolean);
+
+  if(!locations.length){
+    travelCalculated=false;
+    travelFee=0;
+    travelStatusMessage="Please enter at least one shoot location.";
+    update();
+    $("firstStop").focus();
+    return;
+  }
+  if(locations.length>10){
+    travelStatusMessage="You can enter up to 10 shoot locations.";
+    update();
+    return;
+  }
+
+  travelRequestPending=true;
+  travelCalculated=false;
+  travelFee=0;
+  travelStatusMessage="Calculating your travel estimate…";
+  $("calculateTravel").disabled=true;
+  $("calculateTravel").textContent="Calculating…";
+  update();
+
+  const oldScript=$("travelJsonpScript");
+  if(oldScript) oldScript.remove();
+  const script=document.createElement("script");
+  script.id="travelJsonpScript";
+  script.onerror=function(){
+    if(!travelRequestPending) return;
+    travelRequestPending=false;
+    travelCalculated=false;
+    travelFee=0;
+    travelStatusMessage="The travel calculator couldn't be reached. Please try again.";
+    $("calculateTravel").disabled=false;
+    $("calculateTravel").textContent="Calculate travel fee";
+    script.remove();
+    update();
+  };
+  const params=new URLSearchParams({
+    callback:"handleTravelQuote",
+    locations:JSON.stringify(locations)
+  });
+  script.src=TRAVEL_SCRIPT_URL+"?"+params.toString();
+  document.body.appendChild(script);
+
+  // Recover gracefully if the web app never responds.
+  window.setTimeout(()=>{
+    if(!travelRequestPending) return;
+    travelRequestPending=false;
+    travelCalculated=false;
+    travelFee=0;
+    travelStatusMessage="The travel estimate timed out. Please try again.";
+    $("calculateTravel").disabled=false;
+    $("calculateTravel").textContent="Calculate travel fee";
+    const pendingScript=$("travelJsonpScript");
+    if(pendingScript) pendingScript.remove();
+    update();
+  },30000);
 });
 
 function summary(key){
