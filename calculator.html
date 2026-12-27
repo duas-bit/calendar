@@ -66,6 +66,7 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 .preset.active {border-color:var(--accent);background:var(--accent-light)}
 .unlimited-option {position:relative;display:inline-block;margin-top:5px}
 .unlimited-option button {padding:7px 11px;border:1px solid var(--accent);border-radius:5px;background:var(--accent-light);font-size:11px}
+.unlimited-option button.active {background:var(--ink);border-color:var(--ink);color:white}
 .tooltip {position:absolute;bottom:calc(100% + 8px);left:50%;z-index:5;width:190px;padding:10px;border-radius:6px;background:#292929;color:white;font-size:11px;line-height:1.5;opacity:0;pointer-events:none;transform:translateX(-50%)}
 .unlimited-option:hover .tooltip {opacity:1}
 .check-option {display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12px;line-height:1.5}
@@ -354,36 +355,26 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 
 
 
-<tr>
-  <td class="feature"><div class="feature-title">Expedited delivery</div><div class="feature-description">Choose how many photos need a faster turnaround</div></td>
-  <td>
-    <label class="control-label" for="customRushPhotoCount">Number of photos to rush</label>
-    <input type="number" id="customRushPhotoCount" min="1" value="10">
-    <label class="control-label" for="customRush" style="margin-top:12px">Turnaround time</label>
-    <select id="customRush"></select>
-    <div class="cell-note" id="customRushPrice">$0</div>
-  </td>
-  <td>
-    <label class="control-label" for="halfRushPhotoCount">Number of photos to rush</label>
-    <input type="number" id="halfRushPhotoCount" min="1" value="200">
-    <label class="control-label" for="halfRush" style="margin-top:12px">Turnaround time</label>
-    <select id="halfRush"></select>
-    <div class="cell-note" id="halfRushPrice">$0</div>
-  </td>
-  <td>
-    <label class="control-label" for="fullRushPhotoCount">Number of photos to rush</label>
-    <input type="number" id="fullRushPhotoCount" min="1" value="400">
-    <label class="control-label" for="fullRush" style="margin-top:12px">Turnaround time</label>
-    <select id="fullRush"></select>
-    <div class="cell-note" id="fullRushPrice">$0</div>
-  </td>
-  <td>
-    <label class="control-label" for="multiRushPhotoCount">Total number of photos to rush</label>
-    <input type="number" id="multiRushPhotoCount" min="1" value="400">
-    <div class="cell-note">Across all selected events</div>
-    <label class="control-label" for="multiRush" style="margin-top:12px">Turnaround time</label>
-    <select id="multiRush"></select>
-    <div class="cell-note" id="multiRushPrice">$0</div>
+<tr class="shared-row">
+  <td class="feature"><div class="feature-title">Expedited delivery</div><div class="feature-description">Optional faster turnaround for selected photos</div></td>
+  <td colspan="4">
+    <div class="shared-options">
+      <label class="check-option"><input type="checkbox" id="rushEnabled"><span>Include expedited delivery</span></label>
+    </div>
+    <div id="rushControls" class="film-controls" hidden>
+      <div class="control-label">Number of photos to rush</div>
+      <div class="counter">
+        <button type="button" data-counter="rushPhotos" data-change="-1" aria-label="Decrease photos to rush">−</button>
+        <strong id="rushPhotoCount">1</strong>
+        <button type="button" data-counter="rushPhotos" data-change="1" aria-label="Increase photos to rush">+</button>
+      </div>
+      <div class="unlimited-option">
+        <button type="button" id="rushUnlimitedButton">Unlimited</button>
+      </div>
+      <label class="control-label" for="rushTurnaround" style="margin-top:12px">Turnaround time</label>
+      <select id="rushTurnaround" style="max-width:260px;margin:auto"></select>
+      <div class="cell-note" style="margin-top:8px">The expedited fee is calculated according to the selected package and number of photos.</div>
+    </div>
   </td>
 </tr>
 
@@ -501,11 +492,15 @@ for(let h=3;h<=20;h++){
 }
 
 const packageState = {
-  custom:{photos:10,unlimited:false,secondShooter:false,secondHours:1,book:false,rush:"",rushPhotos:10},
-  half:{photos:200,secondShooter:false,secondHours:1,book:false,rush:"",rushPhotos:200},
-  full:{photos:400,book:false,rush:"",rushPhotos:400},
-  multi:{events:2,photosPerEvent:200,rush:"",rushPhotos:400}
+  custom:{photos:10,unlimited:false,secondShooter:false,secondHours:1,book:false},
+  half:{photos:200,secondShooter:false,secondHours:1,book:false},
+  full:{photos:400,book:false},
+  multi:{events:2,photosPerEvent:200}
 };
+let rushEnabled=false;
+let rushPhotoCount=1;
+let rushUnlimited=false;
+let rushTurnaround="";
 
 let film35Increments=1;
 let instantIncrements=1;
@@ -535,18 +530,25 @@ function customPhotoPrice(){
   return packageState.custom.unlimited ? 600 : packageState.custom.photos*3;
 }
 
-function photoCount(key){
-  return packageState[key].rushPhotos;
-}
-
 function rushOptions(count){
   return count<=30
     ? ["","3 weeks","2 weeks","1 week","3 days"]
     : ["","3 weeks","2 weeks"];
 }
 
+function editedPhotoCount(key){
+  if(key==="custom") return packageState.custom.unlimited?200:packageState.custom.photos;
+  if(key==="multi") return packageState.multi.photosPerEvent*packageState.multi.events;
+  return packageState[key].photos;
+}
+
+function rushPhotoCountFor(key){
+  if(!rushEnabled) return 0;
+  return rushUnlimited?editedPhotoCount(key):rushPhotoCount;
+}
+
 function rushPrice(count,time){
-  if(!time) return 0;
+  if(!rushEnabled || !time) return 0;
   if(count<=30){
     return {"3 weeks":20,"2 weeks":30,"1 week":35,"3 days":40}[time]||0;
   }
@@ -554,10 +556,9 @@ function rushPrice(count,time){
   return base*({"3 weeks":1.25,"2 weeks":1.5}[time]||0);
 }
 
-function updateRushSelect(key){
-  const select=$(key+"Rush");
-  const previous=packageState[key].rush;
-  const options=rushOptions(photoCount(key));
+function updateRushSelect(){
+  const select=$("rushTurnaround");
+  const options=rushOptions(rushUnlimited?31:rushPhotoCount);
   select.innerHTML="";
   options.forEach(value=>{
     const opt=document.createElement("option");
@@ -565,9 +566,8 @@ function updateRushSelect(key){
     opt.textContent=value||"Standard turnaround (4-6 weeks)";
     select.appendChild(opt);
   });
-  packageState[key].rush=options.includes(previous)?previous:"";
-  select.value=packageState[key].rush;
-  $(key+"RushPrice").textContent=money(rushPrice(photoCount(key),packageState[key].rush));
+  if(!options.includes(rushTurnaround)) rushTurnaround="";
+  select.value=rushTurnaround;
 }
 
 function stylesTotal(){
@@ -604,7 +604,7 @@ function packageBase(key){
 }
 
 function packageRush(key){
-  return rushPrice(photoCount(key),packageState[key].rush);
+  return rushPrice(rushPhotoCountFor(key),rushTurnaround);
 }
 
 function packageTotal(key){
@@ -649,8 +649,10 @@ function update(){
     ? (travel>0 ? "Travel estimate included in package totals." : "No additional travel fee.")
     : travelStatusMessage;
 
+  updateRushSelect();
+  $("rushPhotoCount").textContent=rushUnlimited?"Unlimited":rushPhotoCount;
+  $("rushUnlimitedButton").classList.toggle("active",rushUnlimited);
   ["custom","half","full","multi"].forEach(key=>{
-    updateRushSelect(key);
     const total=packageTotal(key);
     $(key+"Total").textContent=money(total);
     const breakdown=[
@@ -679,11 +681,18 @@ document.querySelectorAll("[data-photo-preset]").forEach(button=>{
   });
 });
 
-["custom","half","full","multi"].forEach(key=>{
-  $(key+"RushPhotoCount").addEventListener("input",e=>{
-    packageState[key].rushPhotos=Math.max(1,Number(e.target.value)||1);
-    update();
-  });
+$("rushEnabled").addEventListener("change",e=>{
+  rushEnabled=e.target.checked;
+  $("rushControls").hidden=!rushEnabled;
+  update();
+});
+$("rushUnlimitedButton").addEventListener("click",()=>{
+  rushUnlimited=!rushUnlimited;
+  update();
+});
+$("rushTurnaround").addEventListener("change",e=>{
+  rushTurnaround=e.target.value;
+  update();
 });
 
 $("unlimitedButton").addEventListener("click",()=>{
@@ -708,10 +717,11 @@ document.querySelectorAll("[data-counter]").forEach(button=>{
     }
     if(key==="customPhotos"){
       packageState.custom.unlimited=false;
-      packageState.custom.photos=Math.min(1000,Math.max(10,packageState.custom.photos+change*10));
+      packageState.custom.photos=Math.min(200,Math.max(1,packageState.custom.photos+change));
       $("customPhotoCountLabel").textContent=packageState.custom.photos;
       document.querySelectorAll("[data-photo-preset]").forEach(b=>b.classList.toggle("active",Number(b.dataset.photoPreset)===packageState.custom.photos));
     }
+    if(key==="rushPhotos" && !rushUnlimited) rushPhotoCount=Math.min(400,Math.max(1,rushPhotoCount+change));
     if(key==="events") packageState.multi.events=Math.min(5,Math.max(2,packageState.multi.events+change));
     if(key==="customSecondHours") packageState.custom.secondHours=Math.min(20,Math.max(1,packageState.custom.secondHours+change));
     if(key==="halfSecondHours") packageState.half.secondHours=Math.min(20,Math.max(1,packageState.half.secondHours+change));
@@ -753,13 +763,6 @@ $("film35Enabled").addEventListener("change",e=>{
 $("instantEnabled").addEventListener("change",e=>{
   $("instantControls").hidden=!e.target.checked;
   update();
-});
-
-["custom","half","full","multi"].forEach(key=>{
-  $(key+"Rush").addEventListener("change",e=>{
-    packageState[key].rush=e.target.value;
-    update();
-  });
 });
 
 $("includePermit").addEventListener("change",e=>{
@@ -1057,8 +1060,10 @@ function summary(key){
   } else {
     lines.push(`Edited photos: ${packageState[key].photos}`);
   }
-  lines.push(`Photos requested for expedited delivery: ${packageState[key].rushPhotos}`);
-  if(packageState[key].rush) lines.push(`Requested turnaround: ${packageState[key].rush}`);
+  if(rushEnabled){
+    lines.push(`Photos requested for expedited delivery: ${rushUnlimited?"All selected package photos":rushPhotoCountFor(key)}`);
+    if(rushTurnaround) lines.push(`Requested turnaround: ${rushTurnaround}`);
+  }
   lines.push("",`Location: ${selectedLocationName}`,`Location fee: ${money(permitFee())}`,`Travel fee: ${money(activeTravelFee())}`);
   return lines.join("\n");
 }
