@@ -79,7 +79,14 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 .rush-note {margin-top:7px;color:var(--muted);font-size:10px;line-height:1.5}
 .total-row td {background:#fbf7ef}
 .total-amount {font-size:24px;font-weight:700}
-.total-caption {margin-top:5px;color:var(--muted);font-size:10px;line-height:1.5}
+.total-caption {
+  margin-top:7px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.65;
+  white-space:pre-line;
+  text-align:left;
+}
 .request-button {width:100%;margin-top:13px;padding:11px 9px;border:0;border-radius:5px;background:var(--ink);color:white;font-size:11px;font-weight:700;letter-spacing:.5px}
 .request-button:hover {background:var(--accent);color:var(--ink)}
 .shared-row td:not(.feature) {text-align:center}
@@ -784,7 +791,17 @@ function permitFee(){
 }
 
 function activeTravelFee(){
-  return $("includeTravel").checked?travelFee:0;
+  return $("includeTravel").checked && travelCalculated
+    ? travelFee
+    : 0;
+}
+
+function refreshAllEstimates(){
+  update();
+
+  if(typeof updateVideo === "function"){
+    updateVideo();
+  }
 }
 
 function secondShooterCost(key){
@@ -852,16 +869,19 @@ function update(){
     const total=packageTotal(key);
     $(key+"Total").textContent=money(total);
     const breakdown=[
-      `Package ${money(packageBase(key))}`,
-      `Second shooter ${money(secondShooterCost(key))}`,
-      `Photobook ${money(packageState[key].book?100:0)}`,
-      `Editing styles ${money(stylesTotal())}`,
-      `Film ${money(filmTotal())}`,
-      `Rush ${money(packageRush(key))}`,
-      `Location ${money(permit)}`,
-      `Travel ${money(travel)}`
+      `Package and selected add-ons: ${money(
+        packageBase(key)
+        +secondShooterCost(key)
+        +(packageState[key].book?PRICES.photobook:0)
+        +stylesTotal()
+        +filmTotal()
+        +packageRush(key)
+      )}`,
+      `Permit fee: ${money(permit)}`,
+      `Travel fee: ${money(travel)}`
     ];
-    $(key+"Breakdown").textContent=breakdown.join(" · ");
+    
+    $(key+"Breakdown").textContent=breakdown.join("\n");
   });
 }
 
@@ -963,11 +983,12 @@ $("instantEnabled").addEventListener("change",e=>{
 
 $("includePermit").addEventListener("change",e=>{
   $("permitContent").hidden=!e.target.checked;
-  update();
+  refreshAllEstimates();
 });
+
 $("includeTravel").addEventListener("change",e=>{
   $("travelContent").hidden=!e.target.checked;
-  update();
+  refreshAllEstimates();
 });
 
 document.querySelectorAll('input[name="location"]').forEach(radio=>{
@@ -975,18 +996,25 @@ document.querySelectorAll('input[name="location"]').forEach(radio=>{
     selectedLocationFee=Number(radio.value);
     selectedLocationName=radio.dataset.name;
     selectedLocationIsCustom=selectedLocationFee===-1;
+
     const banff=selectedLocationName==="Banff National Park";
+
     $("moraineOption").hidden=!banff;
     $("customPermitField").hidden=!selectedLocationIsCustom;
-    if(!banff) $("moraineSurcharge").checked=false;
-    update();
+
+    if(!banff){
+      $("moraineSurcharge").checked=false;
+    }
+
+    refreshAllEstimates();
   });
 });
 
-$("moraineSurcharge").addEventListener("change",update);
+$("moraineSurcharge").addEventListener("change",refreshAllEstimates);
+
 $("customPermitAmount").addEventListener("input",e=>{
   customPermitAmount=Math.max(0,Number(e.target.value)||0);
-  update();
+  refreshAllEstimates();
 });
 
 let stopCount=0;
@@ -998,7 +1026,7 @@ function invalidateTravelEstimate(){
   travelCalculated=false;
   travelFee=0;
   travelStatusMessage="Locations changed. Verify and confirm them, then calculate the travel fee again.";
-  update();
+  refreshAllEstimates();
 }
 
 function clearLocationConfirmation(input, controls){
@@ -1171,7 +1199,7 @@ window.handleTravelQuote=function(result){
       ? "No additional travel fee."
       : "Travel estimate calculated and included in package totals when enabled.";
   }
-  update();
+  refreshAllEstimates();
 };
 
 $("calculateTravel").addEventListener("click",()=>{
@@ -1182,7 +1210,7 @@ $("calculateTravel").addEventListener("click",()=>{
     travelCalculated=false;
     travelFee=0;
     travelStatusMessage="Please enter at least one shoot location.";
-    update();
+    refreshAllEstimates();
     firstInput.focus();
     return;
   }
@@ -1191,14 +1219,14 @@ $("calculateTravel").addEventListener("click",()=>{
     travelCalculated=false;
     travelFee=0;
     travelStatusMessage="Verify and confirm each location before calculating travel.";
-    update();
+    refreshAllEstimates();
     unconfirmed[0].focus();
     return;
   }
   const locations=entered.map(input=>input.dataset.confirmedAddress);
   if(locations.length>10){
     travelStatusMessage="You can enter up to 10 shoot locations.";
-    update();
+    refreshAllEstimates();
     return;
   }
 
@@ -1208,7 +1236,7 @@ $("calculateTravel").addEventListener("click",()=>{
   travelStatusMessage="Calculating your travel estimate…";
   $("calculateTravel").disabled=true;
   $("calculateTravel").textContent="Calculating…";
-  update();
+  refreshAllEstimates();
 
   const oldScript=$("travelJsonpScript");
   if(oldScript) oldScript.remove();
@@ -1223,7 +1251,7 @@ $("calculateTravel").addEventListener("click",()=>{
     $("calculateTravel").disabled=false;
     $("calculateTravel").textContent="Calculate travel fee";
     script.remove();
-    update();
+    refreshAllEstimates();
   };
   const params=new URLSearchParams({callback:"handleTravelQuote",action:"travelQuote",locations:JSON.stringify(locations)});
   script.src=TRAVEL_SCRIPT_URL+"?"+params.toString();
@@ -1406,32 +1434,102 @@ function updateVideoRush(){
   wrap.querySelectorAll('select[data-rush-id]').forEach(sel=>{const fee=videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value);const node=wrap.querySelector(`[data-rush-fee="${sel.dataset.rushId}"]`);node.textContent=fee?videoMoney(fee):'No rush fee';});
 }
 function updateVideo(){
-  const customH=document.getElementById('vCustomHours');if(!customH)return;
+  const customH=document.getElementById('vCustomHours');
+  if(!customH)return;
+
   customH.textContent=`${videoState.customHours} ${videoState.customHours===1?'hour':'hours'}`;
   document.getElementById('vMultiEvents').textContent=videoState.multiEvents;
-  document.querySelectorAll('.v-edit-length,.v-extra-length').forEach(sel=>{const cb=sel.classList.contains('v-edit-length')?document.querySelector(`.v-main-edit[data-package="${sel.dataset.package}"][data-edit="${sel.dataset.edit}"]`):document.querySelector(`.v-extra[data-package="${sel.dataset.package}"][data-name="${sel.dataset.name}"]`);sel.disabled=!cb?.checked;});
-  document.querySelectorAll('.v-second').forEach(cb=>{const controls=document.querySelector(`[data-second-controls="${cb.dataset.package}"]`);controls.hidden=!cb.checked;});
+
+  document.querySelectorAll('.v-edit-length,.v-extra-length').forEach(sel=>{
+    const cb=sel.classList.contains('v-edit-length')
+      ? document.querySelector(`.v-main-edit[data-package="${sel.dataset.package}"][data-edit="${sel.dataset.edit}"]`)
+      : document.querySelector(`.v-extra[data-package="${sel.dataset.package}"][data-name="${sel.dataset.name}"]`);
+
+    sel.disabled=!cb?.checked;
+  });
+
+  document.querySelectorAll('.v-second').forEach(cb=>{
+    const controls=document.querySelector(`[data-second-controls="${cb.dataset.package}"]`);
+    controls.hidden=!cb.checked;
+  });
+
   updateVideoRush();
-  const rushSelects=[...document.querySelectorAll('#videoRushChoices select[data-rush-id]')];
+
+  const rushSelects=[
+    ...document.querySelectorAll('#videoRushChoices select[data-rush-id]')
+  ];
+
   const selected=videoSelectedEdits();
+
+  const permit=permitFee();
+  const travel=activeTravelFee();
+
   ['vCustom','vHalf','vFull','vMulti'].forEach(key=>{
+
     let includedEdits=0;
-    if(key==='vCustom')includedEdits=selected.filter(x=>x.id.startsWith('main-')).reduce((a,x)=>a+x.price,0);
-    
-    const extras=[...document.querySelectorAll(`.v-extra:checked[data-package="${key}"]`)].reduce((sum,cb)=>{const sel=document.querySelector(`.v-extra-length[data-package="${key}"][data-name="${cb.dataset.name}"]`);return sum+Number(sel.value);},0);
+
+    if(key==='vCustom'){
+      includedEdits=selected
+        .filter(x=>x.id.startsWith('main-'))
+        .reduce((a,x)=>a+x.price,0);
+    }
+
+    const extras=[
+      ...document.querySelectorAll(`.v-extra:checked[data-package="${key}"]`)
+    ].reduce((sum,cb)=>{
+      const sel=document.querySelector(
+        `.v-extra-length[data-package="${key}"][data-name="${cb.dataset.name}"]`
+      );
+      return sum+Number(sel.value);
+    },0);
+
     const base=videoBaseFor(key);
     const customIncluded=key==='vCustom'?includedEdits:0;
-    const brandIncluded=0;
-    const second=document.querySelector(`.v-second[data-package="${key}"]`)?.checked?((key==='vCustom'?videoState.customSecond:videoState.halfSecond)*80):0;
-    const usb=document.querySelector(`.v-usb[data-package="${key}"]`)?.checked?50:0;
+
+    const second=document.querySelector(
+      `.v-second[data-package="${key}"]`
+    )?.checked
+      ? ((key==='vCustom'?videoState.customSecond:videoState.halfSecond)*80)
+      : 0;
+
+    const usb=document.querySelector(
+      `.v-usb[data-package="${key}"]`
+    )?.checked?50:0;
+
     const extrasTotal=extras;
-    const rushTotal=(document.getElementById('videoRushEnabled')?.checked?rushSelects.filter(sel=>sel.dataset.rushPackage===key):[]).reduce((sum,sel)=>sum+videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value),0);
-    const sharedFees=permitFee()+activeTravelFee();
-    // Main custom edit and brand edit selections are priced individually; wedding package edits listed as included are not charged again.
-    const total=base+customIncluded+extrasTotal+second+usb+rushTotal+sharedFees;
-    const totalEl=document.getElementById(key+'Total');
-    totalEl.textContent=videoMoney(total);
-    document.getElementById(key+'Breakdown').textContent=[`Base ${videoMoney(base)}`,`Edits ${videoMoney(customIncluded+extrasTotal)}`,`Second videographer ${videoMoney(second)}`,`USB ${videoMoney(usb)}`,`Rush ${videoMoney(rushTotal)}`,`Location & travel ${videoMoney(sharedFees)}`].join(' · ');
+
+    const rushTotal=(
+      document.getElementById('videoRushEnabled')?.checked
+        ? rushSelects.filter(sel=>sel.dataset.rushPackage===key)
+        : []
+    ).reduce((sum,sel)=>{
+      return sum+videoRushCost({
+        price:Number(sel.dataset.rushPrice),
+        difficulty:Number(sel.dataset.rushDifficulty)
+      },sel.value);
+    },0);
+
+    // Shared permit and travel fees are added to every package.
+    const total=
+      base
+      +customIncluded
+      +extrasTotal
+      +second
+      +usb
+      +rushTotal
+      +permit
+      +travel;
+
+    document.getElementById(key+'Total').textContent=videoMoney(total);
+
+    document.getElementById(key+'Breakdown').textContent=[
+      `Package and selected add-ons: ${videoMoney(
+        base+customIncluded+extrasTotal+second+usb+rushTotal
+      )}`,
+      `Permit fee: ${videoMoney(permit)}`,
+      `Travel fee: ${videoMoney(travel)}`
+    ].join('\n');
+
   });
 }
 document.querySelectorAll('.v-main-edit,.v-extra,.v-edit-length,.v-extra-length,.v-second,.v-usb').forEach(el=>el.addEventListener('change',updateVideo));
