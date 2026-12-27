@@ -222,7 +222,9 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
   .package-heading .price {font-size:18px}
 }
 
-.video-edit-list{display:grid;gap:12px;text-align:left}.video-edit-option{border-top:1px solid var(--line);padding-top:9px}.video-edit-option p{font-size:12px;line-height:1.45;color:var(--muted);margin:5px 0 8px}.video-edit-option select,.v-extra-length{width:100%;max-width:100%;margin:7px auto 0;padding:8px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-size:12px}.video-edit-option select:disabled,.v-extra-length:disabled{opacity:.45}.video-rush-grid{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:12px;text-align:left}.video-rush-item{border:1px solid var(--line);border-radius:9px;padding:11px}.video-rush-item strong{display:block;margin-bottom:8px}.video-rush-item select{width:100%;padding:8px;border:1px solid var(--line);border-radius:7px;background:white}.video-table .feature{min-width:165px}.video-table .package-heading{min-width:205px}.video-table td{min-width:205px}.video-table .feature{min-width:165px}.video-table .not-included{color:#888;text-align:center}.video-table .video-edit-option .check-option{align-items:flex-start}.video-table .video-edit-option .check-option input{margin-top:3px}@media(max-width:700px){.video-rush-grid{grid-template-columns:1fr}}
+.video-edit-list{display:grid;gap:12px;text-align:left}.video-edit-option{border-top:1px solid var(--line);padding-top:9px}.video-edit-option p{font-size:12px;line-height:1.45;color:var(--muted);margin:5px 0 8px}.video-edit-option select,.v-extra-length{width:100%;max-width:100%;margin:7px auto 0;padding:8px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-size:12px}.video-edit-option select:disabled,.v-extra-length:disabled{opacity:.45}.video-rush-grid{display:grid;grid-template-columns:repeat(3,minmax(180px,1fr));gap:12px;text-align:center}.video-rush-item{border:1px solid var(--line);border-radius:9px;padding:11px}.video-rush-item strong{display:block;margin-bottom:8px}.video-rush-item select{width:100%;padding:8px;border:1px solid var(--line);border-radius:7px;background:white}.video-table .feature{min-width:165px}
+.video-table td:not(.feature),.video-table th:not(.feature){text-align:center}.video-table td:not(.feature) .check-option{justify-content:center}.video-table .video-edit-option p{text-align:center}.rush-shared-wrap{text-align:center}.rush-shared-wrap>.check-option{justify-content:center}.video-rush-item{text-align:center}.video-rush-item select{max-width:240px}.video-table .counter{justify-content:center}.video-table .package-heading{min-width:205px}.video-table td{min-width:205px}.video-table .feature{min-width:165px}
+.video-table td:not(.feature),.video-table th:not(.feature){text-align:center}.video-table td:not(.feature) .check-option{justify-content:center}.video-table .video-edit-option p{text-align:center}.rush-shared-wrap{text-align:center}.rush-shared-wrap>.check-option{justify-content:center}.video-rush-item{text-align:center}.video-rush-item select{max-width:240px}.video-table .counter{justify-content:center}.video-table .not-included{color:#888;text-align:center}.video-table .video-edit-option .check-option{align-items:flex-start}.video-table .video-edit-option .check-option input{margin-top:3px}@media(max-width:700px){.video-rush-grid{grid-template-columns:1fr}}
 
 </style>
 </head>
@@ -445,7 +447,7 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
     <span class="accordion-indicator" aria-hidden="true">+</span>
   </summary>
   <div class="service-content">
-    <p class="service-table-note">Scroll horizontally on smaller screens to compare all five videography packages. Select the edits and add-ons that suit your project.</p>
+    <p class="service-table-note">Scroll horizontally on smaller screens to compare all four videography packages. Select the edits and add-ons that suit your project.</p>
     <div class="table-shell">
       <table class="quote-table video-table">
         <thead><tr>
@@ -454,61 +456,49 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
           <th class="package-heading"><h3>Half-Day Wedding</h3><span class="starting">Starting at</span><span class="price">$1,600</span></th>
           <th class="package-heading"><h3>Full-Day Wedding</h3><span class="starting">Starting at</span><span class="price">$2,600</span></th>
           <th class="package-heading"><h3>Multi-Event Wedding</h3><span class="starting">Starting at / event</span><span class="price">$1,900</span></th>
-          <th class="package-heading"><h3>Customized Brand / Creator</h3><span class="starting">Build your own package</span><span class="price">$60+</span></th>
         </tr></thead>
         <tbody>
           <tr><td class="feature"><div class="feature-title">Coverage</div><div class="feature-description">Filming time</div></td>
             <td><div class="control-label">Choose filming hours</div><div class="counter"><button type="button" data-vcounter="customHours" data-step="-1">−</button><strong id="vCustomHours">1 hour</strong><button type="button" data-vcounter="customHours" data-step="1">+</button></div><div class="cell-note">$150 / hour</div></td>
             <td><strong>1–5 hours</strong></td><td><strong>5–10 hours</strong></td>
             <td><strong>Up to 10 hours per event</strong><div class="control-label" style="margin-top:10px">Number of events</div><div class="counter"><button type="button" data-vcounter="multiEvents" data-step="-1">−</button><strong id="vMultiEvents">2</strong><button type="button" data-vcounter="multiEvents" data-step="1">+</button></div></td>
-            <td><label class="check-option"><input type="checkbox" id="brandEditingOnly" checked><span>Editing only</span></label><label class="check-option"><input type="checkbox" id="brandFilming"><span>Add filming <span class="option-price">$150 / hour</span></span></label><div id="brandFilmingControls" hidden><div class="counter"><button type="button" data-vcounter="brandHours" data-step="-1">−</button><strong id="vBrandHours">1 hour</strong><button type="button" data-vcounter="brandHours" data-step="1">+</button></div></div><div class="cell-note">Editing-only package by default</div></td>
           </tr>
           <tr><td class="feature"><div class="feature-title">Main video edit</div><div class="feature-description">Choose the primary edit for your package</div></td>
             <td><div class="video-edit-list">
-              <div class="video-edit-option"><label class="check-option"><input type="checkbox" class="v-main-edit" data-package="vCustom" data-edit="camcorder" checked><span>Camcorder film</span></label><p>A curated compilation of event clips, with guest or loved-one interviews, filmed on a 2000s-era professional camcorder.</p><select class="v-edit-length" data-package="vCustom" data-edit="camcorder" disabled><option value="250">30–60 minutes · $250</option><option value="400">1–2 hours · $400</option><option value="650">2–4 hours · $650</option></select></div>
-              <div class="video-edit-option"><label class="check-option"><input type="checkbox" class="v-main-edit" data-package="vCustom" data-edit="simple"><span>Simple compilation</span></label><p>A lightly edited chronological compilation with music, transitions, and colour correction.</p><select class="v-edit-length" data-package="vCustom" data-edit="simple" disabled><option value="350">10–60 minutes · $350</option><option value="500">1–2 hours · $500</option><option value="750">2–4 hours · $750</option></select></div>
-              <div class="video-edit-option"><label class="check-option"><input type="checkbox" class="v-main-edit" data-package="vCustom" data-edit="documentary"><span>Documentary compilation</span></label><p>A chronological compilation with music, transitions, colour correction, and guest or loved-one interviews.</p><select class="v-edit-length" data-package="vCustom" data-edit="documentary" disabled><option value="450">10–60 minutes · $450</option><option value="600">1–2 hours · $600</option><option value="850">2–4 hours · $850</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="camcorder" checked><span>Camcorder film</span></label><p>A curated compilation of event clips, with guest or loved-one interviews, filmed on a 2000s-era professional camcorder.</p><select class="v-edit-length" data-package="vCustom" data-edit="camcorder" disabled><option value="250">30–60 minutes · $250</option><option value="400">1–2 hours · $400</option><option value="650">2–4 hours · $650</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="simple"><span>Simple compilation</span></label><p>A lightly edited chronological compilation with music, transitions, and colour correction.</p><select class="v-edit-length" data-package="vCustom" data-edit="simple" disabled><option value="350">10–60 minutes · $350</option><option value="500">1–2 hours · $500</option><option value="750">2–4 hours · $750</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="documentary"><span>Documentary compilation</span></label><p>A chronological compilation with music, transitions, colour correction, and guest or loved-one interviews.</p><select class="v-edit-length" data-package="vCustom" data-edit="documentary" disabled><option value="450">10–60 minutes · $450</option><option value="600">1–2 hours · $600</option><option value="850">2–4 hours · $850</option></select></div>
             </div></td>
             <td><strong>Simple compilation video</strong><div class="cell-note">Included</div></td>
             <td><strong>Documentary compilation video</strong><div class="cell-note">Included</div></td>
             <td><strong>Simple compilation video</strong><div class="cell-note">Included for each event</div></td>
-            <td><div class="cell-note">Choose one or more edits below. Filming is optional.</div>
-              <div class="video-edit-list">
-                <div class="video-edit-option"><label class="check-option"><input type="checkbox" class="v-brand-edit" data-edit="brandSimple" checked><span>Simple compilation edit</span></label><p>Curated clips with light editing, music, and basic colour correction.</p><select class="v-brand-length" data-edit="brandSimple" disabled><option value="60">0–30 sec · $60</option><option value="90">30–60 sec · $90</option><option value="130">60–120 sec · $130</option><option value="180">120–180 sec · $180</option></select></div>
-                <div class="video-edit-option"><label class="check-option"><input type="checkbox" class="v-brand-edit" data-edit="highlight"><span>Highlight recap edit</span></label><p>Fast-paced recap of standout clips, with cinematic sequencing, transitions, and music syncing.</p><select class="v-brand-length" data-edit="highlight" disabled><option value="100">0–30 sec · $100</option><option value="130">30–60 sec · $130</option><option value="170">60–120 sec · $170</option><option value="220">120–180 sec · $220</option></select></div>
-                <div class="video-edit-option"><label class="check-option"><input type="checkbox" class="v-brand-edit" data-edit="socialReel"><span>Cinematic social reel</span></label><p>A polished, story-led reel focused on atmosphere, movement, pacing, and stylized editing.</p><select class="v-brand-length" data-edit="socialReel" disabled><option value="150">0–30 sec · $150</option><option value="180">30–60 sec · $180</option><option value="220">60–120 sec · $220</option><option value="270">120–180 sec · $270</option></select></div>
-                <div class="video-edit-option"><label class="check-option"><input type="checkbox" class="v-brand-edit" data-edit="promo"><span>Brand / promotional edit</span></label><p>A marketing-focused edit showcasing a brand, business, service, product, or creator identity.</p><select class="v-brand-length" data-edit="promo" disabled><option value="150">0–30 sec · $150</option><option value="180">30–60 sec · $180</option><option value="220">60–120 sec · $220</option><option value="270">120–180 sec · $270</option></select></div>
-                <div class="video-edit-option"><label class="check-option"><input type="checkbox" class="v-brand-edit" data-edit="raw"><span>Raw clip delivery</span></label><p>Curated unedited or lightly trimmed clips for personal use or self-editing.</p><select class="v-brand-length" data-edit="raw" disabled><option value="80">10–30 clips · $80</option><option value="140">30–70 clips · $140</option><option value="220">Full folder · $220</option></select></div>
-              </div>
-            </td>
           </tr>
-          <tr><td class="feature"><div class="feature-title">Cinematic trailer</div><div class="feature-description">A visual, editorial-style film focused on the couple or primary subject</div></td>
-            <td><label class="check-option"><input type="checkbox" class="v-extra" data-package="vCustom" data-name="Couples trailer" data-difficulty="1"><span>Add cinematic trailer</span></label><select class="v-extra-length" data-package="vCustom" data-name="Couples trailer" data-difficulty="1" disabled><option value="350">1–2 minutes · $350</option><option value="500">2–5 minutes · $500</option></select><div class="cell-note">Prompted candid and editorial-style visuals with intentional music choices.</div></td>
-            <td><span class="included">✓ Optional add-on</span><label class="check-option"><input type="checkbox" class="v-extra" data-package="vHalf" data-name="Couples trailer" data-difficulty="1"><span>Add cinematic trailer</span></label><select class="v-extra-length" data-package="vHalf" data-name="Couples trailer" data-difficulty="1" disabled><option value="350">1–2 minutes · $350</option><option value="500">2–5 minutes · $500</option></select></td>
-            <td><span class="included">✓ Included</span></td><td><span class="included">✓ Included</span></td><td class="not-included">—</td>
+          <tr><td class="feature"><div class="feature-title">Cinematic trailer</div></td>
+            <td><div class="cell-note">A visual, editorial-style film focused on the couple or primary subject.</div><label class="check-option"><input type="checkbox" class="v-extra" data-package="vCustom" data-name="Couples trailer" data-difficulty="1"><span>Add cinematic trailer</span></label><select class="v-extra-length" data-package="vCustom" data-name="Couples trailer" data-difficulty="1" disabled><option value="350">1–2 minutes · $350</option><option value="500">2–5 minutes · $500</option></select><div class="cell-note">Prompted candid and editorial-style visuals with intentional music choices.</div></td>
+            <td><label class="check-option"><input type="checkbox" class="v-extra" data-package="vHalf" data-name="Couples trailer" data-difficulty="1"><span>Add cinematic trailer</span></label><select class="v-extra-length" data-package="vHalf" data-name="Couples trailer" data-difficulty="1" disabled><option value="350">1–2 minutes · $350</option><option value="500">2–5 minutes · $500</option></select></td>
+            <td><span class="included">✓ Included</span></td><td><span class="included">✓ Included</span></td>
           </tr>
-          <tr><td class="feature"><div class="feature-title">Highlight reel</div><div class="feature-description">A music-led recap prioritizing visuals, audio, and storytelling</div></td>
-            <td><label class="check-option"><input type="checkbox" class="v-extra" data-package="vCustom" data-name="Highlight reel" data-difficulty="1.4"><span>Add highlight reel</span></label><select class="v-extra-length" data-package="vCustom" data-name="Highlight reel" data-difficulty="1.4" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td>
+          <tr><td class="feature"><div class="feature-title">Highlight reel</div></td>
+            <td><div class="cell-note">A music-led recap prioritizing visuals, audio, and storytelling.</div><label class="check-option"><input type="checkbox" class="v-extra" data-package="vCustom" data-name="Highlight reel" data-difficulty="1.4"><span>Add highlight reel</span></label><select class="v-extra-length" data-package="vCustom" data-name="Highlight reel" data-difficulty="1.4" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td>
             <td><label class="check-option"><input type="checkbox" class="v-extra" data-package="vHalf" data-name="Highlight reel" data-difficulty="1.4"><span>Add highlight reel</span></label><select class="v-extra-length" data-package="vHalf" data-name="Highlight reel" data-difficulty="1.4" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td>
             <td><label class="check-option"><input type="checkbox" class="v-extra" data-package="vFull" data-name="Highlight reel" data-difficulty="1.4"><span>Add highlight reel</span></label><select class="v-extra-length" data-package="vFull" data-name="Highlight reel" data-difficulty="1.4" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td>
-            <td><label class="check-option"><input type="checkbox" class="v-extra" data-package="vMulti" data-name="Highlight reel" data-difficulty="1.4"><span>Add highlight reel</span></label><select class="v-extra-length" data-package="vMulti" data-name="Highlight reel" data-difficulty="1.4" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td><td class="not-included">—</td>
+            <td><label class="check-option"><input type="checkbox" class="v-extra" data-package="vMulti" data-name="Highlight reel" data-difficulty="1.4"><span>Add highlight reel</span></label><select class="v-extra-length" data-package="vMulti" data-name="Highlight reel" data-difficulty="1.4" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td>
           </tr>
-          <tr class="shared-row"><td class="feature"><div class="feature-title">Package-specific inclusions</div></td><td class="not-included">—</td><td><span class="included">✓ Save-the-date videoshoot & edit</span><br><span class="included">✓ Private couples videoshoot day of event</span></td><td><span class="included">✓ Save-the-date videoshoot & edit</span><br><span class="included">✓ Private couples videoshoot day of event</span></td><td><span class="included">✓ Save-the-date videoshoot & edit</span><br><span class="included">✓ Private couples videoshoot day of event</span><br><span class="included">✓ Camcorder film</span></td><td class="not-included">—</td></tr>
+          <tr class="shared-row"><td class="feature"><div class="feature-title">Package-specific inclusions</div></td><td class="not-included">—</td><td><span class="included">✓ Save-the-date videoshoot & edit</span><br><span class="included">✓ Private couples videoshoot day of event</span></td><td><span class="included">✓ Save-the-date videoshoot & edit</span><br><span class="included">✓ Private couples videoshoot day of event</span></td><td><span class="included">✓ Save-the-date videoshoot & edit</span><br><span class="included">✓ Private couples videoshoot day of event</span><br><span class="included">✓ Camcorder film</span></td></tr>
           <tr><td class="feature"><div class="feature-title">Second videographer</div></td>
             <td><label class="check-option"><input type="checkbox" class="v-second" data-package="vCustom"><span>Include second shooter <span class="option-price">$80 / hour</span></span></label><div class="counter" data-second-controls="vCustom" hidden><button type="button" data-vcounter="vCustomSecond" data-step="-1">−</button><strong id="vCustomSecond">1 hour</strong><button type="button" data-vcounter="vCustomSecond" data-step="1">+</button></div></td>
             <td><label class="check-option"><input type="checkbox" class="v-second" data-package="vHalf"><span>Include second shooter <span class="option-price">$80 / hour</span></span></label><div class="counter" data-second-controls="vHalf" hidden><button type="button" data-vcounter="vHalfSecond" data-step="-1">−</button><strong id="vHalfSecond">1 hour</strong><button type="button" data-vcounter="vHalfSecond" data-step="1">+</button></div></td>
-            <td><span class="included">✓ Included</span></td><td><span class="included">✓ Included per event</span></td><td class="not-included">—</td>
+            <td><span class="included">✓ Included</span></td><td><span class="included">✓ Included per event</span></td>
           </tr>
           <tr><td class="feature"><div class="feature-title">USB</div></td>
-            <td><label class="check-option"><input type="checkbox" class="v-usb" data-package="vCustom"><span>Include USB <span class="option-price">$50</span></span></label></td><td><label class="check-option"><input type="checkbox" class="v-usb" data-package="vHalf"><span>Include USB <span class="option-price">$50</span></span></label></td><td><label class="check-option"><input type="checkbox" class="v-usb" data-package="vFull"><span>Include USB <span class="option-price">$50</span></span></label></td><td><span class="included">✓ Included</span></td><td class="not-included">—</td>
+            <td><label class="check-option"><input type="checkbox" class="v-usb" data-package="vCustom"><span>Include USB <span class="option-price">$50</span></span></label></td><td><label class="check-option"><input type="checkbox" class="v-usb" data-package="vHalf"><span>Include USB <span class="option-price">$50</span></span></label></td><td><label class="check-option"><input type="checkbox" class="v-usb" data-package="vFull"><span>Include USB <span class="option-price">$50</span></span></label></td><td><span class="included">✓ Included</span></td>
           </tr>
-          <tr class="shared-row"><td class="feature"><div class="feature-title">Expedited delivery</div><div class="feature-description">Select individual edits for faster delivery (standard turnaround: 4–6 weeks)</div></td><td colspan="5"><div class="video-rush-grid" id="videoRushChoices"><p>Choose an edit above to see its expedited-delivery options.</p></div><div class="cell-note">Rush fees are calculated separately for each selected edit. Camcorder films have the lowest rush fee; documentary compilations and highlight reels have the highest.</div></td></tr>
+          <tr class="shared-row"><td class="feature"><div class="feature-title">Expedited delivery</div><div class="feature-description">Standard turnaround: 4–6 weeks</div></td><td colspan="4"><div class="rush-shared-wrap"><label class="check-option"><input type="checkbox" id="videoRushEnabled"><span>Include expedited delivery</span></label><div id="videoRushControls" hidden><div class="video-rush-grid" id="videoRushChoices"><p>Choose an edit above to see its expedited-delivery options.</p></div><div class="cell-note">Rush fees are calculated separately for each selected edit.</div></div></div></td></tr>
           <tr class="total-row"><td class="feature"><div class="feature-title">Estimated package total</div><div class="feature-description">Before applicable taxes</div></td>
             <td><div class="total-amount" id="vCustomTotal">$400</div><div class="total-caption" id="vCustomBreakdown"></div><button class="request-button" data-vrequest="vCustom">REQUEST THIS PACKAGE</button></td>
             <td><div class="total-amount" id="vHalfTotal">$1,600</div><div class="total-caption" id="vHalfBreakdown"></div><button class="request-button" data-vrequest="vHalf">REQUEST THIS PACKAGE</button></td>
             <td><div class="total-amount" id="vFullTotal">$2,600</div><div class="total-caption" id="vFullBreakdown"></div><button class="request-button" data-vrequest="vFull">REQUEST THIS PACKAGE</button></td>
             <td><div class="total-amount" id="vMultiTotal">$3,800</div><div class="total-caption" id="vMultiBreakdown"></div><button class="request-button" data-vrequest="vMulti">REQUEST THIS PACKAGE</button></td>
-            <td><div class="total-amount" id="vBrandTotal">$60</div><div class="total-caption" id="vBrandBreakdown"></div><button class="request-button" data-vrequest="vBrand">REQUEST THIS PACKAGE</button></td>
           </tr>
         </tbody>
       </table>
@@ -1265,11 +1255,6 @@ function videoSelectedEdits(){
     const edit=cb.dataset.edit;
     items.push({id:`main-${edit}`,package:'vCustom',name:edit==='camcorder'?'Camcorder film':edit==='simple'?'Simple compilation':'Documentary compilation',price:Number(sel.value),difficulty:videoDifficulty[edit]});
   });
-  document.querySelectorAll('.v-brand-edit:checked').forEach(cb=>{
-    const sel=document.querySelector(`.v-brand-length[data-edit="${cb.dataset.edit}"]`);
-    const names={brandSimple:'Simple compilation edit',highlight:'Highlight recap edit',socialReel:'Cinematic social reel',promo:'Brand / promotional edit',raw:'Raw clip delivery'};
-    items.push({id:`brand-${cb.dataset.edit}`,package:'vBrand',name:names[cb.dataset.edit],price:Number(sel.value),difficulty:cb.dataset.edit==='highlight'?1.4:1});
-  });
   document.querySelectorAll('.v-extra:checked').forEach(cb=>{
     const sel=document.querySelector(`.v-extra-length[data-package="${cb.dataset.package}"][data-name="${cb.dataset.name}"]`);
     const name=cb.dataset.name;
@@ -1280,54 +1265,52 @@ function videoSelectedEdits(){
 function videoRushCost(item,time){if(!time)return 0;return (20+.10*item.price)*item.difficulty*videoRushUrgency[time];}
 function videoBaseFor(key){
   if(key==='vCustom')return videoState.customHours*150;
-  if(key==='vBrand')return (document.getElementById('brandFilming').checked?videoState.brandHours*150:0);
   if(key==='vMulti')return videoState.multiEvents*1900;
   return videoBase[key]||0;
 }
 function updateVideoRush(){
   const wrap=document.getElementById('videoRushChoices');if(!wrap)return;
   const items=videoSelectedEdits();
+  const enabled=document.getElementById('videoRushEnabled')?.checked;
+  const controls=document.getElementById('videoRushControls');if(controls)controls.hidden=!enabled;
   const prior={};wrap.querySelectorAll('select[data-rush-id]').forEach(sel=>prior[sel.dataset.rushId]=sel.value);
+  if(!enabled){wrap.innerHTML='<p>Enable expedited delivery to choose a rush edit and turnaround.</p>';return;}
   if(!items.length){wrap.innerHTML='<p>Choose an edit above to see its expedited-delivery options.</p>';return;}
-  wrap.innerHTML=items.map(item=>`<div class="video-rush-item"><strong>${({vCustom:'Customized Videography',vHalf:'Half-Day Wedding',vFull:'Full-Day Wedding',vMulti:'Multi-Event Wedding',vBrand:'Brand / Creator'}[item.package])} — ${item.name} · ${videoMoney(item.price)}</strong><label class="control-label" for="rush-${encodeURIComponent(item.id)}">Requested turnaround</label><select data-rush-id="${item.id}" data-rush-package="${item.package}" data-rush-price="${item.price}" data-rush-difficulty="${item.difficulty}" id="rush-${encodeURIComponent(item.id)}"><option value="">Standard turnaround (4–6 weeks)</option><option value="3 weeks">3 weeks</option><option value="2 weeks">2 weeks</option><option value="1 week">1 week</option></select><div class="cell-note" data-rush-fee="${item.id}">No rush fee</div></div>`).join('');
+  wrap.innerHTML=items.map(item=>`<div class="video-rush-item"><strong>${({vCustom:'Customized Videography',vHalf:'Half-Day Wedding',vFull:'Full-Day Wedding',vMulti:'Multi-Event Wedding'}[item.package])} — ${item.name} · ${videoMoney(item.price)}</strong><label class="control-label" for="rush-${encodeURIComponent(item.id)}">Requested turnaround</label><select data-rush-id="${item.id}" data-rush-package="${item.package}" data-rush-price="${item.price}" data-rush-difficulty="${item.difficulty}" id="rush-${encodeURIComponent(item.id)}"><option value="">Standard turnaround (4–6 weeks)</option><option value="3 weeks">3 weeks</option><option value="2 weeks">2 weeks</option><option value="1 week">1 week</option></select><div class="cell-note" data-rush-fee="${item.id}">No rush fee</div></div>`).join('');
   wrap.querySelectorAll('select[data-rush-id]').forEach(sel=>{sel.value=prior[sel.dataset.rushId]||'';sel.addEventListener('change',updateVideo);});
   wrap.querySelectorAll('select[data-rush-id]').forEach(sel=>{const fee=videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value);const node=wrap.querySelector(`[data-rush-fee="${sel.dataset.rushId}"]`);node.textContent=fee?videoMoney(fee):'No rush fee';});
 }
 function updateVideo(){
   const customH=document.getElementById('vCustomHours');if(!customH)return;
   customH.textContent=`${videoState.customHours} ${videoState.customHours===1?'hour':'hours'}`;
-  document.getElementById('vBrandHours').textContent=`${videoState.brandHours} ${videoState.brandHours===1?'hour':'hours'}`;
   document.getElementById('vMultiEvents').textContent=videoState.multiEvents;
-  document.querySelectorAll('.v-edit-length,.v-brand-length,.v-extra-length').forEach(sel=>{const cb=sel.classList.contains('v-edit-length')?document.querySelector(`.v-main-edit[data-package="${sel.dataset.package}"][data-edit="${sel.dataset.edit}"]`):sel.classList.contains('v-brand-length')?document.querySelector(`.v-brand-edit[data-edit="${sel.dataset.edit}"]`):document.querySelector(`.v-extra[data-package="${sel.dataset.package}"][data-name="${sel.dataset.name}"]`);sel.disabled=!cb?.checked;});
-  document.getElementById('brandFilmingControls').hidden=!document.getElementById('brandFilming').checked;
+  document.querySelectorAll('.v-edit-length,.v-extra-length').forEach(sel=>{const cb=sel.classList.contains('v-edit-length')?document.querySelector(`.v-main-edit[data-package="${sel.dataset.package}"][data-edit="${sel.dataset.edit}"]`):document.querySelector(`.v-extra[data-package="${sel.dataset.package}"][data-name="${sel.dataset.name}"]`);sel.disabled=!cb?.checked;});
   document.querySelectorAll('.v-second').forEach(cb=>{const controls=document.querySelector(`[data-second-controls="${cb.dataset.package}"]`);controls.hidden=!cb.checked;});
   updateVideoRush();
   const rushSelects=[...document.querySelectorAll('#videoRushChoices select[data-rush-id]')];
   const selected=videoSelectedEdits();
-  ['vCustom','vHalf','vFull','vMulti','vBrand'].forEach(key=>{
+  ['vCustom','vHalf','vFull','vMulti'].forEach(key=>{
     let includedEdits=0;
     if(key==='vCustom')includedEdits=selected.filter(x=>x.id.startsWith('main-')).reduce((a,x)=>a+x.price,0);
-    if(key==='vBrand')includedEdits=selected.filter(x=>x.id.startsWith('brand-')).reduce((a,x)=>a+x.price,0);
     
     const extras=[...document.querySelectorAll(`.v-extra:checked[data-package="${key}"]`)].reduce((sum,cb)=>{const sel=document.querySelector(`.v-extra-length[data-package="${key}"][data-name="${cb.dataset.name}"]`);return sum+Number(sel.value);},0);
     const base=videoBaseFor(key);
     const customIncluded=key==='vCustom'?includedEdits:0;
-    const brandIncluded=key==='vBrand'?includedEdits:0;
+    const brandIncluded=0;
     const second=document.querySelector(`.v-second[data-package="${key}"]`)?.checked?((key==='vCustom'?videoState.customSecond:videoState.halfSecond)*80):0;
     const usb=document.querySelector(`.v-usb[data-package="${key}"]`)?.checked?50:0;
     const extrasTotal=extras;
-    const rushTotal=rushSelects.filter(sel=>sel.dataset.rushPackage===key).reduce((sum,sel)=>sum+videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value),0);
+    const rushTotal=(document.getElementById('videoRushEnabled')?.checked?rushSelects.filter(sel=>sel.dataset.rushPackage===key):[]).reduce((sum,sel)=>sum+videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value),0);
     const sharedFees=permitFee()+activeTravelFee();
     // Main custom edit and brand edit selections are priced individually; wedding package edits listed as included are not charged again.
-    const total=base+customIncluded+brandIncluded+extrasTotal+second+usb+rushTotal+sharedFees;
+    const total=base+customIncluded+extrasTotal+second+usb+rushTotal+sharedFees;
     const totalEl=document.getElementById(key+'Total');
     totalEl.textContent=videoMoney(total);
-    document.getElementById(key+'Breakdown').textContent=[`Base ${videoMoney(base)}`,`Edits ${videoMoney(customIncluded+brandIncluded+extrasTotal)}`,`Second videographer ${videoMoney(second)}`,`USB ${videoMoney(usb)}`,`Rush ${videoMoney(rushTotal)}`,`Location & travel ${videoMoney(sharedFees)}`].join(' · ');
+    document.getElementById(key+'Breakdown').textContent=[`Base ${videoMoney(base)}`,`Edits ${videoMoney(customIncluded+extrasTotal)}`,`Second videographer ${videoMoney(second)}`,`USB ${videoMoney(usb)}`,`Rush ${videoMoney(rushTotal)}`,`Location & travel ${videoMoney(sharedFees)}`].join(' · ');
   });
 }
-document.querySelectorAll('.v-main-edit,.v-brand-edit,.v-extra,.v-edit-length,.v-brand-length,.v-extra-length,.v-second,.v-usb').forEach(el=>el.addEventListener('change',updateVideo));
-document.getElementById('brandFilming').addEventListener('change',()=>{if(document.getElementById('brandFilming').checked)document.getElementById('brandEditingOnly').checked=false;else document.getElementById('brandEditingOnly').checked=true;updateVideo();});
-document.getElementById('brandEditingOnly').addEventListener('change',()=>{if(document.getElementById('brandEditingOnly').checked)document.getElementById('brandFilming').checked=false;else document.getElementById('brandFilming').checked=true;updateVideo();});
+document.querySelectorAll('.v-main-edit,.v-extra,.v-edit-length,.v-extra-length,.v-second,.v-usb').forEach(el=>el.addEventListener('change',updateVideo));
+document.getElementById('videoRushEnabled').addEventListener('change',updateVideo);
 document.querySelectorAll('[data-vcounter]').forEach(btn=>btn.addEventListener('click',()=>{
   const k=btn.dataset.vcounter,step=Number(btn.dataset.step);
   if(k==='customHours')videoState.customHours=Math.min(20,Math.max(1,videoState.customHours+step));
@@ -1343,13 +1326,13 @@ updateVideo();
 
 document.querySelectorAll('[data-vrequest]').forEach(button=>button.addEventListener('click',()=>{
   const key=button.dataset.vrequest;
-  const names={vCustom:'Customized Videography',vHalf:'Half-Day Wedding Videography',vFull:'Full-Day Wedding Videography',vMulti:'Multi-Event Wedding Videography',vBrand:'Customized Brand / Creator Videography'};
+  const names={vCustom:'Customized Videography',vHalf:'Half-Day Wedding Videography',vFull:'Full-Day Wedding Videography',vMulti:'Multi-Event Wedding Videography'};
   const editLines=videoSelectedEdits().filter(item=>item.package===key).map(item=>{
     const select=document.querySelector(`#videoRushChoices select[data-rush-id="${item.id}"]`);
     return `- ${item.name}: ${videoMoney(item.price)}${select&&select.value?` (rush: ${select.value})`:''}`;
   });
   const total=document.getElementById(key+'Total').textContent;
-  const coverage=key==='vCustom'?`${videoState.customHours} filming hour(s)`:key==='vBrand'?(document.getElementById('brandFilming').checked?`${videoState.brandHours} filming hour(s)`:'Editing only'):key==='vMulti'?`${videoState.multiEvents} events`:'Wedding coverage';
+  const coverage=key==='vCustom'?`${videoState.customHours} filming hour(s)`:key==='vMulti'?`${videoState.multiEvents} events`:'Wedding coverage';
   const summaryText=[names[key],coverage,...editLines,`Estimated package total: ${total}`,'Location and travel fees are included when enabled in the comparison.'].join('\n');
   document.getElementById('summaryText').textContent=summaryText;
   document.getElementById('requestSummary').style.display='block';
