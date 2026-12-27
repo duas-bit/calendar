@@ -123,6 +123,61 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
   .shared-sections {grid-template-columns:1fr}
   .section-heading h2 {font-size:23px}
   .book-grid {grid-template-columns:repeat(2,1fr)}
+
+  /* Compact comparison columns while keeping two complete packages visible. */
+  .quote-table {
+    width:max-content;
+    min-width:0;
+    table-layout:fixed;
+  }
+  .quote-table .feature {
+    width:90px;
+    min-width:90px;
+    max-width:90px;
+    padding:11px 7px;
+  }
+  .quote-table thead th:not(.feature),
+  .quote-table tbody td:not(.feature) {
+    width:clamp(130px, calc((100vw - 118px) / 2), 180px);
+    min-width:clamp(130px, calc((100vw - 118px) / 2), 180px);
+    max-width:clamp(130px, calc((100vw - 118px) / 2), 180px);
+    padding:11px 8px;
+  }
+  .package-heading {min-width:0}
+  .package-heading h3 {font-size:15px;line-height:1.35}
+  .package-heading .price {font-size:20px}
+  .feature-title {font-size:10px;line-height:1.35;overflow-wrap:anywhere}
+  .feature-description,.cell-note {font-size:9px;line-height:1.45}
+  .control-label {font-size:10px}
+  .check-option {font-size:10px;gap:6px}
+  .counter {gap:5px}
+  .counter button {width:25px;height:25px;flex:0 0 25px}
+  .counter strong {font-size:11px}
+  .coverage-counter strong {min-width:0;font-size:10px}
+  .preset {padding:5px 6px;font-size:10px}
+  select,input[type="number"],input[type="text"] {min-height:34px;padding:6px;font-size:11px}
+}
+
+@media(max-width:600px) {
+  .page {padding-right:10px;padding-left:10px}
+  .quote-table .feature {
+    width:70px;
+    min-width:70px;
+    max-width:70px;
+    padding:10px 5px;
+  }
+  .quote-table thead th:not(.feature),
+  .quote-table tbody td:not(.feature) {
+    width:clamp(115px, calc((100vw - 90px) / 2), 160px);
+    min-width:clamp(115px, calc((100vw - 90px) / 2), 160px);
+    max-width:clamp(115px, calc((100vw - 90px) / 2), 160px);
+    padding:10px 6px;
+  }
+  .feature-title {font-size:9px}
+  .feature-description,.cell-note {font-size:8.5px}
+  .package-heading h3 {font-size:13px}
+  .package-heading .starting {font-size:10px}
+  .package-heading .price {font-size:18px}
 }
 </style>
 </head>
