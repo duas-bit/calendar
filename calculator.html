@@ -226,6 +226,22 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 .video-table td:not(.feature),.video-table th:not(.feature){text-align:center}.video-table td:not(.feature) .check-option{justify-content:center}.video-table .video-edit-option p{text-align:center}.rush-shared-wrap{text-align:center}.rush-shared-wrap>.check-option{justify-content:center}.video-rush-item{text-align:center}.video-rush-item select{max-width:240px}.video-table .counter{justify-content:center}.video-table .package-heading{min-width:205px}.video-table td{min-width:205px}.video-table .feature{min-width:165px}
 .video-table td:not(.feature),.video-table th:not(.feature){text-align:center}.video-table td:not(.feature) .check-option{justify-content:center}.video-table .video-edit-option p{text-align:center}.rush-shared-wrap{text-align:center}.rush-shared-wrap>.check-option{justify-content:center}.video-rush-item{text-align:center}.video-rush-item select{max-width:240px}.video-table .counter{justify-content:center}.video-table .not-included{color:#888;text-align:center}.video-table .video-edit-option .check-option{align-items:flex-start}.video-table .video-edit-option .check-option input{margin-top:3px}@media(max-width:700px){.video-rush-grid{grid-template-columns:1fr}}
 
+/* Keep all four videography package columns equal in width */
+.video-table {
+  table-layout: fixed;
+}
+
+.video-table .feature {
+  width: 16%;
+  min-width: 165px;
+}
+
+.video-table th:not(.feature),
+.video-table td:not(.feature) {
+  width: 21%;
+  min-width: 205px;
+}
+
 </style>
 </head>
 
@@ -1227,6 +1243,54 @@ $("calculateTravel").addEventListener("click",()=>{
   },30000);
 });
 
+function sharedLocationSummaryLines() {
+  const lines = [];
+
+  lines.push("");
+  lines.push("PERMIT & CONFIRMED LOCATIONS");
+
+  if ($("includePermit").checked) {
+    lines.push(`Permit: ${selectedLocationName}`);
+
+    if (selectedLocationIsCustom) {
+      lines.push(`Custom permit fee: ${money(customPermitAmount)}`);
+    } else {
+      lines.push(`Permit fee: ${money(permitFee())}`);
+    }
+
+    if (
+      selectedLocationName === "Banff National Park" &&
+      $("moraineSurcharge").checked
+    ) {
+      lines.push("Additional permit surcharge: Moraine Lake / shuttle-bus location ($15)");
+    }
+  } else {
+    lines.push(`Selected permit: ${selectedLocationName} (not included in estimate)`);
+  }
+
+  const confirmedLocations = [
+    ...document.querySelectorAll(
+      "#firstStop, #additionalStops input"
+    )
+  ]
+    .map(input => input.dataset.confirmedAddress)
+    .filter(Boolean);
+
+  if (confirmedLocations.length) {
+    lines.push("Confirmed shoot locations:");
+
+    confirmedLocations.forEach((address, index) => {
+      lines.push(`${index + 1}. ${address}`);
+    });
+  } else {
+    lines.push("Confirmed shoot locations: None entered");
+  }
+
+  lines.push(`Travel fee: ${money(activeTravelFee())}`);
+
+  return lines;
+}
+  
 function summary(key){
   const names={custom:"Customized Photography",half:"Half-Day Wedding Coverage",full:"Full-Day Wedding Coverage",multi:"Multi-Event Wedding Coverage"};
   const lines=["PHOTOGRAPHY PACKAGE REQUEST","",`Package: ${names[key]}`,`Estimated total: ${money(packageTotal(key))}`,""];
@@ -1244,7 +1308,7 @@ function summary(key){
     lines.push(`Photos requested for expedited delivery: ${rushUnlimited?"All selected package photos":rushPhotoCountFor(key)}`);
     if(rushTurnaround) lines.push(`Requested turnaround: ${rushTurnaround}`);
   }
-  lines.push("",`Location: ${selectedLocationName}`,`Location fee: ${money(permitFee())}`,`Travel fee: ${money(activeTravelFee())}`);
+  lines.push(...sharedLocationSummaryLines());
   return lines.join("\n");
 }
 
@@ -1274,17 +1338,53 @@ const videoRushUrgency={"3 weeks":1,"2 weeks":1.35,"1 week":1.75};
 const videoDifficulty={camcorder:.75,simple:1,couplesTrailer:1,documentary:1.4,highlight:1.4};
 const videoMoney=n=>money(n);
 function videoSelectedEdits(){
-  const items=[];
-  document.querySelectorAll('.v-main-edit:checked').forEach(cb=>{
-    const sel=document.querySelector(`.v-edit-length[data-package="${cb.dataset.package}"][data-edit="${cb.dataset.edit}"]`);
-    const edit=cb.dataset.edit;
-    items.push({id:`main-${edit}`,package:'vCustom',name:edit==='camcorder'?'Camcorder film':edit==='simple'?'Simple compilation':'Documentary compilation',price:Number(sel.value),difficulty:videoDifficulty[edit]});
+  const items = [];
+
+  function getLengthLabel(select) {
+    return select?.options[select.selectedIndex]?.text
+      .replace(/\s*·\s*\$[\d,]+(?:\.\d{2})?\s*$/, "")
+      || "Length not selected";
+  }
+
+  document.querySelectorAll(".v-main-edit:checked").forEach(cb => {
+    const sel = document.querySelector(
+      `.v-edit-length[data-package="${cb.dataset.package}"][data-edit="${cb.dataset.edit}"]`
+    );
+
+    const edit = cb.dataset.edit;
+
+    items.push({
+      id: `main-${edit}`,
+      package: "vCustom",
+      name:
+        edit === "camcorder"
+          ? "Camcorder film"
+          : edit === "simple"
+            ? "Simple compilation"
+            : "Documentary compilation",
+      length: getLengthLabel(sel),
+      price: Number(sel.value),
+      difficulty: videoDifficulty[edit]
+    });
   });
-  document.querySelectorAll('.v-extra:checked').forEach(cb=>{
-    const sel=document.querySelector(`.v-extra-length[data-package="${cb.dataset.package}"][data-name="${cb.dataset.name}"]`);
-    const name=cb.dataset.name;
-    items.push({id:`${cb.dataset.package}-${name}`,package:cb.dataset.package,name,price:Number(sel.value),difficulty:Number(cb.dataset.difficulty)});
+
+  document.querySelectorAll(".v-extra:checked").forEach(cb => {
+    const sel = document.querySelector(
+      `.v-extra-length[data-package="${cb.dataset.package}"][data-name="${cb.dataset.name}"]`
+    );
+
+    const name = cb.dataset.name;
+
+    items.push({
+      id: `${cb.dataset.package}-${name}`,
+      package: cb.dataset.package,
+      name,
+      length: getLengthLabel(sel),
+      price: Number(sel.value),
+      difficulty: Number(cb.dataset.difficulty)
+    });
   });
+
   return items;
 }
 function videoRushCost(item,time){if(!time)return 0;return (20+.10*item.price)*item.difficulty*videoRushUrgency[time];}
@@ -1349,20 +1449,129 @@ document.querySelectorAll('[data-vcounter]').forEach(btn=>btn.addEventListener('
 }));
 updateVideo();
 
-document.querySelectorAll('[data-vrequest]').forEach(button=>button.addEventListener('click',()=>{
-  const key=button.dataset.vrequest;
-  const names={vCustom:'Customized Videography',vHalf:'Half-Day Wedding Videography',vFull:'Full-Day Wedding Videography',vMulti:'Multi-Event Wedding Videography'};
-  const editLines=videoSelectedEdits().filter(item=>item.package===key).map(item=>{
-    const select=document.querySelector(`#videoRushChoices select[data-rush-id="${item.id}"]`);
-    return `- ${item.name}: ${videoMoney(item.price)}${select&&select.value?` (rush: ${select.value})`:''}`;
+document.querySelectorAll("[data-vrequest]").forEach(button => {
+  button.addEventListener("click", () => {
+
+    const key = button.dataset.vrequest;
+
+    const names = {
+      vCustom: "Customized Videography",
+      vHalf: "Half-Day Wedding Videography",
+      vFull: "Full-Day Wedding Videography",
+      vMulti: "Multi-Event Wedding Videography"
+    };
+
+    const lines = [
+      "VIDEOGRAPHY PACKAGE REQUEST",
+      "",
+      `Package: ${names[key]}`
+    ];
+
+    if (key === "vCustom") {
+      lines.push(
+        `Filming coverage: ${videoState.customHours} hour(s)`
+      );
+    }
+
+    if (key === "vMulti") {
+      lines.push(
+        `Number of events: ${videoState.multiEvents}`,
+        "Coverage: Up to 10 hours per event"
+      );
+    }
+
+    const selectedEdits = videoSelectedEdits()
+      .filter(item => item.package === key);
+
+    lines.push("", "SELECTED VIDEO TYPES");
+
+    if (selectedEdits.length) {
+      selectedEdits.forEach(item => {
+
+        const rushSelect = document.querySelector(
+          `#videoRushChoices select[data-rush-id="${item.id}"]`
+        );
+
+        lines.push(
+          `- ${item.name}`,
+          `  Selected length: ${item.length}`,
+          `  Price: ${videoMoney(item.price)}`
+        );
+
+        if (rushSelect?.value) {
+          lines.push(
+            `  Requested turnaround: ${rushSelect.value}`
+          );
+        }
+      });
+    } else {
+      lines.push("No additional video edits selected.");
+    }
+
+    const extras = [
+      ...document.querySelectorAll(
+        `.v-extra:checked[data-package="${key}"]`
+      )
+    ];
+
+    if (extras.length) {
+      lines.push("");
+      lines.push("ADDITIONAL VIDEO OPTIONS");
+
+      extras.forEach(cb => {
+        const sel = document.querySelector(
+          `.v-extra-length[data-package="${key}"][data-name="${cb.dataset.name}"]`
+        );
+
+        lines.push(
+          `- ${cb.dataset.name}: ${sel?.options[sel.selectedIndex]?.text || ""}`
+        );
+      });
+    }
+
+    const secondShooter = document.querySelector(
+      `.v-second[data-package="${key}"]`
+    );
+
+    if (secondShooter?.checked) {
+      const hours = key === "vCustom"
+        ? videoState.customSecond
+        : videoState.halfSecond;
+
+      lines.push(
+        "",
+        `Second videographer: ${hours} hour(s)`,
+        `Second videographer fee: ${videoMoney(hours * 80)}`
+      );
+    }
+
+    const usb = document.querySelector(
+      `.v-usb[data-package="${key}"]`
+    );
+
+    if (usb?.checked) {
+      lines.push("USB: Included as an add-on ($50)");
+    }
+
+    lines.push(
+      "",
+      `Estimated package total: ${document.getElementById(key + "Total").textContent}`
+    );
+
+    lines.push(...sharedLocationSummaryLines());
+
+    document.getElementById("summaryText").textContent =
+      lines.join("\n");
+
+    document.getElementById("requestSummary").style.display = "block";
+
+    document.getElementById("requestSummary").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
   });
-  const total=document.getElementById(key+'Total').textContent;
-  const coverage=key==='vCustom'?`${videoState.customHours} filming hour(s)`:key==='vMulti'?`${videoState.multiEvents} events`:'Wedding coverage';
-  const summaryText=[names[key],coverage,...editLines,`Estimated package total: ${total}`,'Location and travel fees are included when enabled in the comparison.'].join('\n');
-  document.getElementById('summaryText').textContent=summaryText;
-  document.getElementById('requestSummary').style.display='block';
-  document.getElementById('requestSummary').scrollIntoView({behavior:'smooth',block:'start'});
-}));
+});
 
   /* =========================================
    QUOTE CALCULATOR UPDATE
