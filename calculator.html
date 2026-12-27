@@ -123,6 +123,43 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 .request-summary {display:none;margin-top:30px;padding:25px;border:1px solid var(--line);border-radius:10px;background:white}
 .request-summary h2 {margin-top:0}
 .request-summary pre {overflow-x:auto;white-space:pre-wrap;font:12px/1.7 "DM Sans",sans-serif}
+/* Service comparison structure */
+.service-intro-heading {margin-bottom:18px}
+.service-accordions {display:grid;gap:12px}
+.service-accordion {border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;box-shadow:0 5px 20px #00000006}
+.service-accordion > summary {list-style:none;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 22px;cursor:pointer;background:#fff}
+.service-accordion > summary::-webkit-details-marker {display:none}
+.service-accordion[open] > summary {background:#f7f5f0;border-bottom:1px solid var(--line)}
+.accordion-title-wrap {display:grid;gap:4px}
+.accordion-title {font-family:"Playfair Display",serif;font-size:21px;font-weight:500}
+.accordion-subtitle {font-size:11px;color:var(--muted)}
+.accordion-indicator {display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;font-size:20px;line-height:1;transition:transform .2s}
+.service-accordion[open] .accordion-indicator {transform:rotate(45deg);background:var(--accent-light)}
+.service-content {padding:20px}
+.service-table-note {margin:0 0 12px;color:var(--muted);font-size:11px}
+.service-placeholder {min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fffdfa}
+.service-placeholder h3 {margin:0 0 8px;font-size:22px}
+.service-placeholder p {max-width:540px;margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.universal-comparison {margin-top:44px}
+.universal-comparison .section-heading {margin:0 0 16px}
+.universal-placeholder {padding:22px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.universal-slots {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.universal-slot {min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:14px;border:1px dashed #d8d1c5;border-radius:9px;text-align:center;background:#fdfcf9}
+.slot-number {font-size:9px;font-weight:700;letter-spacing:1.4px;color:var(--accent)}
+.universal-slot strong {font-family:"Playfair Display",serif;font-size:17px;font-weight:500}
+.universal-slot span:last-child {font-size:10px;color:var(--muted)}
+.universal-note {margin:15px 0 0;color:var(--muted);font-size:11px;line-height:1.6;text-align:center}
+@media(max-width:600px) {
+  .service-accordion > summary {padding:16px}
+  .accordion-title {font-size:18px}
+  .service-content {padding:12px}
+  .universal-placeholder {padding:12px}
+  .universal-slots {gap:7px}
+  .universal-slot {min-height:105px;padding:8px 5px}
+  .universal-slot strong {font-size:14px}
+  .universal-slot span:last-child {font-size:9px}
+}
+
 @media(max-width:760px) {
   .page {padding:35px 14px 60px}
   .shared-sections {grid-template-columns:1fr}
@@ -197,11 +234,19 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
   <div class="instructions">Select the options that apply. Your estimated package total will update as you go.</div>
 </header>
 
-<div class="section-heading">
+<div class="section-heading service-intro-heading">
   <h2>Compare packages</h2>
-  <p>Scroll horizontally on smaller screens to compare all four packages.</p>
+  <p>Choose a service to compare its complete package lineup, or use the mixed-service comparison below to compare three packages from different categories.</p>
 </div>
 
+<div class="service-accordions" id="serviceAccordions">
+<details class="service-accordion" id="photographySection">
+  <summary>
+    <span class="accordion-title-wrap"><span class="accordion-title">Photography</span><span class="accordion-subtitle">Compare all photography packages</span></span>
+    <span class="accordion-indicator" aria-hidden="true">+</span>
+  </summary>
+  <div class="service-content">
+    <p class="service-table-note">Scroll horizontally on smaller screens to compare all four photography packages.</p>
 <div class="table-shell">
 <table class="quote-table">
 <thead>
@@ -388,6 +433,46 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 </tbody>
 </table>
 </div>
+  </div>
+</details>
+
+<details class="service-accordion" id="videographySection">
+  <summary>
+    <span class="accordion-title-wrap"><span class="accordion-title">Videography</span><span class="accordion-subtitle">Compare all videography packages</span></span>
+    <span class="accordion-indicator" aria-hidden="true">+</span>
+  </summary>
+  <div class="service-content service-placeholder">
+    <h3>Videography packages</h3>
+    <p>We'll build the videography package comparison here, using the same layout and pricing controls as photography.</p>
+  </div>
+</details>
+
+<details class="service-accordion" id="bundleSection">
+  <summary>
+    <span class="accordion-title-wrap"><span class="accordion-title">Photography + Videography Bundles</span><span class="accordion-subtitle">Compare all combined-service packages</span></span>
+    <span class="accordion-indicator" aria-hidden="true">+</span>
+  </summary>
+  <div class="service-content service-placeholder">
+    <h3>Combined packages</h3>
+    <p>We'll build the bundle comparison here once the videography and combined-package offerings are defined.</p>
+  </div>
+</details>
+</div>
+
+<section class="universal-comparison" id="universalComparison">
+  <div class="section-heading">
+    <h2>Compare packages across services</h2>
+    <p>Choose any three packages from Photography, Videography, or Photography + Videography to compare them side by side.</p>
+  </div>
+  <div class="universal-placeholder">
+    <div class="universal-slots">
+      <div class="universal-slot"><span class="slot-number">OPTION 1</span><strong>Choose a package</strong><span>Photography, videography, or bundle</span></div>
+      <div class="universal-slot"><span class="slot-number">OPTION 2</span><strong>Choose a package</strong><span>Photography, videography, or bundle</span></div>
+      <div class="universal-slot"><span class="slot-number">OPTION 3</span><strong>Choose a package</strong><span>Photography, videography, or bundle</span></div>
+    </div>
+    <p class="universal-note">The mixed-service comparison will become interactive as we add the videography and bundle packages. It will use the same shared location, permit, and travel settings below.</p>
+  </div>
+</section>
 
 <div class="section-heading">
   <h2>Location & travel</h2>
@@ -473,6 +558,17 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 </div>
 
 <script>
+// Keep only one service comparison expanded at a time.
+document.querySelectorAll(".service-accordion").forEach(section=>{
+  section.addEventListener("toggle",()=>{
+    if(section.open){
+      document.querySelectorAll(".service-accordion").forEach(other=>{
+        if(other!==section) other.open=false;
+      });
+    }
+  });
+});
+
 const PRICES = {
   half:1600, full:2600, multiPerEvent:1900,
   secondShooterHourly:80, photobook:100,
