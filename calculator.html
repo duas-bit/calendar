@@ -248,7 +248,225 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
   min-width: 205px;
 }
 
+
+.bundle-edit-list {display:grid;gap:7px;text-align:left}
+.bundle-edit-option {display:flex;align-items:flex-start;gap:7px;font-size:11px;line-height:1.45}
+.bundle-edit-option input {margin-top:3px;accent-color:var(--accent)}
+.bundle-edit-option span {display:grid;gap:2px}
+.bundle-edit-option small {color:var(--muted);font-size:10px}
+.bundle-edit-list select {margin-bottom:5px}
+.bundle-shared-addons {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px}
+.bundle-style-options {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;width:100%;padding-top:8px;border-top:1px solid var(--line)}
+.bundle-style-options .control-label {width:100%;margin:0}
+.bundle-rush-controls {max-width:560px;margin:auto}
+.bundle-rush-controls > div {display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin-top:12px}
+.bundle-rush-controls input,.bundle-rush-controls select {max-width:100%}
+@media(max-width:600px){.bundle-rush-controls > div {grid-template-columns:1fr}}
+
+
+/* Unified package-column sizing across Photography, Videography, and Bundles */
+.quote-table {table-layout:fixed;width:100%;min-width:1120px}
+.quote-table .feature {width:190px;min-width:190px;max-width:190px}
+.quote-table th:not(.feature),.quote-table td:not(.feature) {width:calc((100% - 190px) / 4);min-width:0;max-width:none}
+.quote-table .package-heading {min-width:0}
+.bundle-table .package-heading,.video-table .package-heading {min-width:0}
+.bundle-rush-controls {max-width:none;margin:0 auto}
+.bundle-rush-toggles {display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap}
+.bundle-rush-toggles .check-option {justify-content:center;min-width:76px}
+.bundle-rush-detail {margin:12px auto 0;max-width:620px}
+.bundle-rush-detail[hidden] {display:none}
+.bundle-rush-detail .counter {justify-content:center}
+.bundle-rush-detail select {max-width:260px;margin:8px auto}
+.bundle-rush-detail .video-rush-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px) {
+  .quote-table {width:max-content;min-width:0}
+  .quote-table .feature {width:90px;min-width:90px;max-width:90px}
+  .quote-table th:not(.feature),.quote-table td:not(.feature) {width:clamp(130px,calc((100vw - 118px)/2),180px);min-width:clamp(130px,calc((100vw - 118px)/2),180px);max-width:clamp(130px,calc((100vw - 118px)/2),180px)}
+}
+@media(max-width:600px) {
+  .quote-table {width:max-content;min-width:0}
+  .quote-table .feature {width:70px;min-width:70px;max-width:70px}
+  .quote-table th:not(.feature),.quote-table td:not(.feature) {width:clamp(115px,calc((100vw - 90px)/2),160px);min-width:clamp(115px,calc((100vw - 90px)/2),160px);max-width:clamp(115px,calc((100vw - 90px)/2),160px)}
+  .bundle-rush-toggles {gap:18px}
+  .bundle-rush-detail .video-rush-grid {grid-template-columns:1fr}
+}
+
+
+/* Bundle expedited-delivery controls: keep the two toggles together and rush cards side-by-side. */
+.bundle-rush-controls > .bundle-rush-toggles {
+  display:flex !important;
+  width:max-content;
+  max-width:100%;
+  margin:12px auto 0;
+  padding:0;
+  grid-template-columns:none !important;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+  flex-wrap:nowrap;
+}
+.bundle-rush-toggles .check-option {
+  min-width:0 !important;
+  width:auto;
+  margin:0;
+  white-space:nowrap;
+}
+.bundle-rush-controls > .bundle-rush-detail {
+  display:block;
+  width:100%;
+  margin:12px auto 0;
+}
+#bVideoRushChoices.video-rush-grid {
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  justify-content:stretch !important;
+  align-items:start;
+  gap:12px;
+  width:100%;
+}
+#bVideoRushChoices .video-rush-item {
+  width:100%;
+  min-width:0;
+  max-width:none;
+  margin:0;
+}
+#bVideoRushChoices .video-rush-item select {
+  width:100%;
+  max-width:none;
+}
+@media(max-width:700px) {
+  #bVideoRushChoices.video-rush-grid {
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px;
+  }
+  #bVideoRushChoices .video-rush-item {padding:8px 6px;}
+  #bVideoRushChoices .video-rush-item strong {font-size:10px;line-height:1.35;}
+}
+
+/* Five edit-specific expedited-delivery cards in Videography. */
+#videoRushChoices.video-rush-grid{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;align-items:stretch;width:100%;text-align:left}
+#videoRushChoices .video-rush-card{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0;background:#fff}
+#videoRushChoices .video-rush-card>strong{display:block;text-align:center;min-height:34px;margin-bottom:9px;font-size:12px}
+#videoRushChoices .video-rush-card-choices{display:grid;gap:9px}
+#videoRushChoices .video-rush-package-choice{border-top:1px solid var(--line);padding-top:8px;min-width:0}
+#videoRushChoices .video-rush-package-choice select{width:100%;max-width:none;margin:5px 0 0;padding:7px;font:inherit;font-size:11px}
+#videoRushChoices .video-rush-not-applicable{font-size:10px;color:var(--muted);text-align:center;line-height:1.4}
+@media(max-width:1000px){#videoRushChoices.video-rush-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){#videoRushChoices.video-rush-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}#videoRushChoices .video-rush-card{padding:8px 6px}}
+
 </style>
+
+<style>
+[hidden] { display:none !important; }
+.bundle-rush-controls > .bundle-rush-toggles {display:flex !important;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;width:100%;margin:0 auto;}
+.bundle-rush-toggles .check-option {width:auto;min-width:0!important;white-space:normal;margin:0;}
+#videoRushChoices.video-rush-grid,#bVideoRushChoices.video-rush-grid {display:flex!important;flex-wrap:wrap;justify-content:center!important;align-items:stretch;gap:10px;text-align:center;width:100%;}
+#videoRushChoices .video-rush-card,#bVideoRushChoices .video-rush-card {box-sizing:border-box;flex:0 1 180px;min-width:0;max-width:220px;border:1px solid var(--line);border-radius:9px;padding:10px;background:white;text-align:center;}
+#bVideoRushChoices .video-rush-card>strong {display:block;margin-bottom:9px;font-size:12px;}
+#bVideoRushChoices .video-rush-package-choice {border-top:1px solid var(--line);padding-top:8px;margin-top:8px;}
+#bVideoRushChoices select {width:100%;max-width:100%;}
+#bVideoRushControls {max-width:none;}
+@media(max-width:700px){#videoRushChoices .video-rush-card,#bVideoRushChoices .video-rush-card {flex-basis:calc(50% - 5px);max-width:220px;}}
+</style>
+<style>
+#videoRushControls[hidden] {display:none !important;}
+#videoRushChoices.video-rush-grid {
+  display:flex!important;
+  flex-wrap:wrap;
+  justify-content:center!important;
+  align-items:stretch;
+  gap:12px;
+  margin:12px auto 0;
+}
+#videoRushChoices .video-rush-card {
+  flex:0 1 210px;
+  max-width:240px;
+  min-width:0;
+}
+#videoRushChoices .video-rush-card>strong {min-height:0;}
+#videoRushChoices .video-rush-package-choice .control-label {
+  font-weight:600;
+  color:var(--ink);
+  margin-bottom:3px;
+}
+@media(max-width:700px){
+  #videoRushChoices .video-rush-card {flex-basis:calc(50% - 6px);max-width:210px;}
+}
+</style>
+<style>
+.compare-button{width:100%;margin-top:7px;padding:10px 7px;border:1px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.3px;line-height:1.4}
+.compare-button:hover{background:var(--accent-light)}
+.comparison-replace{border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;margin-bottom:12px;background:white;font-size:12px}
+.comparison-replace .shared-options{gap:7px;margin-top:10px}
+.universal-table{min-width:0;table-layout:fixed;width:100%}
+.universal-table th:not(.feature),.universal-table td:not(.feature){width:calc((100% - 190px)/3);min-width:0;overflow-wrap:anywhere}
+.universal-table .feature{width:190px;min-width:190px}
+.universal-table .slot-number{display:block;margin-bottom:8px}
+.universal-table label{display:block;margin:8px 0 3px;color:var(--muted);font-size:11px;text-align:left}
+.universal-table .comparison-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:9px}
+.universal-table .comparison-name{display:block;margin:10px 0 0;font-size:13px}
+.universal-table .comparison-cell{white-space:pre-line;line-height:1.6;font-size:12px}
+.universal-table .comparison-total{font-size:19px;font-weight:700}
+@media(max-width:900px){.universal-table{width:max-content}.universal-table .feature{width:90px;min-width:90px;max-width:90px}.universal-table th:not(.feature),.universal-table td:not(.feature){width:clamp(130px,calc((100vw - 118px)/2),180px);min-width:clamp(130px,calc((100vw - 118px)/2),180px);max-width:clamp(130px,calc((100vw - 118px)/2),180px)}}
+@media(max-width:600px){.universal-table .feature{width:70px;min-width:70px;max-width:70px}.universal-table th:not(.feature),.universal-table td:not(.feature){width:clamp(115px,calc((100vw - 90px)/2),160px);min-width:clamp(115px,calc((100vw - 90px)/2),160px);max-width:clamp(115px,calc((100vw - 90px)/2),160px)}.universal-table .comparison-cell{font-size:10px}.universal-table .comparison-total{font-size:16px}.compare-button{font-size:9px}}
+</style>
+
+<style>
+/* Identical package-card layout for videography and bundle video rush. */
+#videoRushChoices.video-rush-grid,#bVideoRushChoices.video-rush-grid {
+  display:flex!important;flex-wrap:wrap;justify-content:center!important;
+  align-items:stretch;gap:12px;margin:12px auto 0;width:100%;text-align:center;
+}
+#videoRushChoices .video-rush-card,#bVideoRushChoices .video-rush-card {
+  flex:0 1 210px;max-width:240px;min-width:0;box-sizing:border-box;
+  border:1px solid var(--line);border-radius:9px;padding:10px;background:white;text-align:center;
+}
+#videoRushChoices .video-rush-card>strong,#bVideoRushChoices .video-rush-card>strong {
+  display:block;min-height:0;margin-bottom:9px;font-size:12px;
+}
+#videoRushChoices .video-rush-card-choices,#bVideoRushChoices .video-rush-card-choices {display:grid;gap:9px}
+#videoRushChoices .video-rush-package-choice,#bVideoRushChoices .video-rush-package-choice {
+  border-top:1px solid var(--line);padding-top:8px;margin:0;min-width:0;
+}
+#videoRushChoices .video-rush-package-choice .control-label,#bVideoRushChoices .video-rush-package-choice .control-label {
+  font-weight:600;color:var(--ink);margin-bottom:3px;text-align:center;
+}
+#videoRushChoices .video-rush-package-choice select,#bVideoRushChoices .video-rush-package-choice select {
+  width:100%;max-width:none;margin:5px 0 0;padding:7px;font:inherit;font-size:11px;
+}
+#bVideoRushControls {max-width:none;width:100%;}
+@media(max-width:700px){
+  #videoRushChoices .video-rush-card,#bVideoRushChoices .video-rush-card {flex-basis:calc(50% - 6px);max-width:210px}
+}
+@media(max-width:480px){
+  #videoRushChoices .video-rush-card,#bVideoRushChoices .video-rush-card {padding:8px 6px}
+}
+/* Inline comparison controls remain inside their own package columns. */
+.universal-table .comparison-cell {white-space:normal}
+.universal-table .comparison-cell .control-label {text-align:center;margin:5px 0}
+.universal-table .comparison-cell .check-option {display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--ink);font-size:inherit;margin:5px 0}
+.universal-table .comparison-cell .check-option input {flex-shrink:0}
+.universal-table .comparison-cell .shared-options,.universal-table .comparison-cell .style-options {display:grid;gap:5px;justify-content:center}
+.universal-table .comparison-cell .video-edit-list {text-align:center}
+.universal-table .comparison-cell .video-edit-option p {font-size:11px}
+.universal-table .comparison-cell .video-rush-card {width:100%;min-width:0;margin:10px 0 0;border:1px solid var(--line);border-radius:8px;padding:8px}
+.universal-table .comparison-cell .video-rush-card>strong {display:block;margin-bottom:8px}
+.universal-table .comparison-cell .video-rush-package-choice {border-top:1px solid var(--line);padding:8px 0}
+.universal-table .comparison-cell .video-rush-package-choice label {text-align:center}
+.universal-table .comparison-cell select {max-width:100%;min-width:0}
+.universal-table .comparison-cell .cell-note {white-space:normal}
+.universal-table .comparison-cell .comparison-line-price {margin-top:8px;color:var(--muted);font-size:10px;white-space:pre-line}
+.universal-table .comparison-cell .total-caption {white-space:normal}
+.universal-table .comparison-cell .comparison-controls {min-width:0}
+.universal-table .comparison-cell .comparison-controls .counter {flex-wrap:nowrap}
+@media(max-width:600px){
+ .universal-table .comparison-cell .video-edit-option p {font-size:9px;line-height:1.45}
+ .universal-table .comparison-cell .check-option {font-size:10px}
+ .universal-table .comparison-cell .video-rush-card {padding:5px}
+ .universal-table .comparison-cell .comparison-line-price {font-size:9px}
+}
+</style>
+
 </head>
 
 <body>
@@ -452,10 +670,10 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 
 <tr class="total-row">
   <td class="feature"><div class="feature-title">Estimated package total</div><div class="feature-description">Before applicable taxes</div></td>
-  <td><div class="total-amount" id="customTotal">$140</div><div class="total-caption" id="customBreakdown"></div><button class="request-button" data-request="custom">REQUEST THIS PACKAGE</button></td>
-  <td><div class="total-amount" id="halfTotal">$1,600</div><div class="total-caption" id="halfBreakdown"></div><button class="request-button" data-request="half">REQUEST THIS PACKAGE</button></td>
-  <td><div class="total-amount" id="fullTotal">$2,600</div><div class="total-caption" id="fullBreakdown"></div><button class="request-button" data-request="full">REQUEST THIS PACKAGE</button></td>
-  <td><div class="total-amount" id="multiTotal">$3,800</div><div class="total-caption" id="multiBreakdown"></div><button class="request-button" data-request="multi">REQUEST THIS PACKAGE</button></td>
+  <td><div class="total-amount" id="customTotal">$140</div><div class="total-caption" id="customBreakdown"></div><button class="request-button" data-request="custom">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="photo" data-compare-package="custom">COMPARE THIS WITH OTHER OPTIONS</button></td>
+  <td><div class="total-amount" id="halfTotal">$1,600</div><div class="total-caption" id="halfBreakdown"></div><button class="request-button" data-request="half">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="photo" data-compare-package="half">COMPARE THIS WITH OTHER OPTIONS</button></td>
+  <td><div class="total-amount" id="fullTotal">$2,600</div><div class="total-caption" id="fullBreakdown"></div><button class="request-button" data-request="full">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="photo" data-compare-package="full">COMPARE THIS WITH OTHER OPTIONS</button></td>
+  <td><div class="total-amount" id="multiTotal">$3,800</div><div class="total-caption" id="multiBreakdown"></div><button class="request-button" data-request="multi">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="photo" data-compare-package="multi">COMPARE THIS WITH OTHER OPTIONS</button></td>
 </tr>
 </tbody>
 </table>
@@ -487,15 +705,16 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
           </tr>
           <tr><td class="feature"><div class="feature-title">Main video edit</div><div class="feature-description">Choose the primary edit for your package</div></td>
             <td><div class="video-edit-list">
-              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="camcorder" checked><span>Camcorder film</span></label><p>A curated compilation of event clips, with guest or loved-one interviews, filmed on a 2000s-era professional camcorder.</p><select class="v-edit-length" data-package="vCustom" data-edit="camcorder" disabled><option value="250">30–60 minutes · $250</option><option value="400">1–2 hours · $400</option><option value="650">2–4 hours · $650</option></select></div>
-              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="simple"><span>Simple compilation</span></label><p>A lightly edited chronological compilation with music, transitions, and colour correction.</p><select class="v-edit-length" data-package="vCustom" data-edit="simple" disabled><option value="350">10–60 minutes · $350</option><option value="500">1–2 hours · $500</option><option value="750">2–4 hours · $750</option></select></div>
-              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="documentary"><span>Documentary compilation</span></label><p>A chronological compilation with music, transitions, colour correction, and guest or loved-one interviews.</p><select class="v-edit-length" data-package="vCustom" data-edit="documentary" disabled><option value="450">10–60 minutes · $450</option><option value="600">1–2 hours · $600</option><option value="850">2–4 hours · $850</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="camcorder" checked><span>Camcorder film</span></label><p class="b-video-description" data-b-description="camcorder"></p><select class="v-edit-length" data-package="vCustom" data-edit="camcorder" disabled><option value="250">30–60 minutes · $250</option><option value="400">1–2 hours · $400</option><option value="650">2–4 hours · $650</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="simple"><span>Simple compilation</span></label><p class="b-video-description" data-b-description="simple"></p><select class="v-edit-length" data-package="vCustom" data-edit="simple" disabled><option value="350">10–60 minutes · $350</option><option value="500">1–2 hours · $500</option><option value="750">2–4 hours · $750</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="documentary"><span>Documentary compilation</span></label><p class="b-video-description" data-b-description="documentary"></p><select class="v-edit-length" data-package="vCustom" data-edit="documentary" disabled><option value="450">10–60 minutes · $450</option><option value="600">1–2 hours · $600</option><option value="850">2–4 hours · $850</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="vCustomMainEdit" class="v-main-edit" data-package="vCustom" data-edit="none"><span>No main edit; cinematic trailer or highlight reel instead</span></label></div>
             </div></td>
             <td><strong>Simple compilation video</strong><div class="cell-note">Included</div></td>
             <td><strong>Documentary compilation video</strong><div class="cell-note">Included</div></td>
             <td><strong>Simple compilation video</strong><div class="cell-note">Included for each event</div></td>
           </tr>
-          <tr><td class="feature"><div class="feature-title">Cinematic trailer</div></td>
+          <tr class="bundle-trailer-row"><td class="feature"><div class="feature-title">Cinematic trailer</div><div class="feature-description b-video-description" data-b-description="trailer"></div></td>
             <td><div class="cell-note">A visual, editorial-style film focused on the couple or primary subject.</div><label class="check-option"><input type="checkbox" class="v-extra" data-package="vCustom" data-name="Couples trailer" data-difficulty="1"><span>Add cinematic trailer</span></label><select class="v-extra-length" data-package="vCustom" data-name="Couples trailer" data-difficulty="1" disabled><option value="350">1–2 minutes · $350</option><option value="500">2–5 minutes · $500</option></select><div class="cell-note">Prompted candid and editorial-style visuals with intentional music choices.</div></td>
             <td><label class="check-option"><input type="checkbox" class="v-extra" data-package="vHalf" data-name="Couples trailer" data-difficulty="1"><span>Add cinematic trailer</span></label><select class="v-extra-length" data-package="vHalf" data-name="Couples trailer" data-difficulty="1" disabled><option value="350">1–2 minutes · $350</option><option value="500">2–5 minutes · $500</option></select></td>
             <td><span class="included">✓ Included</span></td><td><span class="included">✓ Included</span></td>
@@ -517,10 +736,10 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
           </tr>
           <tr class="shared-row"><td class="feature"><div class="feature-title">Expedited delivery</div><div class="feature-description">Standard turnaround: 4–6 weeks</div></td><td colspan="4"><div class="rush-shared-wrap"><label class="check-option"><input type="checkbox" id="videoRushEnabled"><span>Include expedited delivery</span></label><div id="videoRushControls" hidden><div class="video-rush-grid" id="videoRushChoices"><p>Choose an edit above to see its expedited-delivery options.</p></div><div class="cell-note">Rush fees are calculated separately for each selected edit.</div></div></div></td></tr>
           <tr class="total-row"><td class="feature"><div class="feature-title">Estimated package total</div><div class="feature-description">Before applicable taxes</div></td>
-            <td><div class="total-amount" id="vCustomTotal">$400</div><div class="total-caption" id="vCustomBreakdown"></div><button class="request-button" data-vrequest="vCustom">REQUEST THIS PACKAGE</button></td>
-            <td><div class="total-amount" id="vHalfTotal">$1,600</div><div class="total-caption" id="vHalfBreakdown"></div><button class="request-button" data-vrequest="vHalf">REQUEST THIS PACKAGE</button></td>
-            <td><div class="total-amount" id="vFullTotal">$2,600</div><div class="total-caption" id="vFullBreakdown"></div><button class="request-button" data-vrequest="vFull">REQUEST THIS PACKAGE</button></td>
-            <td><div class="total-amount" id="vMultiTotal">$3,800</div><div class="total-caption" id="vMultiBreakdown"></div><button class="request-button" data-vrequest="vMulti">REQUEST THIS PACKAGE</button></td>
+            <td><div class="total-amount" id="vCustomTotal">$400</div><div class="total-caption" id="vCustomBreakdown"></div><button class="request-button" data-vrequest="vCustom">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="video" data-compare-package="custom">COMPARE THIS WITH OTHER OPTIONS</button></td>
+            <td><div class="total-amount" id="vHalfTotal">$1,600</div><div class="total-caption" id="vHalfBreakdown"></div><button class="request-button" data-vrequest="vHalf">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="video" data-compare-package="half">COMPARE THIS WITH OTHER OPTIONS</button></td>
+            <td><div class="total-amount" id="vFullTotal">$2,600</div><div class="total-caption" id="vFullBreakdown"></div><button class="request-button" data-vrequest="vFull">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="video" data-compare-package="full">COMPARE THIS WITH OTHER OPTIONS</button></td>
+            <td><div class="total-amount" id="vMultiTotal">$3,800</div><div class="total-caption" id="vMultiBreakdown"></div><button class="request-button" data-vrequest="vMulti">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="video" data-compare-package="multi">COMPARE THIS WITH OTHER OPTIONS</button></td>
           </tr>
         </tbody>
       </table>
@@ -533,9 +752,101 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
     <span class="accordion-title-wrap"><span class="accordion-title">Photography + Videography Bundles</span><span class="accordion-subtitle">Compare all combined-service packages</span></span>
     <span class="accordion-indicator" aria-hidden="true">+</span>
   </summary>
-  <div class="service-content service-placeholder">
-    <h3>Combined packages</h3>
-    <p>We'll build the bundle comparison here once the videography and combined-package offerings are defined.</p>
+  <div class="service-content">
+    <p class="service-table-note">Compare all four photography + videography packages. Prices are before permit and travel fees. Shared photo add-ons and expedited photo delivery apply across the bundle columns.</p>
+    <div class="table-shell">
+      <table class="quote-table bundle-table">
+        <thead><tr>
+          <th class="feature" aria-label="Package options"></th>
+          <th class="package-heading"><h3>Customized Bundle</h3><span class="starting">Starting at</span><span class="price">$500</span></th>
+          <th class="package-heading"><h3>Half-Day Bundle</h3><span class="starting">Starting at</span><span class="price">$2,200</span></th>
+          <th class="package-heading"><h3>Full-Day Bundle</h3><span class="starting">Starting at</span><span class="price">$3,200</span></th>
+          <th class="package-heading"><h3>Multi-Event Bundle</h3><span class="starting">Starting at / event</span><span class="price">$2,500</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="feature"><div class="feature-title">Coverage</div><div class="feature-description">Combined photo and video coverage</div></td>
+            <td><div class="control-label">Choose coverage hours</div><div class="counter"><button type="button" data-bcounter="hours" data-step="-1">−</button><strong id="bHours">1 hour</strong><button type="button" data-bcounter="hours" data-step="1">+</button></div><div class="cell-note">$220 / hour</div></td>
+            <td><strong>Up to 5 hours</strong></td><td><strong>5–10 hours</strong></td>
+            <td><strong>Up to 10 hours per event</strong><div class="control-label" style="margin-top:10px">Number of events</div><div class="counter"><button type="button" data-bcounter="events" data-step="-1">−</button><strong id="bEvents">2</strong><button type="button" data-bcounter="events" data-step="1">+</button></div></td>
+          </tr>
+          <tr><td class="feature"><div class="feature-title">Number of edited photos</div><div class="feature-description">Your professionally edited photo collection</div></td>
+            <td><div class="control-label">Choose number of edited photos</div><div class="counter"><button type="button" data-bcounter="photos" data-step="-1">−</button><strong id="bPhotos">50</strong><button type="button" data-bcounter="photos" data-step="1">+</button></div><div class="preset-list" id="bPhotoPresets"><button type="button" class="preset" data-bphoto-preset="10">10</button><button type="button" class="preset" data-bphoto-preset="20">20</button><button type="button" class="preset active" data-bphoto-preset="50">50</button><button type="button" class="preset" data-bphoto-preset="80">80</button><button type="button" class="preset" data-bphoto-preset="100">100</button><button type="button" class="preset" data-bphoto-preset="150">150</button></div><div class="cell-note" id="bPhotoPrice">$150</div><div class="unlimited-option"><button type="button" id="bUnlimitedPhotosButton">Unlimited</button><div class="tooltip">$600. Photographer-selected images, 200+ photos. Minimum 2 hours coverage.</div></div></td>
+            <td><span class="included">✓ 200+ photos</span></td><td><span class="included">✓ 400+ photos</span></td><td><span class="included">✓ 200+ photos per event</span></td>
+          </tr>
+          <tr><td class="feature"><div class="feature-title">Main video edit</div><div class="feature-description">Choose the primary edit for the customized bundle</div></td>
+            <td><div class="video-edit-list">
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="bMainEdit" value="camcorder" checked><span>Camcorder film</span></label><p class="b-video-description" data-b-description="camcorder"></p><select id="bCamcorderLength"><option value="250">30–60 minutes · $250</option><option value="400">1–2 hours · $400</option><option value="650">2–4 hours · $650</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="bMainEdit" value="simple"><span>Simple compilation</span></label><p class="b-video-description" data-b-description="simple"></p><select id="bSimpleLength" disabled><option value="350">10–60 minutes · $350</option><option value="500">1–2 hours · $500</option><option value="750">2–4 hours · $750</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="bMainEdit" value="documentary"><span>Documentary compilation</span></label><p class="b-video-description" data-b-description="documentary"></p><select id="bDocumentaryLength" disabled><option value="450">10–60 minutes · $450</option><option value="600">1–2 hours · $600</option><option value="850">2–4 hours · $850</option></select></div>
+              <div class="video-edit-option"><label class="check-option"><input type="radio" name="bMainEdit" value="none"><span>No main edit; cinematic trailer or highlight reel instead</span></label></div>
+            </div></td>
+            <td><span class="included">✓ Simple compilation included</span></td>
+            <td><span class="included">✓ Documentary compilation included</span></td>
+            <td><span class="included">✓ Simple compilation included per event</span></td>
+          </tr>
+          <tr class="bundle-trailer-row"><td class="feature"><div class="feature-title">Cinematic trailer</div><div class="feature-description b-video-description" data-b-description="trailer"></div></td>
+            <td><label class="check-option"><input type="checkbox" id="bCustomTrailer">Add cinematic trailer</label><select id="bCustomTrailerLength"><option value="350">1–2 minutes · $350</option><option value="500">2–5 minutes · $500</option></select></td>
+            <td><label class="check-option"><input type="checkbox" id="bHalfTrailer">Add cinematic trailer</label><select id="bHalfTrailerLength"><option value="350">1–2 minutes · $350</option><option value="500">2–5 minutes · $500</option></select></td>
+            <td><label class="check-option"><input type="checkbox" id="bFullTrailer">Add cinematic trailer</label><select id="bFullTrailerLength"><option value="350">1–2 minutes · $350</option><option value="500">2–5 minutes · $500</option></select></td><td><span class="included">✓ Included</span></td>
+          </tr>
+          <tr class="bundle-highlight-row"><td class="feature"><div class="feature-title">Highlight reel</div><div class="feature-description b-video-description" data-b-description="highlight"></div></td>
+            <td><label class="check-option"><input type="checkbox" class="b-highlight" data-bundle="custom"><span>Add highlight reel</span></label><select class="b-highlight-length" data-bundle="custom" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td>
+            <td><label class="check-option"><input type="checkbox" class="b-highlight" data-bundle="half"><span>Add highlight reel</span></label><select class="b-highlight-length" data-bundle="half" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td>
+            <td><label class="check-option"><input type="checkbox" class="b-highlight" data-bundle="full"><span>Add highlight reel</span></label><select class="b-highlight-length" data-bundle="full" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td>
+            <td><label class="check-option"><input type="checkbox" class="b-highlight" data-bundle="multi"><span>Add highlight reel</span></label><select class="b-highlight-length" data-bundle="multi" disabled><option value="450">1–2 minutes · $450</option><option value="650">2–5 minutes · $650</option></select></td>
+          </tr>
+          <tr><td class="feature"><div class="feature-title">Package-specific inclusions</div></td>
+            <td class="not-included">—</td>
+            <td><span class="included">✓ Engagement pre-shoot</span><br><span class="included">✓ Save-the-date videoshoot & edit</span></td>
+            <td><span class="included">✓ Engagement pre-shoot</span><br><span class="included">✓ Save-the-date videoshoot & edit</span><br><span class="included">✓ Private couples photo & video session</span></td>
+            <td><span class="included">✓ Engagement pre-shoot</span><br><span class="included">✓ Save-the-date videoshoot & edit</span><br><span class="included">✓ Private couples photo & video session per event</span><br><span class="included">✓ Camcorder film</span></td>
+          </tr>
+          <tr><td class="feature"><div class="feature-title">Second shooters</div><div class="feature-description">Additional photography and videography coverage</div></td>
+            <td><label class="check-option"><input type="checkbox" id="bCustomPhotoSecond">Add second photographer <span class="option-price">$80 / hour</span></label><div class="counter" id="bCustomPhotoSecondControls" hidden><button type="button" data-bcounter="photoSecond" data-step="-1">−</button><strong id="bPhotoSecond">1 hour</strong><button type="button" data-bcounter="photoSecond" data-step="1">+</button></div><label class="check-option"><input type="checkbox" id="bCustomVideoSecond">Add second videographer <span class="option-price">$80 / hour</span></label><div class="counter" id="bCustomVideoSecondControls" hidden><button type="button" data-bcounter="videoSecond" data-step="-1">−</button><strong id="bVideoSecond">1 hour</strong><button type="button" data-bcounter="videoSecond" data-step="1">+</button></div></td>
+            <td><label class="check-option"><input type="checkbox" id="bHalfPhotoSecond">Add second photographer <span class="option-price">$80 / hour</span></label><div class="counter" id="bHalfPhotoSecondControls" hidden><button type="button" data-bcounter="photoSecond" data-step="-1">−</button><strong id="bPhotoSecondHalf">1 hour</strong><button type="button" data-bcounter="photoSecond" data-step="1">+</button></div><label class="check-option"><input type="checkbox" id="bHalfVideoSecond">Add second videographer <span class="option-price">$80 / hour</span></label><div class="counter" id="bHalfVideoSecondControls" hidden><button type="button" data-bcounter="videoSecond" data-step="-1">−</button><strong id="bVideoSecondHalf">1 hour</strong><button type="button" data-bcounter="videoSecond" data-step="1">+</button></div></td>
+            <td><span class="included">✓ Second photographer included</span><br><span class="included">✓ Second videographer included</span></td><td><span class="included">✓ Second photographer included per event</span><br><span class="included">✓ Second videographer included per event</span></td>
+          </tr>
+          <tr><td class="feature"><div class="feature-title">Photobook / USB</div><div class="feature-description">One combined keepsake item</div></td>
+            <td><label class="check-option"><input type="checkbox" class="b-book" data-bundle="custom"><span>Include photobook / USB <span class="option-price">$100</span></span></label></td>
+            <td><label class="check-option"><input type="checkbox" class="b-book" data-bundle="half"><span>Include photobook / USB <span class="option-price">$100</span></span></label></td>
+            <td><label class="check-option"><input type="checkbox" class="b-book" data-bundle="full"><span>Include photobook / USB <span class="option-price">$100</span></span></label></td>
+            <td><span class="included">✓ Automatically included per event</span></td>
+          </tr>
+          <tr class="shared-row"><td class="feature"><div class="feature-title">Additional services</div><div class="feature-description">Optional extras and keepsakes</div></td><td colspan="4"><div class="shared-services">
+            <div><div class="service-subheading">35mm film photography</div><div class="shared-options"><label class="check-option"><input type="checkbox" id="bFilm35"><span>Include 35mm film <span class="option-price">$200 per 36 exposures</span></span></label></div><div class="film-controls" id="bFilm35Controls" hidden><div class="exposure-label">Number of exposures</div><div class="counter"><button type="button" data-bcounter="film35" data-step="-1">−</button><strong id="bFilm35Count">36</strong><button type="button" data-bcounter="film35" data-step="1">+</button></div><div class="cell-note" id="bFilm35Price">$200</div></div></div>
+            <div class="service-divider"></div>
+            <div><div class="service-subheading">Polaroid / instant film</div><div class="shared-options"><label class="check-option"><input type="checkbox" id="bInstant"><span>Include instant film <span class="option-price">$200 per 50 exposures</span></span></label></div><div class="film-controls" id="bInstantControls" hidden><div class="exposure-label">Number of exposures</div><div class="counter"><button type="button" data-bcounter="instant" data-step="-1">−</button><strong id="bInstantCount">50</strong><button type="button" data-bcounter="instant" data-step="1">+</button></div><div class="cell-note" id="bInstantPrice">$200</div></div></div>
+            <div class="service-divider"></div>
+            <div><div class="service-subheading">Additional editing styles</div><div class="style-options"><label class="check-option"><input type="checkbox" class="bStyle" value="social"><span>Social media optimized <span class="option-price">$50 / up to 50 photos</span></span></label><label class="check-option"><input type="checkbox" class="bStyle" value="bw"><span>Black-and-white <span class="option-price">$50 / up to 50 photos</span></span></label><label class="check-option"><input type="checkbox" class="bStyle" value="film"><span>Film-style <span class="option-price">$50 / up to 50 photos</span></span></label><label class="check-option"><input type="checkbox" class="bStyle" value="digicam"><span>Digicam-style <span class="option-price">$50 / up to 50 photos</span></span></label></div><div class="cell-note" style="margin-top:9px">Additional editing styles are applied to up to 50 photos of your choice, in addition to your regular edited photographs.</div></div>
+          </div></td></tr>
+          <tr class="shared-row"><td class="feature"><div class="feature-title">Expedited delivery</div><div class="feature-description">Standard turnaround: 6–8 weeks</div></td><td colspan="4">
+            <div class="bundle-rush-controls">
+              <div class="bundle-rush-toggles">
+                <label class="check-option"><input type="checkbox" id="bRushEnabled"><span>Include Expedited Photo Delivery</span></label>
+                <label class="check-option"><input type="checkbox" id="bVideoRushEnabled"><span>Include Expedited Video Delivery</span></label>
+              </div>
+              <div class="bundle-rush-detail" id="bRushOptions" hidden>
+                <div class="control-label">Number of photos to rush</div>
+                <div class="counter"><button type="button" data-bcounter="rushPhotos" data-step="-1" aria-label="Decrease photos to rush">−</button><strong id="bRushCount">1</strong><button type="button" data-bcounter="rushPhotos" data-step="1" aria-label="Increase photos to rush">+</button></div>
+                <div class="unlimited-option"><button type="button" id="bRushUnlimited">Unlimited</button></div>
+                <label class="control-label" for="bRushTime" style="margin-top:12px">Turnaround time</label>
+                <select id="bRushTime"><option value="">Standard turnaround (6–8 weeks)</option><option value="5 weeks">5 weeks</option><option value="4 weeks">4 weeks</option><option value="3 weeks">3 weeks</option><option value="2 weeks">2 weeks</option><option value="1 week">1 week</option></select>
+              </div>
+              <div class="bundle-rush-detail" id="bVideoRushControls" hidden>
+                <div class="video-rush-grid" id="bVideoRushChoices"><p>Choose an edit above to see its expedited-delivery options.</p></div>
+                <div class="cell-note">Rush fees are calculated separately for each selected video edit.</div>
+              </div>
+            </div>
+          </td></tr>
+          <tr class="total-row"><td class="feature"><div class="feature-title">Estimated package total</div><div class="feature-description">Before applicable taxes</div></td>
+            <td><div class="total-amount" id="bCustomTotal">$220</div><div class="total-caption" id="bCustomBreakdown"></div><button class="request-button" data-brequest="custom">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="bundle" data-compare-package="custom">COMPARE THIS WITH OTHER OPTIONS</button></td>
+            <td><div class="total-amount" id="bHalfTotal">$2,200</div><div class="total-caption" id="bHalfBreakdown"></div><button class="request-button" data-brequest="half">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="bundle" data-compare-package="half">COMPARE THIS WITH OTHER OPTIONS</button></td>
+            <td><div class="total-amount" id="bFullTotal">$3,200</div><div class="total-caption" id="bFullBreakdown"></div><button class="request-button" data-brequest="full">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="bundle" data-compare-package="full">COMPARE THIS WITH OTHER OPTIONS</button></td>
+            <td><div class="total-amount" id="bMultiTotal">$5,000</div><div class="total-caption" id="bMultiBreakdown"></div><button class="request-button" data-brequest="multi">REQUEST THIS PACKAGE</button><button type="button" class="compare-button" data-compare-service="bundle" data-compare-package="multi">COMPARE THIS WITH OTHER OPTIONS</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </details>
   <details class="service-accordion" id="brandCreatorSection">
@@ -568,16 +879,25 @@ select:focus,input:focus {outline:2px solid #e8c990;outline-offset:1px}
 <section class="universal-comparison" id="universalComparison">
   <div class="section-heading">
     <h2>Compare packages across services</h2>
-    <p>Choose any three packages from Photography, Videography, Photography + Videography, or Brand / Creator to compare them side by side.</p>
+    <p>Choose up to three packages and adjust every available option directly in the comparison.</p>
   </div>
-  <div class="universal-placeholder">
-    <div class="universal-slots">
-      <div class="universal-slot"><span class="slot-number">OPTION 1</span><strong>Choose a package</strong><span>Photography, videography, bundle, or Brand / Creator</span></div>
-      <div class="universal-slot"><span class="slot-number">OPTION 2</span><strong>Choose a package</strong><span>Photography, videography, bundle, or Brand / Creator</span></div>
-      <div class="universal-slot"><span class="slot-number">OPTION 3</span><strong>Choose a package</strong><span>Photography, videography, bundle, or Brand / Creator</span></div>
+  <p id="comparisonStatus" class="cell-note" role="status" aria-live="polite"></p>
+  <div id="comparisonReplace" class="comparison-replace" hidden>
+    <span>All three slots are filled. Choose which option to replace.</span>
+    <div class="shared-options">
+      <button type="button" class="small-button" data-compare-replace="0">Replace option 1</button>
+      <button type="button" class="small-button" data-compare-replace="1">Replace option 2</button>
+      <button type="button" class="small-button" data-compare-replace="2">Replace option 3</button>
+      <button type="button" class="small-button" id="comparisonCancel">Cancel</button>
     </div>
-    <p class="universal-note">The mixed-service comparison will become interactive as we add the videography and bundle packages. It will use the same shared location, permit, and travel settings below.</p>
   </div>
+  <div class="table-shell">
+    <table class="quote-table universal-table" id="universalTable">
+      <thead><tr id="comparisonHeaders"><th class="feature">Package options</th></tr></thead>
+      <tbody id="comparisonRows"></tbody>
+    </table>
+  </div>
+  <p class="universal-note">Each column is independently editable. Permit and travel fees are shared and update automatically.</p>
 </section>
 
 <div class="section-heading">
@@ -749,8 +1069,8 @@ function rushPhotoCountFor(key){
   return rushUnlimited?editedPhotoCount(key):rushPhotoCount;
 }
 
-function rushPrice(count,time){
-  if(!rushEnabled || !time) return 0;
+function rushPrice(count,time,enabled=rushEnabled){
+  if(!enabled || !time) return 0;
   if(count<=30){
     return {"3 weeks":20,"2 weeks":30,"1 week":35,"3 days":40}[time]||0;
   }
@@ -800,6 +1120,9 @@ function refreshAllEstimates(){
 
   if(typeof updateVideo === "function"){
     updateVideo();
+  }
+  if(typeof updateBundle === "function"){
+    updateBundle();
   }
 }
 
@@ -867,20 +1190,25 @@ function update(){
   ["custom","half","full","multi"].forEach(key=>{
     const total=packageTotal(key);
     $(key+"Total").textContent=money(total);
-    const breakdown=[
-      `Package and selected add-ons: ${money(
-        packageBase(key)
-        +secondShooterCost(key)
-        +(packageState[key].book?PRICES.photobook:0)
-        +stylesTotal()
-        +filmTotal()
-        +packageRush(key)
-      )}`,
-      `Permit fee: ${money(permit)}`,
-      `Travel fee: ${money(travel)}`
-    ];
-    
-    $(key+"Breakdown").textContent=breakdown.join("\n");
+    const secondCost=secondShooterCost(key);
+    const photoBookCost=key==="multi"?0:(packageState[key].book?PRICES.photobook:0);
+    const styleCost=Object.values(selectedStyles).filter(Boolean).length*PRICES.editingStyle;
+    const filmCost=$("film35Enabled").checked?film35Increments*PRICES.film35:0;
+    const instantCost=$("instantEnabled").checked?instantIncrements*PRICES.instant:0;
+    const rushCost=rushEnabled?packageRush(key):0;
+    const baseLabel=key==="custom"?"Coverage":key==="multi"?`Multi-Event Coverage (${packageState.multi.events} events)`:key==="half"?"Half-Day Wedding Coverage":"Full-Day Wedding Coverage";
+    const baseAmount=key==="custom"?coverage().price:packageBase(key);
+    const photoAmount=key==="custom"?customPhotoPrice():0;
+    const photoLabel=key==="custom"?`Edited Photos (${packageState.custom.unlimited?"Unlimited (200+)":packageState.custom.photos})`:`Edited Photos (${key==="multi"?"200+ per event":packageState[key].photos+"+"} included)`;
+    const lineItems=[`${baseLabel} ${money(baseAmount)}`,`${photoLabel} ${money(photoAmount)}`];
+    // Photography packages list photography-related charges only; video edits belong to Videography and Bundles.
+    lineItems.push(`Second Shooters ${money(secondCost)}`,`Photobook / USB ${money(photoBookCost)}`);
+    lineItems.push(`35mm Film (${film35Increments*36} exposures) ${money(filmCost)}`,`Polaroid / Instant Film (${instantIncrements*50} exposures) ${money(instantCost)}`);
+    const styleLabels={social:"Social Media Optimized",bw:"Black-and-White",film:"Film-Style",digicam:"Digicam-Style"};
+    Object.entries(selectedStyles).forEach(([style,on])=>{if(on)lineItems.push(`${styleLabels[style]} ${money(PRICES.editingStyle)}`);});
+    if(!styleCost)lineItems.push(`Additional Editing Styles ${money(0)}`);
+    lineItems.push(`Expedited Photos (${rushUnlimited?"Unlimited":rushPhotoCount} · ${rushTurnaround||"Standard"}) ${money(rushCost)}`,`Permit ${money(permit)}`,`Travel ${money(travel)}`);
+    $(key+"Breakdown").textContent=lineItems.join(" • ");
   });
 }
 
@@ -1379,6 +1707,7 @@ function videoSelectedEdits(){
     );
 
     const edit = cb.dataset.edit;
+    if(edit==="none" || !sel)return;
 
     items.push({
       id: `main-${edit}`,
@@ -1420,17 +1749,89 @@ function videoBaseFor(key){
   if(key==='vMulti')return videoState.multiEvents*1900;
   return videoBase[key]||0;
 }
+// Four package-specific expedited-delivery cards.
+const videoRushEditNames = {
+  camcorder: "Camcorder Film",
+  simple: "Simple Compilation",
+  documentary: "Documentary Compilation",
+  trailer: "Cinematic Trailer",
+  highlight: "Highlight Reel"
+};
+
+function videoRushEditsForPackage(key){
+  const edits=[];
+  if(key==="vCustom"){
+    const radio=document.querySelector(".v-main-edit:checked");
+    if(radio && radio.dataset.edit!=="none"){
+      const type=radio.dataset.edit;
+      const select=document.querySelector(`.v-edit-length[data-package="vCustom"][data-edit="${type}"]`);
+      edits.push({type,price:Number(select?.value||0),difficulty:videoDifficulty[type],included:false});
+    }
+  }
+  if(key==="vHalf")edits.push({type:"simple",price:500,difficulty:videoDifficulty.simple,included:true});
+  if(key==="vFull"){
+    edits.push({type:"documentary",price:600,difficulty:videoDifficulty.documentary,included:true});
+    edits.push({type:"trailer",price:500,difficulty:videoDifficulty.couplesTrailer,included:true});
+  }
+  if(key==="vMulti"){
+    edits.push({type:"simple",price:500*videoState.multiEvents,difficulty:videoDifficulty.simple,included:true,perEvent:true});
+    edits.push({type:"camcorder",price:250,difficulty:videoDifficulty.camcorder,included:true});
+    edits.push({type:"trailer",price:500,difficulty:videoDifficulty.couplesTrailer,included:true});
+  }
+
+  document.querySelectorAll(`.v-extra:checked[data-package="${key}"]`).forEach(cb=>{
+    const type=cb.dataset.name==="Couples trailer"?"trailer":"highlight";
+    const select=document.querySelector(`.v-extra-length[data-package="${key}"][data-name="${cb.dataset.name}"]`);
+    edits.push({type,price:Number(select?.value||0),difficulty:Number(cb.dataset.difficulty||1),included:false});
+  });
+  return edits;
+}
+
 function updateVideoRush(){
-  const wrap=document.getElementById('videoRushChoices');if(!wrap)return;
-  const items=videoSelectedEdits();
-  const enabled=document.getElementById('videoRushEnabled')?.checked;
-  const controls=document.getElementById('videoRushControls');if(controls)controls.hidden=!enabled;
-  const prior={};wrap.querySelectorAll('select[data-rush-id]').forEach(sel=>prior[sel.dataset.rushId]=sel.value);
-  if(!enabled){wrap.innerHTML='<p>Enable expedited delivery to choose a rush edit and turnaround.</p>';return;}
-  if(!items.length){wrap.innerHTML='<p>Choose an edit above to see its expedited-delivery options.</p>';return;}
-  wrap.innerHTML=items.map(item=>`<div class="video-rush-item"><strong>${({vCustom:'Customized Videography',vHalf:'Half-Day Wedding',vFull:'Full-Day Wedding',vMulti:'Multi-Event Wedding'}[item.package])} — ${item.name} · ${videoMoney(item.price)}</strong><label class="control-label" for="rush-${encodeURIComponent(item.id)}">Requested turnaround</label><select data-rush-id="${item.id}" data-rush-package="${item.package}" data-rush-price="${item.price}" data-rush-difficulty="${item.difficulty}" id="rush-${encodeURIComponent(item.id)}"><option value="">Standard turnaround (4–6 weeks)</option><option value="3 weeks">3 weeks</option><option value="2 weeks">2 weeks</option><option value="1 week">1 week</option></select><div class="cell-note" data-rush-fee="${item.id}">No rush fee</div></div>`).join('');
-  wrap.querySelectorAll('select[data-rush-id]').forEach(sel=>{sel.value=prior[sel.dataset.rushId]||'';sel.addEventListener('change',updateVideo);});
-  wrap.querySelectorAll('select[data-rush-id]').forEach(sel=>{const fee=videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value);const node=wrap.querySelector(`[data-rush-fee="${sel.dataset.rushId}"]`);node.textContent=fee?videoMoney(fee):'No rush fee';});
+  const wrap=document.getElementById("videoRushChoices");
+  if(!wrap)return;
+  const enabled=document.getElementById("videoRushEnabled").checked;
+  document.getElementById("videoRushControls").hidden=!enabled;
+  const prior={};
+  wrap.querySelectorAll("select[data-rush-id]").forEach(sel=>prior[sel.dataset.rushId]=sel.value);
+  if(!enabled){
+    wrap.innerHTML="";
+    return;
+  }
+
+  const packages=[
+    ["vCustom","Customized Videography"],
+    ["vHalf","Half-Day Wedding"],
+    ["vFull","Full-Day Wedding"],
+    ["vMulti","Multi-Event Wedding"]
+  ];
+
+  wrap.innerHTML=packages.map(([key,title])=>{
+    const choices=videoRushEditsForPackage(key).map(edit=>{
+      const rid=`${key}-${edit.type}`;
+      const name=videoRushEditNames[edit.type]+(edit.perEvent?" per event":"");
+      return `<div class="video-rush-package-choice">
+        <label class="control-label" for="rush-${rid}">${name}</label>
+        <div class="cell-note">${edit.included?"Included in package":"Selected edit"}</div>
+        <select id="rush-${rid}" data-rush-id="${rid}" data-rush-package="${key}" data-rush-edit="${edit.type}" data-rush-price="${edit.price}" data-rush-difficulty="${edit.difficulty}">
+          <option value="">Standard (4–6 weeks)</option>
+          <option value="3 weeks">3 weeks</option>
+          <option value="2 weeks">2 weeks</option>
+          <option value="1 week">1 week</option>
+        </select>
+        <div class="cell-note" data-rush-fee="${rid}">No rush fee</div>
+      </div>`;
+    }).join("");
+    return `<div class="video-rush-card" data-rush-card-package="${key}"><strong>${title}</strong><div class="video-rush-card-choices">${choices||'<div class="cell-note">No video edits selected.</div>'}</div></div>`;
+  }).join("");
+
+  wrap.querySelectorAll("select[data-rush-id]").forEach(sel=>{
+    sel.value=prior[sel.dataset.rushId]||"";
+    sel.addEventListener("change",()=>updateVideo());
+    const fee=videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value);
+    const node=wrap.querySelector(`[data-rush-fee="${sel.dataset.rushId}"]`);
+    if(node)node.textContent=fee?videoMoney(fee):"No rush fee";
+  });
 }
 function updateVideo(){
   const customH=document.getElementById('vCustomHours');
@@ -1521,15 +1922,25 @@ function updateVideo(){
 
     document.getElementById(key+'Total').textContent=videoMoney(total);
 
-    document.getElementById(key+"Breakdown").textContent = [
-      `Base ${videoMoney(base)}`,
-      `Edits ${videoMoney(customIncluded + extras)}`,
-      `Second videographer ${videoMoney(second)}`,
-      `USB ${videoMoney(usb)}`,
-      `Rush ${videoMoney(rushTotal)}`,
-      `Permit ${videoMoney(permit)}`,
-      `Travel ${videoMoney(travel)}`
-    ].join(" · ");
+    const selectedMain=selected.filter(item=>item.package===key&&item.id.startsWith('main-'));
+    const mainEditCost=key==='vCustom'?customIncluded:0;
+    const additionalEditNames=[...document.querySelectorAll(`.v-extra:checked[data-package="${key}"]`)].map(cb=>{
+      const sel=document.querySelector(`.v-extra-length[data-package="${key}"][data-name="${cb.dataset.name}"]`);
+      return `${cb.dataset.name} ${sel.options[sel.selectedIndex].text.replace(/\s*·\s*\$[\d,]+(?:\.\d{2})?\s*$/,'')}`;
+    });
+    const usbAmount=usb;
+    const styleAmount=0,filmAmount=0,instantAmount=0,photoRushAmount=0;
+    const lineItems=[`${key==='vCustom'?`Coverage (${videoState.customHours} hours)`:key==='vMulti'?`Multi-Event Videography (${videoState.multiEvents} events)`:key==='vHalf'?'Half-Day Videography':'Full-Day Videography'} ${videoMoney(base)}`,`Edited Photos ${videoMoney(0)}`];
+    if(key==='vCustom'&&selectedMain.length){selectedMain.forEach(item=>lineItems.push(`${item.name} ${item.length} ${videoMoney(item.price)}`));}
+    else lineItems.push(`${key==='vCustom'?'No Main Video Edit':'Main Video Edit (included)'} ${videoMoney(0)}`);
+    const extraSelections=[...document.querySelectorAll(`.v-extra:checked[data-package="${key}"]`)];
+    if(extraSelections.length){extraSelections.forEach(cb=>{const sel=document.querySelector(`.v-extra-length[data-package="${key}"][data-name="${cb.dataset.name}"]`);lineItems.push(`${cb.dataset.name} ${sel.options[sel.selectedIndex].text.replace(/\s*·\s*\$[\d,]+(?:\.\d{2})?\s*$/,'')} ${videoMoney(Number(sel.value))}`);});}
+    else lineItems.push(`Additional Video Edits ${videoMoney(0)}`);
+    lineItems.push(`Second Shooters ${videoMoney(second)}`,`Photobook / USB ${videoMoney(usbAmount)}`,`35mm Film ${videoMoney(filmAmount)}`,`Polaroid / Instant Film ${videoMoney(instantAmount)}`,`Additional Editing Styles ${videoMoney(styleAmount)}`,`Expedited Photos ${videoMoney(photoRushAmount)}`);
+    const rushLineItems=rushSelects.filter(sel=>sel.dataset.rushPackage===key&&sel.value).map(sel=>{const fee=videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value);return `Expedited ${sel.dataset.rushId} (${sel.value}) ${videoMoney(fee)}`;});
+    if(rushLineItems.length)lineItems.push(...rushLineItems);else lineItems.push(`Expedited Video ${videoMoney(0)}`);
+    lineItems.push(`Permit ${videoMoney(permit)}`,`Travel ${videoMoney(travel)}`);
+    document.getElementById(key+"Breakdown").textContent=lineItems.join(" • ");
 
   });
 }
@@ -1763,6 +2174,11 @@ const originalVideoDescriptions = {
     "A highlight reel recapping all the best moments of the event. Set to music, the best clips (both staged and candid for optimal results) will be showcased to emulate the atmosphere of the event. It will prioritize visuals, audio, and story-telling."
 };
 
+document.querySelectorAll(".b-video-description[data-b-description]").forEach(node=>{
+  const type=node.dataset.bDescription;
+  if(originalVideoDescriptions[type]) node.textContent=originalVideoDescriptions[type];
+});
+
 document.querySelectorAll(".v-edit-length").forEach(select=>{
   const edit = select.dataset.edit;
   const paragraph = select.parentElement.querySelector("p");
@@ -1983,120 +2399,81 @@ summary = function(key){
 /* VIDEO TOTALS: KEEP PERMIT AND TRAVEL SEPARATE */
 
 updateVideo = function(){
+  const customH=document.getElementById('vCustomHours');
+  if(!customH)return;
+  customH.textContent=`${videoState.customHours} ${videoState.customHours===1?'hour':'hours'}`;
+  document.getElementById('vMultiEvents').textContent=videoState.multiEvents;
 
-  const customH = document.getElementById("vCustomHours");
-
-  if(!customH) return;
-
-  customH.textContent =
-    `${videoState.customHours} ${videoState.customHours === 1 ? "hour" : "hours"}`;
-
-  document.getElementById("vMultiEvents").textContent =
-    videoState.multiEvents;
-
-  document.querySelectorAll(".v-edit-length,.v-extra-length").forEach(select=>{
-
-    const checkbox = select.classList.contains("v-edit-length")
-      ? document.querySelector(
-          `.v-main-edit[data-package="${select.dataset.package}"][data-edit="${select.dataset.edit}"]`
-        )
-      : document.querySelector(
-          `.v-extra[data-package="${select.dataset.package}"][data-name="${select.dataset.name}"]`
-        );
-
-    select.disabled = !checkbox?.checked;
+  document.querySelectorAll('.v-edit-length,.v-extra-length').forEach(select=>{
+    const checkbox=select.classList.contains('v-edit-length')
+      ? document.querySelector(`.v-main-edit[data-package="${select.dataset.package}"][data-edit="${select.dataset.edit}"]`)
+      : document.querySelector(`.v-extra[data-package="${select.dataset.package}"][data-name="${select.dataset.name}"]`);
+    select.disabled=!checkbox?.checked;
   });
-
-  document.querySelectorAll(".v-second").forEach(checkbox=>{
-    const controls = document.querySelector(
-      `[data-second-controls="${checkbox.dataset.package}"]`
-    );
-
-    if(controls){
-      controls.hidden = !checkbox.checked;
-    }
+  document.querySelectorAll('.v-second').forEach(checkbox=>{
+    const controls=document.querySelector(`[data-second-controls="${checkbox.dataset.package}"]`);
+    if(controls)controls.hidden=!checkbox.checked;
   });
 
   updateVideoRush();
+  const rushSelects=[...document.querySelectorAll('#videoRushChoices select[data-rush-id]')];
+  const selected=videoSelectedEdits();
+  const permit=permitFee(),travel=activeTravelFee();
+  const mainTypeName={camcorder:'Camcorder Film',simple:'Simple Compilation',documentary:'Documentary Compilation'};
+  const mainRadio=document.querySelector('.v-main-edit:checked');
+  const mainType=mainRadio?.dataset.edit||'camcorder';
+  const mainSelect=mainRadio?document.querySelector(`.v-edit-length[data-package="vCustom"][data-edit="${mainType}"]`):null;
 
-  const rushSelects = [
-    ...document.querySelectorAll("#videoRushChoices select[data-rush-id]")
-  ];
+  ['vCustom','vHalf','vFull','vMulti'].forEach(key=>{
+    const base=videoBaseFor(key);
+    const customMain=key==='vCustom'?Number(mainSelect?.value||0):0;
+    const extras=[...document.querySelectorAll(`.v-extra:checked[data-package="${key}"]`)];
+    const extraTotal=extras.reduce((sum,cb)=>{
+      const sel=document.querySelector(`.v-extra-length[data-package="${key}"][data-name="${cb.dataset.name}"]`);
+      return sum+Number(sel?.value||0);
+    },0);
+    const second=document.querySelector(`.v-second[data-package="${key}"]`)?.checked
+      ? (key==='vCustom'?videoState.customSecond:videoState.halfSecond)*80:0;
+    const usb=document.querySelector(`.v-usb[data-package="${key}"]`)?.checked?50:0;
+    const packageRush=rushSelects.filter(sel=>sel.dataset.rushPackage===key&&sel.value).reduce((sum,sel)=>sum+videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value),0);
+    const total=base+customMain+extraTotal+second+usb+packageRush+permit+travel;
+    document.getElementById(key+'Total').textContent=videoMoney(total);
 
-  const selected = videoSelectedEdits();
+    const lines=[];
+    const coverageLabel=key==='vCustom'?`Coverage (${videoState.customHours} ${videoState.customHours===1?'hour':'hours'})`:key==='vMulti'?`Multi-Event Videography (${videoState.multiEvents} events)`:key==='vHalf'?'Half-Day Videography':'Full-Day Videography';
+    lines.push(`${coverageLabel} ${videoMoney(base)}`);
 
-  ["vCustom","vHalf","vFull","vMulti"].forEach(key=>{
-
-    let includedEdits = 0;
-
-    if(key === "vCustom"){
-      includedEdits = selected
-        .filter(item=>item.id.startsWith("main-"))
-        .reduce((sum,item)=>sum + item.price,0);
+    if(key==='vCustom'){
+      const len=mainSelect?.options[mainSelect.selectedIndex]?.text.replace(/\s*·\s*\$[\d,]+(?:\.\d{2})?\s*$/,'')||'';
+      lines.push(mainType==='none'?`No Main Video Edit ${videoMoney(0)}`:`Main Video Edit (${mainTypeName[mainType]}${len?` · ${len}`:''}) ${videoMoney(customMain)}`);
+    }else{
+      const includedName=key==='vFull'?'Documentary Compilation': 'Simple Compilation';
+      lines.push(`Main Video Edit (${includedName} · Included) ${videoMoney(0)}`);
     }
 
-    const extras = [
-      ...document.querySelectorAll(`.v-extra:checked[data-package="${key}"]`)
-    ].reduce((sum,checkbox)=>{
+    const trailerCb=extras.find(cb=>cb.dataset.name==='Couples trailer');
+    const trailerSel=trailerCb?document.querySelector(`.v-extra-length[data-package="${key}"][data-name="Couples trailer"]`):null;
+    const trailerIncluded=(key==='vFull'||key==='vMulti');
+    const trailerAmount=trailerCb?Number(trailerSel?.value||0):0;
+    const trailerLength=trailerSel?.options[trailerSel.selectedIndex]?.text.replace(/\s*·\s*\$[\d,]+(?:\.\d{2})?\s*$/,'')||'';
+    lines.push(`Cinematic Trailer${trailerLength?` (${trailerLength})`:trailerIncluded?' (Included)':''} ${videoMoney(trailerAmount)}`);
 
-      const select = document.querySelector(
-        `.v-extra-length[data-package="${key}"][data-name="${checkbox.dataset.name}"]`
-      );
+    const highlightCb=extras.find(cb=>cb.dataset.name==='Highlight reel');
+    const highlightSel=highlightCb?document.querySelector(`.v-extra-length[data-package="${key}"][data-name="Highlight reel"]`):null;
+    const highlightAmount=highlightCb?Number(highlightSel?.value||0):0;
+    const highlightLength=highlightSel?.options[highlightSel.selectedIndex]?.text.replace(/\s*·\s*\$[\d,]+(?:\.\d{2})?\s*$/,'')||'';
+    lines.push(`Highlight Reel${highlightLength?` (${highlightLength})`:''} ${videoMoney(highlightAmount)}`);
 
-      return sum + Number(select.value);
-
-    },0);
-
-    const base = videoBaseFor(key);
-
-    const customIncluded = key === "vCustom" ? includedEdits : 0;
-
-    const second = document.querySelector(
-      `.v-second[data-package="${key}"]`
-    )?.checked
-      ? (key === "vCustom"
-          ? videoState.customSecond
-          : videoState.halfSecond) * 80
-      : 0;
-
-    const usb = document.querySelector(
-      `.v-usb[data-package="${key}"]`
-    )?.checked ? 50 : 0;
-
-    const rushTotal = document.getElementById("videoRushEnabled").checked
-      ? rushSelects
-          .filter(select=>select.dataset.rushPackage === key)
-          .reduce((sum,select)=>sum + videoRushCost({
-            price:Number(select.dataset.rushPrice),
-            difficulty:Number(select.dataset.rushDifficulty)
-          },select.value),0)
-      : 0;
-
-    const permit = permitFee();
-    const travel = activeTravelFee();
-
-    const total =
-      base +
-      customIncluded +
-      extras +
-      second +
-      usb +
-      rushTotal +
-      permit +
-      travel;
-
-    document.getElementById(key+"Total").textContent =
-      videoMoney(total);
-
-    document.getElementById(key+"Breakdown").textContent = [
-      `Base ${videoMoney(base)}`,
-      `Edits ${videoMoney(customIncluded + extras)}`,
-      `Second videographer ${videoMoney(second)}`,
-      `USB ${videoMoney(usb)}`,
-      `Rush ${videoMoney(rushTotal)}`,
-      `Permit ${videoMoney(permit)}`,
-      `Travel ${videoMoney(travel)}`
-    ].join("\n");
+    lines.push(`Second Shooters ${videoMoney(second)}`,`USB ${videoMoney(usb)}`);
+    const rushForPackage=rushSelects.filter(sel=>sel.dataset.rushPackage===key);
+    const rushLines=rushForPackage.filter(sel=>sel.value).map(sel=>{
+      const fee=videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value);
+      const editName={camcorder:'Camcorder Film',simple:'Simple Compilation',documentary:'Documentary Compilation',trailer:'Cinematic Trailer',highlight:'Highlight Reel'}[sel.dataset.rushEdit]||sel.dataset.rushEdit;
+      return `Expedited ${editName} (${sel.value}) ${videoMoney(fee)}`;
+    });
+    if(rushLines.length)lines.push(...rushLines);else lines.push(`Expedited Video ${videoMoney(0)}`);
+    lines.push(`Permit ${videoMoney(permit)}`,`Travel ${videoMoney(travel)}`);
+    document.getElementById(key+'Breakdown').textContent=lines.join(' • ');
   });
 };
 
@@ -2162,29 +2539,19 @@ document.querySelectorAll("[data-vrequest]").forEach(button=>{
     }
 
     const chosen = videoSelectedEdits().filter(item=>item.package === key);
+    if(key==="vCustom" && document.querySelector(".v-main-edit:checked")?.dataset.edit==="none")lines.push("No main video edit selected.");
 
     chosen.forEach(item=>{
-
-      const select = document.querySelector(
-        `#videoRushChoices select[data-rush-id="${item.id}"]`
-      );
-
-      const turnaround = select?.value || "";
-
-      const rushFee = turnaround
-        ? videoRushCost(item,turnaround)
-        : 0;
-
-      lines.push(
-        `${item.name}: ${videoMoney(item.price)}`
-      );
-
-      if(turnaround){
-        lines.push(
-          `  Expedited turnaround: ${turnaround} — ${videoMoney(rushFee)}`
-        );
-      }
+      lines.push(`${item.name} (${item.length}): ${videoMoney(item.price)}`);
     });
+
+    if(document.getElementById("videoRushEnabled").checked){
+      const rushSelections=[...document.querySelectorAll(`#videoRushChoices select[data-rush-package="${key}"]`)].filter(sel=>sel.value);
+      rushSelections.forEach(sel=>{
+        const fee=videoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value);
+        lines.push(`Expedited ${videoRushEditNames[sel.dataset.rushEdit]}: ${sel.value} — ${videoMoney(fee)}`);
+      });
+    }
 
     if(key === "vHalf"){
       lines.push("Included main edit: Simple compilation video — Included");
@@ -2258,6 +2625,713 @@ document.querySelectorAll("[data-vrequest]").forEach(button=>{
 });
 
 updateVideo();
+
+
+// Photography + videography bundle calculator.
+const bundleState={hours:1,photos:50,unlimitedPhotos:false,events:2,photoSecond:1,photoSecondHalf:1,videoSecond:1,videoSecondHalf:1,film35:1,instant:1};
+let bundleRushPhotoCount=1,bundleRushUnlimited=false;
+const bundlePrices={half:2200,full:3200,multi:2500,second:80,book:100,usb:50,film35:200,instant:200,style:50};
+const bundleEditDifficulty={camcorder:.75,simple:1,documentary:1.4,highlight:1.4};
+function bundleSelectedEdit(){
+  const type=document.querySelector('input[name="bMainEdit"]:checked')?.value||'none';
+  if(type==='none')return {type,price:0,length:''};
+  const select=document.getElementById(type==='camcorder'?'bCamcorderLength':type==='simple'?'bSimpleLength':'bDocumentaryLength');
+  return {type,price:Number(select.value),length:select.options[select.selectedIndex].text.replace(/\s*·\s*\$[\d,]+(?:\.\d{2})?\s*$/,'')};
+}
+// Bundle standard delivery is 6–8 weeks. Preserve the photo base fee,
+ // the volume multiplier formula, and the video cost/difficulty formula.
+const bundleTurnarounds=["","5 weeks","4 weeks","3 weeks","2 weeks","1 week"];
+const bundleSmallPhotoRush={"5 weeks":20,"4 weeks":25,"3 weeks":30,"2 weeks":35,"1 week":40};
+const bundlePhotoUrgency={"5 weeks":1,"4 weeks":1.125,"3 weeks":1.25,"2 weeks":1.5,"1 week":1.75};
+const bundleVideoUrgency={"5 weeks":.5,"4 weeks":.75,"3 weeks":1,"2 weeks":1.35,"1 week":1.75};
+function bundlePhotoRushPrice(count,time){
+  if(!time)return 0;
+  if(count<=30)return bundleSmallPhotoRush[time]||0;
+  return (20+.5*count)*(bundlePhotoUrgency[time]||0);
+}
+function bundleVideoRushCost(item,time){
+  if(!time)return 0;
+  return (20+.10*item.price)*item.difficulty*(bundleVideoUrgency[time]||0);
+}
+function bundleRushFee(countForPackage){
+  if(!document.getElementById('bRushEnabled').checked)return 0;
+  const count=bundleRushUnlimited?countForPackage:Math.max(1,Math.min(400,bundleRushPhotoCount));
+  return bundlePhotoRushPrice(count,document.getElementById('bRushTime').value);
+}
+function bundleTurnaroundOptions(){
+  return bundleTurnarounds.map(value=>`<option value="${value}">${value||'Standard turnaround (6–8 weeks)'}</option>`).join('');
+}
+function updateBundleRushOptions(){
+  const select=document.getElementById('bRushTime');
+  const previous=select.value;
+  select.innerHTML=bundleTurnaroundOptions();
+  select.value=bundleTurnarounds.includes(previous)?previous:'';
+  document.getElementById('bRushCount').textContent=bundleRushUnlimited?'Unlimited':bundleRushPhotoCount;
+  document.getElementById('bRushUnlimited').classList.toggle('active',bundleRushUnlimited);
+  document.querySelectorAll('[data-bcounter="rushPhotos"]').forEach(btn=>btn.disabled=bundleRushUnlimited);
+}
+function bundleVideoRushItems(){
+  const items=[];
+  const main=bundleSelectedEdit();
+  if(main.type!=='none')items.push({id:'custom-'+main.type,bundle:'custom',name:main.type==='camcorder'?'Camcorder film':main.type==='simple'?'Simple compilation':'Documentary compilation',price:main.price,difficulty:bundleEditDifficulty[main.type],multiplier:1});
+  items.push({id:'half-main',bundle:'half',name:'Simple compilation',price:500,difficulty:1,multiplier:1});
+  items.push({id:'full-main',bundle:'full',name:'Documentary compilation',price:600,difficulty:1.4,multiplier:1});
+  items.push({id:'multi-main',bundle:'multi',name:'Simple compilation per event',price:500,difficulty:1,multiplier:bundleState.events});
+  ['custom','half','full','multi'].forEach(key=>{
+    const trailerCb=document.getElementById(key==='custom'?'bCustomTrailer':key==='half'?'bHalfTrailer':key==='full'?'bFullTrailer':null);
+    if(key!=='multi'&&trailerCb?.checked){const sel=document.getElementById(key==='custom'?'bCustomTrailerLength':key==='half'?'bHalfTrailerLength':'bFullTrailerLength');items.push({id:key+'-trailer',bundle:key,name:'Cinematic trailer',price:Number(sel.value),difficulty:1,multiplier:1});}
+    const h=document.querySelector(`.b-highlight[data-bundle="${key}"]`);
+    if(h?.checked){const sel=document.querySelector(`.b-highlight-length[data-bundle="${key}"]`);items.push({id:key+'-highlight',bundle:key,name:'Highlight reel',price:Number(sel.value),difficulty:1.4,multiplier:1});}
+  });
+  items.push({id:'multi-camcorder',bundle:'multi',name:'Camcorder film',price:250,difficulty:bundleEditDifficulty.camcorder,multiplier:1});
+  items.push({id:'multi-trailer',bundle:'multi',name:'Cinematic trailer',price:500,difficulty:1,multiplier:1});
+  return items;
+}
+function updateBundleVideoRushOptions(){
+  const wrap=document.getElementById("bVideoRushChoices");
+  if(!wrap)return;
+  const enabled=document.getElementById("bVideoRushEnabled").checked;
+  document.getElementById("bVideoRushControls").hidden=!enabled;
+  const prior={};
+  wrap.querySelectorAll("select[data-bundle-rush-id]").forEach(sel=>prior[sel.dataset.bundleRushId]=sel.value);
+  if(!enabled){
+    wrap.innerHTML="";
+    return;
+  }
+  const items=bundleVideoRushItems();
+  const packages=[
+    ["custom","Customized Bundle"],
+    ["half","Half-Day Bundle"],
+    ["full","Full-Day Bundle"],
+    ["multi","Multi-Event Bundle"]
+  ];
+  wrap.innerHTML=packages.map(([key,title])=>{
+    const choices=items.filter(item=>item.bundle===key).map(item=>{
+      const included=key!=="custom" && (item.id.endsWith("-main") ||
+        (key==="multi" && (item.id.endsWith("-camcorder")||item.id.endsWith("-trailer"))));
+      const name=item.name.replace(/\b\w/g,c=>c.toUpperCase()).replace("Per Event","per event");
+      return `<div class="video-rush-package-choice">
+        <label class="control-label" for="bundle-rush-${item.id}">${name}</label>
+        <div class="cell-note">${included?"Included in package":"Selected edit"}</div>
+        <select id="bundle-rush-${item.id}" data-bundle-rush-id="${item.id}" data-rush-name="${item.name}" data-bundle="${item.bundle}" data-rush-price="${item.price}" data-rush-difficulty="${item.difficulty}" data-rush-multiplier="${item.multiplier}">${bundleTurnaroundOptions().replace("Standard turnaround (6–8 weeks)","Standard (6–8 weeks)")}</select>
+        <div class="cell-note" data-bundle-rush-fee="${item.id}">No rush fee</div>
+      </div>`;
+    }).join("");
+    return `<div class="video-rush-card" data-rush-card-package="${key}"><strong>${title}</strong><div class="video-rush-card-choices">${choices||'<div class="cell-note">No video edits selected.</div>'}</div></div>`;
+  }).join("");
+  wrap.querySelectorAll("select[data-bundle-rush-id]").forEach(sel=>{
+    sel.value=prior[sel.dataset.bundleRushId]||"";
+    sel.addEventListener("change",()=>updateBundle());
+    const fee=bundleVideoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value)*Number(sel.dataset.rushMultiplier||1);
+    const node=wrap.querySelector(`[data-bundle-rush-fee="${sel.dataset.bundleRushId}"]`);
+    if(node)node.textContent=fee?money(fee):"No rush fee";
+  });
+}
+function bundleVideoRushFees(){
+  const totals={custom:0,half:0,full:0,multi:0};
+  if(!document.getElementById('bVideoRushEnabled').checked)return totals;
+  document.querySelectorAll('#bVideoRushChoices select[data-bundle-rush-id]').forEach(sel=>{const fee=bundleVideoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value)*Number(sel.dataset.rushMultiplier||1);totals[sel.dataset.bundle]+=fee;});
+  return totals;
+}
+function bundleSharedAddons(){
+  const film=document.getElementById('bFilm35').checked?bundleState.film35*bundlePrices.film35:0;
+  const instant=document.getElementById('bInstant').checked?bundleState.instant*bundlePrices.instant:0;
+  const styles=[...document.querySelectorAll('.bStyle:checked')].length*bundlePrices.style;
+  return {film,instant,styles,total:film+instant+styles};
+}
+function bundlePermitTravel(){return {permit:permitFee(),travel:activeTravelFee()};}
+function bundleUpdateCounters(){
+  document.getElementById('bHours').textContent=`${bundleState.hours} ${bundleState.hours===1?'hour':'hours'}`;
+  document.getElementById('bEvents').textContent=bundleState.events;
+  document.getElementById('bPhotos').textContent=bundleState.unlimitedPhotos?'Unlimited (200+)':bundleState.photos;
+  document.getElementById('bPhotoPrice').textContent=bundleState.unlimitedPhotos?money(600):money(bundleState.photos*3);
+  document.querySelectorAll('[data-bphoto-preset]').forEach(btn=>btn.classList.toggle('active',!bundleState.unlimitedPhotos&&Number(btn.dataset.bphotoPreset)===bundleState.photos));
+  document.getElementById('bPhotoPresets').style.opacity=bundleState.unlimitedPhotos?'.45':'1';
+  document.getElementById('bPhotoSecond').textContent=`${bundleState.photoSecond} ${bundleState.photoSecond===1?'hour':'hours'}`;
+  document.getElementById('bPhotoSecondHalf').textContent=`${bundleState.photoSecondHalf} ${bundleState.photoSecondHalf===1?'hour':'hours'}`;
+  document.getElementById('bVideoSecond').textContent=`${bundleState.videoSecond} ${bundleState.videoSecond===1?'hour':'hours'}`;
+  document.getElementById('bVideoSecondHalf').textContent=`${bundleState.videoSecondHalf} ${bundleState.videoSecondHalf===1?'hour':'hours'}`;
+  document.getElementById('bFilm35Count').textContent=bundleState.film35*36;
+  document.getElementById('bInstantCount').textContent=bundleState.instant*50;
+  document.getElementById('bCustomPhotoSecondControls').hidden=!document.getElementById('bCustomPhotoSecond').checked;
+  document.getElementById('bHalfPhotoSecondControls').hidden=!document.getElementById('bHalfPhotoSecond').checked;
+  document.getElementById('bCustomVideoSecondControls').hidden=!document.getElementById('bCustomVideoSecond').checked;
+  document.getElementById('bHalfVideoSecondControls').hidden=!document.getElementById('bHalfVideoSecond').checked;
+  document.getElementById('bRushOptions').hidden=!document.getElementById('bRushEnabled').checked;
+  document.getElementById('bFilm35Controls').hidden=!document.getElementById('bFilm35').checked;
+  document.getElementById('bInstantControls').hidden=!document.getElementById('bInstant').checked;
+  document.getElementById('bVideoRushControls').hidden=!document.getElementById('bVideoRushEnabled').checked;
+  document.querySelectorAll('.b-highlight-length').forEach(sel=>{const cb=document.querySelector(`.b-highlight[data-bundle="${sel.dataset.bundle}"]`);sel.disabled=!cb.checked;});
+  updateBundleRushOptions();
+  updateBundleVideoRushOptions();
+  const selected=bundleSelectedEdit();
+  ['camcorder','simple','documentary'].forEach(type=>{
+    document.getElementById(type==='camcorder'?'bCamcorderLength':type==='simple'?'bSimpleLength':'bDocumentaryLength').disabled=selected.type!==type;
+  });
+}
+function updateBundle(){
+  if(!document.getElementById('bCustomTotal'))return;
+  bundleUpdateCounters();
+  const add=bundleSharedAddons();
+  const fees=bundlePermitTravel();
+  const edit=bundleSelectedEdit();
+  const trailer={
+    custom:document.getElementById('bCustomTrailer').checked?Number(document.getElementById('bCustomTrailerLength').value):0,
+    half:document.getElementById('bHalfTrailer').checked?Number(document.getElementById('bHalfTrailerLength').value):0,
+    full:document.getElementById('bFullTrailer').checked?Number(document.getElementById('bFullTrailerLength').value):0,
+    multi:0
+  };
+  const second={
+    custom:(document.getElementById('bCustomPhotoSecond').checked?bundleState.photoSecond*80:0)+(document.getElementById('bCustomVideoSecond').checked?bundleState.videoSecond*80:0),
+    half:(document.getElementById('bHalfPhotoSecond').checked?bundleState.photoSecondHalf*80:0)+(document.getElementById('bHalfVideoSecond').checked?bundleState.videoSecondHalf*80:0),
+    full:0,multi:0
+  };
+  const books={custom:document.querySelector('.b-book[data-bundle="custom"]').checked?100:0,half:document.querySelector('.b-book[data-bundle="half"]').checked?100:0,full:document.querySelector('.b-book[data-bundle="full"]').checked?100:0,multi:0};
+  const photoPrice=bundleState.unlimitedPhotos?600:bundleState.photos*3;
+  const bases={custom:bundleState.hours*220+photoPrice+edit.price,half:2200,full:3200,multi:bundleState.events*2500};
+  const rushPerPackage={
+    custom:bundleRushFee(bundleState.unlimitedPhotos?200:bundleState.photos),
+    half:bundleRushFee(200),
+    full:bundleRushFee(400),
+    multi:bundleRushFee(200)*bundleState.events
+  };
+  const highlight={};
+  ['custom','half','full','multi'].forEach(key=>{const cb=document.querySelector(`.b-highlight[data-bundle="${key}"]`);const sel=document.querySelector(`.b-highlight-length[data-bundle="${key}"]`);highlight[key]=cb.checked?Number(sel.value):0;});
+  const videoRushByPackage=bundleVideoRushFees();
+  const total={};
+  ['custom','half','full','multi'].forEach(key=>{
+    const extra=trailer[key]+highlight[key]+second[key]+books[key]+add.total+rushPerPackage[key]+videoRushByPackage[key]+fees.permit+fees.travel;
+    total[key]=bases[key]+extra;
+    const id=key==='custom'?'bCustom':key==='half'?'bHalf':key==='full'?'bFull':'bMulti';
+    document.getElementById(id+'Total').textContent=money(total[key]);
+    const additionalVideoEdits=trailer[key]+highlight[key];
+    const videoRushAmount=videoRushByPackage[key];
+    const styleAmount=add.styles;
+    const photoBaseLabel=key==='custom'?`Coverage (${bundleState.hours} hours)`:key==='half'?'Half-Day Bundle':key==='full'?'Full-Day Bundle':`Multi-Event Bundle (${bundleState.events} events)`;
+    const coverageAmount=key==='custom'?bundleState.hours*220:bases[key];
+    const editedPhotoLabel=key==='custom'?`Edited Photos (${bundleState.unlimitedPhotos?'Unlimited (200+)':bundleState.photos})`:key==='multi'?'Edited Photos (200+ per event included)':key==='full'?'Edited Photos (400+ included)':'Edited Photos (200+ included)';
+    const mainVideoAmount=key==='custom'?edit.price:0;
+    const secondLabel=key==='full'||key==='multi'?'Second Shooters (included)': 'Second Shooters';
+    const photoRushLabel=document.getElementById('bRushEnabled').checked?`Expedited Photos (${bundleRushUnlimited?'Unlimited':bundleRushPhotoCount})`:'Expedited Photos';
+    const videoRushLabel='Expedited Video';
+    const lineItems=[`${photoBaseLabel} ${money(coverageAmount)}`,`${editedPhotoLabel} ${money(key==='custom'?photoPrice:0)}`];
+    if(key==='custom')lineItems.push(edit.type==='none'?`No Main Video Edit ${money(0)}`:`${videoRushEditNames[edit.type]} ${edit.length} ${money(mainVideoAmount)}`);
+    else lineItems.push(`Main Video Edit (included) ${money(0)}`);
+    if(trailer[key]){const trailerId=key==='custom'?'bCustomTrailerLength':key==='half'?'bHalfTrailerLength':'bFullTrailerLength';lineItems.push(`Cinematic Trailer ${document.getElementById(trailerId).selectedOptions[0].text.replace(/\s*·\s*\$[\d,]+(?:\.\d{2})?\s*$/,'')} ${money(trailer[key])}`);}
+    if(highlight[key])lineItems.push(`Highlight Reel ${document.querySelector(`.b-highlight-length[data-bundle="${key}"]`).selectedOptions[0].text.replace(/\s*·\s*\$[\d,]+(?:\.\d{2})?\s*$/,'')} ${money(highlight[key])}`);
+    if(!trailer[key]&&!highlight[key])lineItems.push(`Additional Video Edits ${money(0)}`);
+    lineItems.push(`${secondLabel} ${money(second[key])}`,`Photobook / USB ${money(books[key])}`,`35mm Film (${bundleState.film35*36} exposures) ${money(add.film)}`,`Polaroid / Instant Film (${bundleState.instant*50} exposures) ${money(add.instant)}`);
+    const styleNames={social:'Social Media Optimized',bw:'Black-and-White',film:'Film-Style',digicam:'Digicam-Style'};
+    const chosenStyles=[...document.querySelectorAll('.bStyle:checked')];
+    if(chosenStyles.length)chosenStyles.forEach(cb=>lineItems.push(`${styleNames[cb.value]} ${money(bundlePrices.style)}`));else lineItems.push(`Additional Editing Styles ${money(0)}`);
+    lineItems.push(`${photoRushLabel} ${money(rushPerPackage[key])}`);
+    const videoRushLines=[];
+    document.querySelectorAll(`#bVideoRushChoices select[data-bundle="${key}"][data-bundle-rush-id]`).forEach(sel=>{if(sel.value){const fee=bundleVideoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value)*Number(sel.dataset.rushMultiplier||1);videoRushLines.push(`Expedited ${sel.dataset.rushName} (${sel.value}) ${money(fee)}`);}});
+    if(videoRushLines.length)lineItems.push(...videoRushLines);else lineItems.push(`${videoRushLabel} ${money(videoRushAmount)}`);
+    lineItems.push(`Permit ${money(fees.permit)}`,`Travel ${money(fees.travel)}`);
+    document.getElementById(id+'Breakdown').textContent=lineItems.join(' • ');
+  });
+  window.bundleTotals=total;
+}
+document.querySelectorAll('[data-bcounter]').forEach(button=>button.addEventListener('click',()=>{
+  const key=button.dataset.bcounter,step=Number(button.dataset.step);
+  if(key==='hours')bundleState.hours=Math.min(20,Math.max(1,bundleState.hours+step));
+  if(key==='events')bundleState.events=Math.min(5,Math.max(2,bundleState.events+step));
+  if(key==='photos'){bundleState.unlimitedPhotos=false;bundleState.photos=Math.min(400,Math.max(1,bundleState.photos+step));}
+  if(key==='rushPhotos')bundleRushPhotoCount=Math.min(400,Math.max(1,bundleRushPhotoCount+step));
+  if(key==='photoSecond'){
+    if(button.closest('td').querySelector('#bHalfPhotoSecondControls'))bundleState.photoSecondHalf=Math.min(20,Math.max(1,bundleState.photoSecondHalf+step));
+    else bundleState.photoSecond=Math.min(20,Math.max(1,bundleState.photoSecond+step));
+  }
+  if(key==='videoSecond'){
+    if(button.closest('td').querySelector('#bHalfVideoSecondControls'))bundleState.videoSecondHalf=Math.min(20,Math.max(1,bundleState.videoSecondHalf+step));
+    else bundleState.videoSecond=Math.min(20,Math.max(1,bundleState.videoSecond+step));
+  }
+  if(key==='film35')bundleState.film35=Math.max(1,bundleState.film35+step);
+  if(key==='instant')bundleState.instant=Math.max(1,bundleState.instant+step);
+  updateBundle();
+}));
+document.querySelectorAll('#bundleSection input,#bundleSection select').forEach(el=>el.addEventListener('change',updateBundle));
+document.querySelectorAll('[data-bphoto-preset]').forEach(btn=>btn.addEventListener('click',()=>{bundleState.photos=Number(btn.dataset.bphotoPreset);bundleState.unlimitedPhotos=false;updateBundle();}));
+document.getElementById('bUnlimitedPhotosButton').addEventListener('click',()=>{bundleState.unlimitedPhotos=true;bundleState.hours=Math.max(2,bundleState.hours);updateBundle();});
+document.getElementById('bRushUnlimited').addEventListener('click',()=>{bundleRushUnlimited=!bundleRushUnlimited;updateBundle();});
+document.querySelectorAll('[data-brequest]').forEach(button=>button.addEventListener('click',()=>{
+  const key=button.dataset.brequest;
+  const names={custom:'Customized Photography + Videography Bundle',half:'Half-Day Photography + Videography Bundle',full:'Full-Day Photography + Videography Bundle',multi:'Multi-Event Photography + Videography Bundle'};
+  const lines=['PHOTOGRAPHY + VIDEOGRAPHY BUNDLE REQUEST','',`Package: ${names[key]}`];
+  if(key==='custom'){
+    const edit=bundleSelectedEdit();
+    lines.push(`Coverage: ${bundleState.hours} hour(s)`,`Edited photos: ${bundleState.unlimitedPhotos?'Unlimited (photographer-selected, 200+ photos)':bundleState.photos}`,edit.type==='none'?'No main video edit selected.':`Main video edit: ${videoRushEditNames[edit.type]} · ${edit.length} · ${money(edit.price)}`);
+    if(document.querySelector('.b-book[data-bundle="custom"]').checked)lines.push('Photobook / USB: Included · $100');
+    if(document.getElementById('bCustomTrailer').checked)lines.push(`Cinematic trailer: ${document.getElementById('bCustomTrailerLength').selectedOptions[0].text}`);
+    if(document.querySelector('.b-highlight[data-bundle="custom"]').checked)lines.push(`Highlight reel: ${document.querySelector('.b-highlight-length[data-bundle="custom"]').selectedOptions[0].text}`);
+    if(document.getElementById('bCustomPhotoSecond').checked)lines.push(`Second photographer: ${bundleState.photoSecond} hour(s)`);
+    if(document.getElementById('bCustomVideoSecond').checked)lines.push(`Second videographer: ${bundleState.videoSecond} hour(s)`);
+  }
+  if(key==='half'){
+    lines.push('Coverage: Up to 5 hours','Included: Engagement pre-shoot, save-the-date videoshoot and edit, 200+ edited photos, simple compilation video');
+    if(document.getElementById('bHalfTrailer').checked)lines.push(`Cinematic trailer: ${document.getElementById('bHalfTrailerLength').selectedOptions[0].text}`);
+    if(document.querySelector('.b-highlight[data-bundle="half"]').checked)lines.push(`Highlight reel: ${document.querySelector('.b-highlight-length[data-bundle="half"]').selectedOptions[0].text}`);
+    if(document.querySelector('.b-book[data-bundle="half"]').checked)lines.push('Photobook / USB: Included · $100');
+    if(document.getElementById('bHalfPhotoSecond').checked)lines.push(`Second photographer: ${bundleState.photoSecondHalf} hour(s)`);
+    if(document.getElementById('bHalfVideoSecond').checked)lines.push(`Second videographer: ${bundleState.videoSecondHalf} hour(s)`);
+  }
+  if(key==='full')lines.push('Coverage: 5–10 hours','Included: Engagement pre-shoot, save-the-date videoshoot and edit, 400+ edited photos, private couples photo and video session, second photographer and second videographer');
+  if(key==='full'&&document.querySelector('.b-highlight[data-bundle="full"]').checked)lines.push(`Highlight reel: ${document.querySelector('.b-highlight-length[data-bundle="full"]').selectedOptions[0].text}`);
+  if(key==='full'&&document.querySelector('.b-book[data-bundle="full"]').checked)lines.push('Photobook / USB: Included · $100');
+  if(key==='multi')lines.push(`Number of events: ${bundleState.events}`,'Coverage: Up to 10 hours per event','Included per event: 200+ edited photos, private couples photo and video session, second photographer and second videographer, photobook / USB, cinematic trailer, camcorder film, engagement pre-shoot, save-the-date videoshoot and edit');
+  if(key==='multi'&&document.querySelector('.b-highlight[data-bundle="multi"]').checked)lines.push(`Highlight reel: ${document.querySelector('.b-highlight-length[data-bundle="multi"]').selectedOptions[0].text}`);
+  const add=bundleSharedAddons();
+  lines.push('', 'SHARED PHOTO ADD-ONS');
+  if(document.getElementById('bFilm35').checked)lines.push(`35mm film: ${bundleState.film35*36} exposures`);
+  if(document.getElementById('bInstant').checked)lines.push(`Instant / Polaroid film: ${bundleState.instant*50} photos`);
+  const styles=[...document.querySelectorAll('.bStyle:checked')].map(x=>x.parentElement.textContent.trim());
+  if(styles.length)lines.push(`Additional editing styles: ${styles.join(', ')}`);
+  if(document.getElementById('bRushEnabled').checked)lines.push(`Expedited photo delivery: ${bundleRushUnlimited?'All edited photos':bundleRushPhotoCount+' photos'} · ${document.getElementById('bRushTime').value||'Standard turnaround (6–8 weeks)'}`);
+  if(document.getElementById('bVideoRushEnabled').checked){lines.push('Expedited video delivery:');document.querySelectorAll('#bVideoRushChoices select[data-bundle-rush-id]').forEach(sel=>{if(sel.dataset.bundle===key&&sel.value)lines.push(`${sel.dataset.rushName}: ${sel.value} — ${money(bundleVideoRushCost({price:Number(sel.dataset.rushPrice),difficulty:Number(sel.dataset.rushDifficulty)},sel.value)*Number(sel.dataset.rushMultiplier||1))}`);});}
+  lines.push('',`Permit (${selectedLocationName}): ${money(permitFee())}`,`Travel fee: ${money(activeTravelFee())}`,`ESTIMATED PACKAGE TOTAL: ${document.getElementById((key==='custom'?'bCustom':key==='half'?'bHalf':key==='full'?'bFull':'bMulti')+'Total').textContent}`);
+  document.getElementById('summaryText').textContent=lines.join('\n');
+  document.getElementById('requestSummary').style.display='block';
+  document.getElementById('requestSummary').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+updateBundle();
+
+// Universal three-option comparison. Each option stores an independent configuration;
+// permit and travel remain live across every saved quote.
+const comparisonServices={
+  photo:{name:"Photography",section:"photographySection",prefix:""},
+  video:{name:"Videography",section:"videographySection",prefix:"v"},
+  bundle:{name:"Photography + Videography",section:"bundleSection",prefix:"b"}
+};
+const comparisonTypes={custom:"Customized",half:"Half-Day",full:"Full-Day",multi:"Multi-Event"};
+const comparisonKeys=Object.keys(comparisonTypes);
+const comparisonFields=[
+  "Coverage","Number of edited photos","Main video edit","Cinematic trailer","Highlight reel",
+  "Package-specific inclusions","Second shooters","Photobook / USB","35mm film",
+  "Polaroid / instant film","Additional editing styles","Expedited photos","Expedited video"
+];
+const copyConfiguration=value=>JSON.parse(JSON.stringify(value));
+const comparisonSlots=[null,null,null];
+const comparisonSelection=["","",""];
+let pendingComparison=null;
+
+function comparisonPrefix(service,key){
+  return service==="photo"?key:comparisonServices[service].prefix+key[0].toUpperCase()+key.slice(1);
+}
+
+function comparisonControlList(service){
+  return [...$(comparisonServices[service].section).querySelectorAll("input,select")]
+    .filter(el=>!el.matches("[data-rush-id],[data-bundle-rush-id]"));
+}
+
+function captureConfiguration(service){
+  const config={
+    controls:comparisonControlList(service).map(el=>({checked:el.checked,value:el.value})),
+    rush:{}
+  };
+  if(service==="photo"){
+    config.state=copyConfiguration({packageState,coverageIndex,rushEnabled,rushPhotoCount,rushUnlimited,rushTurnaround,film35Increments,instantIncrements,selectedStyles});
+  }else if(service==="video"){
+    config.state=copyConfiguration(videoState);
+    document.querySelectorAll("#videoRushChoices [data-rush-id]").forEach(el=>config.rush[el.dataset.rushId]=el.value);
+  }else{
+    config.state=copyConfiguration({bundleState,bundleRushPhotoCount,bundleRushUnlimited});
+    document.querySelectorAll("#bVideoRushChoices [data-bundle-rush-id]").forEach(el=>config.rush[el.dataset.bundleRushId]=el.value);
+  }
+  return config;
+}
+
+function restoreConfiguration(service,config){
+  const state=copyConfiguration(config.state);
+  if(service==="photo"){
+    Object.assign(packageState,state.packageState);
+    ({coverageIndex,rushEnabled,rushPhotoCount,rushUnlimited,rushTurnaround,film35Increments,instantIncrements,selectedStyles}=state);
+  }else if(service==="video"){
+    Object.assign(videoState,state);
+    $("videoRushChoices").innerHTML="";
+  }else{
+    Object.assign(bundleState,state.bundleState);
+    bundleRushPhotoCount=state.bundleRushPhotoCount;
+    bundleRushUnlimited=state.bundleRushUnlimited;
+    $("bVideoRushChoices").innerHTML="";
+  }
+  comparisonControlList(service).forEach((el,i)=>{
+    const saved=config.controls[i];
+    if(!saved)return;
+    if(el.type==="checkbox"||el.type==="radio")el.checked=saved.checked;
+    else el.value=saved.value;
+  });
+  if(service==="photo"){
+    $("customPhotoCountLabel").textContent=packageState.custom.unlimited?"200+":packageState.custom.photos;
+    $("unlimitedButton").classList.toggle("active",packageState.custom.unlimited);
+    document.querySelectorAll("[data-photo-preset]").forEach(btn=>btn.classList.toggle("active",!packageState.custom.unlimited&&Number(btn.dataset.photoPreset)===packageState.custom.photos));
+    ["custom","half"].forEach(key=>{
+      $(key+"SecondControls").hidden=!packageState[key].secondShooter;
+      $(key+"SecondHours").textContent=packageState[key].secondHours;
+    });
+    $("film35Controls").hidden=!$("film35Enabled").checked;
+    $("instantControls").hidden=!$("instantEnabled").checked;
+    $("rushControls").hidden=!rushEnabled;
+    update();
+  }else if(service==="video"){
+    $("vCustomSecond").textContent=videoState.customSecond+" hour"+(videoState.customSecond===1?"":"s");
+    $("vHalfSecond").textContent=videoState.halfSecond+" hour"+(videoState.halfSecond===1?"":"s");
+    updateVideo();
+    document.querySelectorAll("#videoRushChoices [data-rush-id]").forEach(el=>el.value=config.rush[el.dataset.rushId]||"");
+    updateVideo();
+  }else{
+    $("bUnlimitedPhotosButton").classList.toggle("active",bundleState.unlimitedPhotos);
+    updateBundle();
+    document.querySelectorAll("#bVideoRushChoices [data-bundle-rush-id]").forEach(el=>el.value=config.rush[el.dataset.bundleRushId]||"");
+    updateBundle();
+  }
+}
+const comparisonDefaults=Object.fromEntries(Object.keys(comparisonServices).map(service=>[service,captureConfiguration(service)]));
+
+function comparisonMoneyNumber(text){
+  const match=String(text).match(/\$\s*([\d,]+(?:\.\d+)?)/);
+  return match?Number(match[1].replace(/,/g,"")):0;
+}
+function comparisonTitle(service,key){
+  return comparisonTypes[key]+" "+(key!=="custom"&&service!=="bundle"?"Wedding ":"")+(service==="bundle"?"Bundle":comparisonServices[service].name);
+}
+
+function collectComparison(service,key){
+  const prefix=comparisonPrefix(service,key);
+  const lines=$(prefix+"Breakdown").textContent.split(" • ").map(x=>x.trim()).filter(Boolean);
+  const matching=regex=>lines.filter(line=>regex.test(line)).join("\n");
+  const photo=service!=="video",video=service!=="photo";
+  const state=service==="photo"?packageState:service==="video"?videoState:bundleState;
+  const events=service==="photo"?state.multi.events:service==="video"?state.multiEvents:state.events;
+  const duration=key==="custom"?(service==="photo"?coverage().label:(service==="video"?state.customHours:state.hours)+" hour(s)"):
+    key==="half"?"Up to 5 hours":key==="full"?"5–10 hours":events+" events · up to 10 hours/event";
+  const section=$(comparisonServices[service].section);
+  const inclusionsRow=[...section.querySelectorAll("tbody tr")].find(row=>/^package[ -]specific inclusions$/i.test(row.querySelector(".feature-title")?.textContent.trim()||""));
+  const inclusionsCell=inclusionsRow?.cells[comparisonKeys.indexOf(key)+1];
+  const inclusions=[...(inclusionsCell?.querySelectorAll(".included")||[])].map(el=>el.textContent.trim().replace(/^✓\s*/,"")).join("\n");
+  let main=matching(/^(Main Video Edit|No Main Video Edit|Camcorder Film|Simple Compilation|Documentary Compilation)/i);
+  if(video && key!=="custom")main=(key==="full"?"Documentary compilation":key==="multi"?"Simple compilation per event":"Simple compilation")+" — Included";
+  let trailer=matching(/^Cinematic Trailer/i);
+  if(video && ((service==="video"&&(key==="full"||key==="multi"))||(service==="bundle"&&key==="multi")))trailer="Included";
+  let second=matching(/^Second Shooters/i);
+  if(key==="full"||key==="multi")second=service==="bundle"?"Second photographer & videographer included"+(key==="multi"?" per event":""):"Second shooter included"+(key==="multi"?" per event":"");
+  else if(service==="photo"&&state[key].secondShooter)second=state[key].secondHours+" hour(s) · "+second;
+  else if(service==="video"&&document.querySelector(`.v-second[data-package="${prefix}"]`)?.checked)second=(key==="custom"?state.customSecond:state.halfSecond)+" hour(s) · "+second;
+  else if(service==="bundle"){
+    const cap=key==="custom"?"Custom":"Half";
+    const parts=[];
+    if($("b"+cap+"PhotoSecond").checked)parts.push("Photographer: "+(key==="custom"?state.photoSecond:state.photoSecondHalf)+" hour(s)");
+    if($("b"+cap+"VideoSecond").checked)parts.push("Videographer: "+(key==="custom"?state.videoSecond:state.videoSecondHalf)+" hour(s)");
+    if(parts.length)second=parts.join("\n")+"\n"+second;
+  }
+  let book=matching(/^(Photobook \/ USB|USB)\b/i);
+  if(key==="multi")book=service==="video"?"USB included":"Photobook / USB included";
+  let rushPhoto=matching(/^Expedited Photos/i);
+  if(service==="bundle"&&$("bRushEnabled").checked)rushPhoto=(rushPhoto||"Expedited Photos")+" · "+($("bRushTime").value||"Standard (6–8 weeks)");
+  const rushVideo=matching(/^Expedited (?!Photos)/i);
+  const rows={
+    "Coverage":duration+"\n"+(lines[0]||""),
+    "Number of edited photos":photo?matching(/^Edited Photos/i)||"Included":"—",
+    "Main video edit":video?main||"No main video edit":"—",
+    "Cinematic trailer":video?trailer||"Not selected":"—",
+    "Highlight reel":video?matching(/^Highlight Reel/i)||"Not selected":"—",
+    "Package-specific inclusions":inclusions||"—",
+    "Second shooters":second||"Not selected",
+    "Photobook / USB":book||"Not selected",
+    "35mm film":photo?matching(/^35mm Film/i)||"Not selected":"—",
+    "Polaroid / instant film":photo?matching(/^Polaroid/i)||"Not selected":"—",
+    "Additional editing styles":photo?matching(/^(Additional Editing Styles|Social Media Optimized|Black-and-White|Film-Style|Digicam-Style)/i)||"Not selected":"—",
+    "Expedited photos":photo?rushPhoto||"Not selected":"—",
+    "Expedited video":video?rushVideo||"Not selected":"—"
+  };
+  const packageTotalAmount=comparisonMoneyNumber($(prefix+"Total").textContent);
+  const subtotal=Math.round((packageTotalAmount-permitFee()-activeTravelFee())*100)/100;
+  return {service,key,title:comparisonTitle(service,key),config:captureConfiguration(service),rows,subtotal,items:lines.filter(line=>!/^Permit |^Travel /i.test(line))};
+}
+
+function comparisonTotal(slot){return slot.subtotal+permitFee()+activeTravelFee();}
+function comparisonStatus(message){$("comparisonStatus").textContent=message;}
+function buildComparisonHeaders(){
+  for(let i=0;i<3;i++){
+    const th=document.createElement("th");
+    th.className="package-heading";
+    th.innerHTML=`<span class="slot-number">OPTION ${i+1}</span>
+      <label for="comparisonService${i}">Service</label>
+      <select id="comparisonService${i}">
+        <option value="">Choose service</option>
+        <option value="photo">Photography</option>
+        <option value="video">Videography</option>
+        <option value="bundle">Photography + Videography</option>
+        <option value="brand" disabled>Brand / Creator (coming soon)</option>
+      </select>
+      <label for="comparisonPackage${i}">Package type</label>
+      <select id="comparisonPackage${i}" disabled><option value="">Choose package type</option>
+        <option value="custom">Customized</option><option value="half">Half-Day</option>
+        <option value="full">Full-Day</option><option value="multi">Multi-Event</option>
+      </select>
+      <strong class="comparison-name" id="comparisonName${i}"></strong>
+      <div class="comparison-actions">
+        <button type="button" class="small-button" id="comparisonClear${i}" hidden>Clear</button>
+      </div>`;
+    $("comparisonHeaders").appendChild(th);
+    $("comparisonService"+i).addEventListener("change",e=>{
+      comparisonSelection[i]=e.target.value;
+      comparisonSlots[i]=null;
+      renderComparison();
+    });
+    $("comparisonPackage"+i).addEventListener("change",e=>{
+      const service=comparisonSelection[i],key=e.target.value;
+      comparisonSlots[i]=service&&key?collectComparison(service,key):null;
+      if(comparisonSlots[i])comparisonStatus("Option "+(i+1)+" ready to customize below.");
+      renderComparison();
+    });
+    $("comparisonClear"+i).addEventListener("click",()=>{
+      comparisonSlots[i]=null;comparisonSelection[i]="";
+      comparisonStatus("Option "+(i+1)+" cleared.");
+      renderComparison();
+    });
+
+  }
+}
+
+// Use each service's exact controls and pricing logic, without duplicating formulas.
+// A comparison column gets its own saved configuration. We temporarily apply that
+// configuration to the existing calculator, run the requested control action,
+// capture the result, and restore the original service configuration before painting.
+const comparisonIsolatedClasses=[
+  "book-option-input","style-option","v-main-edit","v-extra","v-edit-length",
+  "v-extra-length","v-second","v-usb","b-highlight","b-highlight-length","bStyle","b-book"
+];
+function withComparisonConfiguration(slot,action){
+  const original=captureConfiguration(slot.service);
+  try{
+    restoreConfiguration(slot.service,slot.config);
+    return action($(comparisonServices[slot.service].section));
+  }finally{
+    restoreConfiguration(slot.service,original);
+  }
+}
+function comparisonAllControls(section){
+  return [...section.querySelectorAll("button,input,select")];
+}
+function comparisonClone(source,section,index){
+  const clone=source.cloneNode(true);
+  const sourceNodes=[source,...source.querySelectorAll("*")];
+  const clonedNodes=[clone,...clone.querySelectorAll("*")];
+  const originalControls=comparisonAllControls(section);
+  const ids=new Map();
+  // Copy live form values (cloneNode alone does not reliably copy select state).
+  sourceNodes.forEach((original,n)=>{
+    const node=clonedNodes[n];
+    if(original.id){
+      const id="cmp-"+index+"-"+original.id;
+      ids.set(original.id,id);
+      node.id=id;
+    }
+    for(const attr of [...node.attributes]){
+      if(attr.name.startsWith("data-"))node.removeAttribute(attr.name);
+    }
+    node.classList.remove(...comparisonIsolatedClasses);
+    if(original.matches("input,select,button")){
+      const controlIndex=originalControls.indexOf(original);
+      node.dataset.comparisonControl=String(controlIndex);
+      node.dataset.comparisonSlot=String(index);
+      if(original.name)node.name="cmp-"+index+"-"+original.name;
+      node.disabled=original.disabled;
+      if(original.matches("input")){
+        node.checked=original.checked;
+        node.value=original.value;
+      }
+      if(original.matches("select"))node.selectedIndex=original.selectedIndex;
+    }
+  });
+  clonedNodes.forEach(node=>{
+    if(node.hasAttribute("for")&&ids.has(node.htmlFor))node.htmlFor=ids.get(node.htmlFor);
+    if(node.hasAttribute("aria-labelledby")){
+      node.setAttribute("aria-labelledby",node.getAttribute("aria-labelledby").split(/\s+/).map(id=>ids.get(id)||id).join(" "));
+    }
+  });
+  return clone;
+}
+function comparisonRow(section,names){
+  return [...section.querySelectorAll("tbody tr")].find(row=>names.includes((row.querySelector(".feature-title")?.textContent||"").trim().toLowerCase()));
+}
+function buildComparisonColumn(slot,index){
+  return withComparisonConfiguration(slot,section=>{
+    const fragments={};
+    const key=slot.key,service=slot.service;
+    const packageIndex=comparisonKeys.indexOf(key)+1;
+    const add=(field,source,children=false)=>{
+      if(!source)return;
+      const box=fragments[field]||(fragments[field]=document.createElement("div"));
+      box.className="comparison-controls";
+      const cloned=comparisonClone(source,section,index);
+      if(children)box.append(...cloned.childNodes);
+      else box.append(cloned);
+    };
+    const aliases={
+      "Coverage":["coverage"],
+      "Number of edited photos":["number of edited photos"],
+      "Main video edit":["main video edit"],
+      "Cinematic trailer":["cinematic trailer"],
+      "Highlight reel":["highlight reel"],
+      "Package-specific inclusions":["package specific inclusions","package-specific inclusions"],
+      "Second shooters":["second photographer","second videographer","second shooters"],
+      "Photobook / USB":["photobook / usb","usb"]
+    };
+    Object.entries(aliases).forEach(([field,names])=>{
+      const row=comparisonRow(section,names);
+      if(row)add(field,row.cells[packageIndex],true);
+    });
+    if(service!=="video"){
+      const extras=comparisonRow(section,["additional services"])?.querySelector(".shared-services");
+      if(extras){
+        const rows=[...extras.children].filter(node=>!node.classList.contains("service-divider"));
+        ["35mm film","Polaroid / instant film","Additional editing styles"].forEach((field,i)=>add(field,rows[i]));
+      }
+      const toggle=section.querySelector(service==="photo"?"#rushEnabled":"#bRushEnabled");
+      const container=section.querySelector(service==="photo"?"#rushControls":"#bRushOptions");
+      add("Expedited photos",toggle?.closest("label"));
+      add("Expedited photos",container);
+    }
+    if(service!=="photo"){
+      const toggle=section.querySelector(service==="video"?"#videoRushEnabled":"#bVideoRushEnabled");
+      add("Expedited video",toggle?.closest("label"));
+      if(toggle?.checked){
+        const pkg=service==="video"?comparisonPrefix(service,key):key;
+        const card=section.querySelector(`[data-rush-card-package="${pkg}"]`);
+        add("Expedited video",card);
+      }
+    }
+    return fragments;
+  });
+}
+function editComparisonControl(control){
+  const i=Number(control.dataset.comparisonSlot),slot=comparisonSlots[i];
+  if(!slot||control.disabled)return;
+  const k=Number(control.dataset.comparisonControl);
+  const rowIndex=control.closest("tr")?.rowIndex;
+  const newValue=control.value,newChecked=control.checked;
+  const updated=withComparisonConfiguration(slot,section=>{
+    const original=comparisonAllControls(section)[k];
+    if(!original||original.tagName!==control.tagName||original.disabled)return slot;
+    if(original.tagName==="BUTTON"){
+      original.click();
+    }else{
+      if(original.matches("input[type=checkbox],input[type=radio]"))original.checked=newChecked;
+      else original.value=newValue;
+      original.dispatchEvent(new Event("change",{bubbles:true}));
+    }
+    return collectComparison(slot.service,slot.key);
+  });
+  comparisonSlots[i]=updated;
+  renderComparison();
+  // Keep keyboard focus on the edited control when it is still available.
+  const next=Array.from($("comparisonRows").querySelectorAll(`[data-comparison-slot="${i}"][data-comparison-control="${k}"]`))
+    .find(el=>el.closest("tr")?.rowIndex===rowIndex);
+  if(next&&!next.disabled&&!next.closest("[hidden]"))next.focus({preventScroll:true});
+}
+$("comparisonRows").addEventListener("click",event=>{
+  const control=event.target.closest("button[data-comparison-control]");
+  if(control){event.preventDefault();editComparisonControl(control);}
+});
+$("comparisonRows").addEventListener("change",event=>{
+  if(event.target.matches("input[data-comparison-control],select[data-comparison-control]"))editComparisonControl(event.target);
+});
+
+function renderComparison(){
+  comparisonSlots.forEach((slot,i)=>{
+    $("comparisonService"+i).value=comparisonSelection[i];
+    $("comparisonPackage"+i).disabled=!comparisonSelection[i];
+    $("comparisonPackage"+i).value=slot?.key||"";
+    $("comparisonName"+i).textContent=slot?.title||"";
+    $("comparisonClear"+i).hidden=!slot&&!comparisonSelection[i];
+  });
+  const tbody=$("comparisonRows");
+  tbody.replaceChildren();
+  if(!comparisonSlots.some(Boolean))return;
+  const liveColumns=comparisonSlots.map((slot,i)=>slot?buildComparisonColumn(slot,i):null);
+  const labels=[...comparisonFields,"Package subtotal","Permit","Travel","Estimated package total"];
+  labels.forEach(label=>{
+    const tr=document.createElement("tr");
+    if(label==="Estimated package total")tr.className="total-row";
+    const feature=document.createElement("td");
+    feature.className="feature";
+    const title=document.createElement("div");title.className="feature-title";title.textContent=label;
+    feature.appendChild(title);tr.appendChild(feature);
+    comparisonSlots.forEach((slot,i)=>{
+      const td=document.createElement("td");td.className="comparison-cell";
+      if(!slot)td.textContent="—";
+      else if(label==="Package subtotal")td.textContent=money(slot.subtotal);
+      else if(label==="Permit")td.textContent=money(permitFee());
+      else if(label==="Travel")td.textContent=money(activeTravelFee());
+      else if(label==="Estimated package total"){
+        const total=document.createElement("div");total.className="comparison-total";total.textContent=money(comparisonTotal(slot));
+        const request=document.createElement("button");
+        request.type="button";request.className="request-button";request.textContent="REQUEST THIS PACKAGE";
+        request.addEventListener("click",()=>{
+          const lines=["PACKAGE REQUEST",slot.title,""];
+          comparisonFields.forEach(field=>{if(slot.rows[field]&&slot.rows[field]!=="—")lines.push(field+": "+slot.rows[field]);});
+          lines.push("", "ITEMIZED PACKAGE CHARGES",...(slot.items||[]),"", "Package subtotal: "+money(slot.subtotal),...sharedLocationSummaryLines(),"","ESTIMATED PACKAGE TOTAL: "+money(comparisonTotal(slot)));
+          $("summaryText").textContent=lines.join("\n");$("requestSummary").style.display="block";$("requestSummary").scrollIntoView({behavior:"smooth",block:"start"});
+        });
+        const detail=document.createElement("div");
+        detail.className="total-caption";
+        detail.textContent=[...(slot.items||[]),"Permit "+money(permitFee()),"Travel "+money(activeTravelFee())].join(" • ");
+        td.append(total,detail,request);
+      }else if(liveColumns[i]?.[label]){
+        td.append(liveColumns[i][label]);
+        // Show the current cost alongside the same controls used in the service table.
+        if(label!=="Package-specific inclusions" && slot.rows[label] && slot.rows[label]!=="—"){
+          const detail=document.createElement("div");
+          detail.className="comparison-line-price";
+          detail.textContent=slot.rows[label];
+          // Avoid repeating plain text from fixed, included-package cells.
+          if(liveColumns[i][label].querySelector("input,button,select") && !(label.startsWith("Expedited") && !liveColumns[i][label].querySelector("input:checked"))){
+            td.appendChild(detail);
+          }
+        }
+      }else td.textContent=slot.rows[label]||"—";
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+function saveComparison(slot,index){
+  comparisonSlots[index]=slot;
+  comparisonSelection[index]=slot.service;
+  pendingComparison=null;
+  $("comparisonReplace").hidden=true;
+  restoreConfiguration(slot.service,comparisonDefaults[slot.service]);
+  $(comparisonServices[slot.service].section).open=false;
+  renderComparison();
+  comparisonStatus(slot.title+" saved as option "+(index+1)+". Service selections reset for your next quote.");
+  $("universalComparison").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+buildComparisonHeaders();
+renderComparison();
+document.querySelectorAll("[data-compare-service]").forEach(btn=>btn.addEventListener("click",()=>{
+  const slot=collectComparison(btn.dataset.compareService,btn.dataset.comparePackage);
+  const index=comparisonSlots.findIndex(x=>!x);
+  if(index>=0)saveComparison(slot,index);
+  else{
+    pendingComparison=slot;
+    $("comparisonReplace").hidden=false;
+    comparisonStatus("Choose an option to replace, or cancel to keep all three.");
+    $("universalComparison").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}));
+document.querySelectorAll("[data-compare-replace]").forEach(btn=>btn.addEventListener("click",()=>{
+  if(pendingComparison)saveComparison(pendingComparison,Number(btn.dataset.compareReplace));
+}));
+$("comparisonCancel").addEventListener("click",()=>{pendingComparison=null;$("comparisonReplace").hidden=true;comparisonStatus("All saved options preserved.");});
+const refreshBeforeComparison=refreshAllEstimates;
+refreshAllEstimates=function(){
+  refreshBeforeComparison();
+  renderComparison();
+};
 
 </script>
 </body>
