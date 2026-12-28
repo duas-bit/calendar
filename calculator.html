@@ -2095,10 +2095,27 @@ updateVideo = function(){
       `Rush ${videoMoney(rushTotal)}`,
       `Permit ${videoMoney(permit)}`,
       `Travel ${videoMoney(travel)}`
-    ].join(" · ");
+    ].join("\n");
   });
 };
 
+// Reconnect video controls to the updated totals calculation.
+document.querySelectorAll(
+  ".v-main-edit,.v-extra,.v-edit-length,.v-extra-length,.v-second,.v-usb"
+).forEach(el => {
+  el.addEventListener("change", updateVideo);
+});
+
+document.getElementById("videoRushEnabled")
+  .addEventListener("change", updateVideo);
+
+document.querySelectorAll("[data-vcounter]").forEach(button => {
+  button.addEventListener("click", updateVideo);
+});
+
+// Refresh totals using the updated calculation.
+updateVideo();
+  
 /* ITEMIZED VIDEOGRAPHY REQUEST SUMMARY */
 
 document.querySelectorAll("[data-vrequest]").forEach(button=>{
