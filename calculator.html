@@ -1522,13 +1522,15 @@ function updateVideo(){
 
     document.getElementById(key+'Total').textContent=videoMoney(total);
 
-    document.getElementById(key+'Breakdown').textContent=[
-      `Package and selected add-ons: ${videoMoney(
-        base+customIncluded+extrasTotal+second+usb+rushTotal
-      )}`,
-      `Permit fee: ${videoMoney(permit)}`,
-      `Travel fee: ${videoMoney(travel)}`
-    ].join('\n');
+    document.getElementById(key+"Breakdown").textContent = [
+      `Base ${videoMoney(base)}`,
+      `Edits ${videoMoney(customIncluded + extras)}`,
+      `Second videographer ${videoMoney(second)}`,
+      `USB ${videoMoney(usb)}`,
+      `Rush ${videoMoney(rushTotal)}`,
+      `Permit ${videoMoney(permit)}`,
+      `Travel ${videoMoney(travel)}`
+    ].join(" · ");
 
   });
 }
